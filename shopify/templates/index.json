@@ -1,0 +1,1 @@
+{"layout": "bult-fieldwork", "sections": {"campaign": {"type": "fw-campaign", "settings": {}}, "formulas": {"type": "fw-formulas", "settings": {}}, "routine": {"type": "fw-routine", "settings": {}}}, "order": ["campaign", "formulas", "routine"]}

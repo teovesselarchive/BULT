@@ -1,0 +1,56 @@
+<section class="opener">
+<div class="campaign-details"><p class="eyebrow">BULT / Men’s Daily Protocol</p><h1>{{ section.settings.headline | escape }}</h1><p class="lede">{{ section.settings.copy | escape }}</p>
+{% assign protocol = settings.fw_protocol_product | default: all_products['protocol'] %}{% assign item = protocol %}{% assign monthly_plan = '2306146460' %}{%- liquid
+  assign chosen_variant = item.selected_or_first_available_variant
+  assign blocked_ids = settings.restricted_selling_plan_ids | default: '' | remove: ' ' | prepend: ',' | append: ','
+  assign monthly_id = monthly_plan | default: '2306146460' | append: '' | strip
+  assign monthly_probe = monthly_id | prepend: ',' | append: ','
+  assign monthly = nil
+  if monthly_id == '2306146460'
+    unless blocked_ids contains monthly_probe
+    for allocation in chosen_variant.selling_plan_allocations
+      assign allocation_id = allocation.selling_plan.id | append: ''
+      if allocation_id == monthly_id
+        assign monthly = allocation
+        break
+      endif
+    endfor
+    endunless
+  endif
+
+  assign one_time = true
+  if chosen_variant.requires_selling_plan or item.requires_selling_plan
+    assign one_time = false
+  endif
+  assign can_purchase = false
+  if chosen_variant.available
+    if monthly or one_time
+      assign can_purchase = true
+    endif
+  endif
+
+  if monthly
+    assign recurring_price = monthly.price
+    assign plan_adjustments = monthly.selling_plan.price_adjustments
+    assign price_adjustments = monthly.price_adjustments
+    assign first_adjustment = plan_adjustments | first
+    assign intro_orders = first_adjustment.order_count | default: 1
+    if price_adjustments.size > 1
+      assign final_adjustment = price_adjustments | last
+      assign recurring_price = final_adjustment.price
+    elsif price_adjustments.size == 1
+      if first_adjustment.order_count
+        assign recurring_price = chosen_variant.price
+      endif
+    endif
+  endif
+-%}{% if can_purchase %}<div class="offer-summary">{% if monthly %}
+<strong>{{ monthly.price | money }}</strong><span>{% if recurring_price == monthly.price %}Monthly subscription{% elsif intro_orders > 1 %}Each of your first {{ intro_orders }} boxes{% else %}First subscription box{% endif %}
+<small>{% if recurring_price != monthly.price %}Then {{ recurring_price | money }} every 30 days{% else %}Every 30 days{% endif %} · Free shipping</small></span>
+{% else %}<strong>{{ chosen_variant.price | money }}</strong><span>One-time purchase<small>30 daily packs · Single delivery</small></span>{% endif %}</div>{% endif %}
+<a class="action shop-cta" href="{% render 'fw-product-url' %}#buy">Choose my plan <span aria-hidden="true">→</span></a>
+<a class="hero-policy" href="{{ shop.refund_policy.url }}">30-day satisfaction guarantee</a></div>
+<div class="campaign-image">{% if section.settings.hero_image != blank %}{{ section.settings.hero_image | image_url: width: 2200 | image_tag: class: 'hero-photo', fetchpriority: 'high' }}{% else %}<img class="hero-photo" src="https://bult.com/cdn/shop/files/Minimalist_BULT_Supplement_Sachet_Still_Life.png?v=1792035237&width=1300" alt="Black BULT Men's Daily Protocol pack beside dumbbells in dark, moody light" fetchpriority="high" width="1254" height="1254">{% endif %}</div></section><div class="press-band" aria-label="As seen in"><span>As seen in</span><img class="" src="https://bult.com/cdn/shop/files/image_60_3.png?v=1793225210&width=600" alt="Men’s Fitness" loading="lazy" decoding="async" width="201" height="45"><img class="" src="https://bult.com/cdn/shop/files/image_56.png?v=1793225187&width=600" alt="Yahoo Finance" loading="lazy" decoding="async" width="580" height="90"><img class="" src="https://bult.com/cdn/shop/files/image_57.png?v=1793225186&width=600" alt="Associated Press" loading="lazy" decoding="async" width="100" height="90"><img class="" src="https://bult.com/cdn/shop/files/image_58.png?v=1793225297&width=600" alt="Parade" loading="lazy" decoding="async" width="320" height="90"></div>
+{% schema %}
+{"name": "BULT campaign", "settings": [{"type": "image_picker", "id": "hero_image", "label": "Campaign image"}, {"type": "text", "id": "headline", "label": "Headline", "default": "Three formulas. One daily pack."}, {"type": "textarea", "id": "copy", "label": "Introduction", "default": "A multivitamin, a men\u2019s vitality blend, and omega-3s. Already counted out for the next 30 days."}]}
+{% endschema %}

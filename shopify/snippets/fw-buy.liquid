@@ -1,0 +1,113 @@
+{%- liquid
+  assign chosen_variant = item.selected_or_first_available_variant
+  assign blocked_ids = settings.restricted_selling_plan_ids | default: '' | remove: ' ' | prepend: ',' | append: ','
+  assign monthly_id = monthly_plan | default: '2306146460' | append: '' | strip
+  assign monthly_probe = monthly_id | prepend: ',' | append: ','
+  assign monthly = nil
+  if monthly_id == '2306146460'
+    unless blocked_ids contains monthly_probe
+    for allocation in chosen_variant.selling_plan_allocations
+      assign allocation_id = allocation.selling_plan.id | append: ''
+      if allocation_id == monthly_id
+        assign monthly = allocation
+        break
+      endif
+    endfor
+    endunless
+  endif
+
+  assign one_time = true
+  if chosen_variant.requires_selling_plan or item.requires_selling_plan
+    assign one_time = false
+  endif
+  assign can_purchase = false
+  if chosen_variant.available
+    if monthly or one_time
+      assign can_purchase = true
+    endif
+  endif
+
+  if monthly
+    assign recurring_price = monthly.price
+    assign plan_adjustments = monthly.selling_plan.price_adjustments
+    assign price_adjustments = monthly.price_adjustments
+    assign first_adjustment = plan_adjustments | first
+    assign intro_orders = first_adjustment.order_count | default: 1
+    if price_adjustments.size > 1
+      assign final_adjustment = price_adjustments | last
+      assign recurring_price = final_adjustment.price
+    elsif price_adjustments.size == 1
+      if first_adjustment.order_count
+        assign recurring_price = chosen_variant.price
+      endif
+    endif
+  endif
+-%}
+<div class="brw-buy" data-brw-buy>
+  {%- if item == blank -%}
+    <p class="brw-buy-error">The BULT Protocol is currently unavailable.</p>
+  {%- else -%}
+    {%- unless item.has_only_default_variant -%}
+      <details class="brw-variants">
+        <summary>Product option: {{ chosen_variant.title | escape }}</summary>
+        <ul>{% for option_variant in item.variants %}<li><a href="{{ item.url }}?view=fieldwork&amp;variant={{ option_variant.id }}#buy"{% if option_variant.id == chosen_variant.id %} aria-current="true"{% endif %}>{{ option_variant.title | escape }}{% unless option_variant.available %} — Sold out{% endunless %}</a></li>{% endfor %}</ul>
+      </details>
+    {%- endunless -%}
+    {% assign form_id = section_id | prepend: 'brw-form-' %}
+    {% form 'product', item, id: form_id, class: 'brw-form' %}
+      {%- if form.errors -%}<div class="brw-buy-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <input type="hidden" name="id" value="{{ chosen_variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+      <fieldset class="brw-plans">
+        <legend>Choose how to buy</legend>
+        {%- if monthly -%}
+          <label class="brw-plan">
+            <input type="radio" name="selling_plan" data-price="{{ monthly.price | money | escape }}" value="{{ monthly.selling_plan.id }}" checked{% unless can_purchase %} disabled{% endunless %}>
+            <span class="brw-choice"><strong>Subscribe monthly</strong><small>{% if recurring_price != monthly.price %}Then {{ recurring_price | money }} every 30 days{% else %}Delivered every 30 days{% endif %} · Free shipping</small></span>
+            <span class="brw-plan-price"><strong>{{ monthly.price | money }}</strong><small>{% if recurring_price == monthly.price %}every 30 days{% elsif intro_orders > 1 %}each for {{ intro_orders }} orders{% else %}first order{% endif %}</small><small>{{ monthly.price | divided_by: 30.0 | round | money }} / day</small></span>
+          </label>
+        {%- endif -%}
+        {%- if one_time -%}
+          <label class="brw-plan">
+            <input type="radio" name="selling_plan" data-price="{{ chosen_variant.price | money | escape }}" value=""{% unless monthly %} checked{% endunless %}{% unless can_purchase %} disabled{% endunless %}>
+            <span class="brw-choice"><strong>Buy once</strong><small>No subscription</small></span>
+            <span class="brw-plan-price"><strong>{{ chosen_variant.price | money }}</strong><small>{{ chosen_variant.price | divided_by: 30.0 | round | money }} / day</small></span>
+          </label>
+        {%- endif -%}
+      </fieldset>
+      <button class="action brw-submit" type="submit"{% unless can_purchase %} disabled{% endunless %}>{% if can_purchase %}Add to bag <span data-button-price></span>{% elsif chosen_variant.available %}Unavailable{% else %}Sold out{% endif %}</button>
+      {%- if can_purchase -%}<p class="brw-purchase-note">30 daily pouches{% if monthly %}<span data-renewal-note> · Skip, pause or cancel your subscription</span>{% endif %}</p>{%- endif -%}
+    {% endform %}
+  {%- endif -%}
+</div>
+
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const form = root && root.querySelector('form');
+    if (!form) return;
+    const options = Array.from(form.querySelectorAll('input[type="radio"][name="selling_plan"]'));
+    const requested = new URLSearchParams(window.location.search).get('selling_plan');
+    if (requested !== null) {
+      const value = ['', '0', 'onetime'].includes(requested) ? '' : requested;
+      const choice = options.find(option => option.value === value && !option.disabled);
+      if (choice) choice.checked = true;
+    }
+    function updateSummary() {
+      const selected = options.find(option => option.checked);
+      const total = form.querySelector('[data-button-price]');
+      if (total && selected) total.textContent = ' · '+selected.dataset.price;
+      const note = form.querySelector('[data-renewal-note]');
+      if (note) note.hidden = !selected || !selected.value;
+    }
+    form.addEventListener('change', updateSummary);
+    updateSummary();
+    // A one-time order has no selling plan. Keep native Shopify form submission.
+    form.addEventListener('formdata', event => {
+      const choice = options.find(option => option.checked && !option.disabled);
+      if (!choice || !choice.value) event.formData.delete('selling_plan');
+      else event.formData.set('selling_plan', choice.value);
+    });
+  })();
+</script>

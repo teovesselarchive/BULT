@@ -1,0 +1,44 @@
+{% capture cards %}
+  {% for block in section.blocks %}
+    {% assign video = block.settings.video %}
+    {% assign clip = block.settings.clip %}
+    {% if video == blank and clip == 'none' %}{% continue %}{% endif %}
+    {% assign title = block.settings.title | default: 'Creator video' %}
+    <article {{ block.shopify_attributes }}>
+      {% if video != blank %}
+        <div class="film-still">{{ video | video_tag: controls: true, playsinline: true, preload: 'none', image_size: '486x', aria-label: title }}</div>
+        <span>{{ title | escape }}</span>
+      {% else %}
+        {% assign duration = '' %}
+        {% case clip %}
+          {% when 'creator-1' %}{% assign duration = '0:24' %}
+          {% when 'creator-2' %}{% assign duration = '0:43' %}
+          {% when 'creator-3' %}{% assign duration = '0:52' %}
+          {% when 'creator-4' %}{% assign duration = '0:59' %}
+        {% endcase %}
+        <button type="button" class="film-card" data-film="{{ clip | prepend: 'fw-' | append: '.mp4' | asset_url }}" data-title="{{ title | escape }}" aria-label="Play {{ title | escape }}, {{ duration }}">
+          <div class="film-still"><img src="{{ clip | prepend: 'fw-' | append: '.jpg' | asset_url }}" loading="lazy" width="405" height="720" alt=""><i aria-hidden="true">▶</i><span class="clip-duration">{{ duration }}</span></div>
+          <span>{{ title | escape }}</span>
+        </button>
+      {% endif %}
+      {% if block.settings.credit != blank %}<small>{{ block.settings.credit | escape }}</small>{% endif %}
+      {% if block.settings.transcript != blank %}<details><summary>Transcript</summary><p>{{ block.settings.transcript | escape | newline_to_br }}</p></details>{% endif %}
+    </article>
+  {% endfor %}
+{% endcapture %}
+{% assign visible_cards = cards | strip %}
+{% if visible_cards != blank %}
+<section class="films section creators" id="field-films"><p class="kicker"><i></i>CREATOR VIDEOS</p><div class="section-heading"><h2>The daily pack in real life.</h2></div><div class="film-grid">{{ cards }}</div></section>
+{% endif %}
+{% schema %}
+{
+  "name":"Creator videos","settings":[],"max_blocks":8,
+  "blocks":[{"type":"creator","name":"Creator video","settings":[
+    {"type":"video","id":"video","label":"Upload or select a video"},
+    {"type":"select","id":"clip","label":"Bundled video","default":"none","options":[
+      {"value":"none","label":"None"},{"value":"creator-1","label":"From bottles to daily packs"},{"value":"creator-2","label":"Inside the BULT box"},{"value":"creator-3","label":"Reading the label"},{"value":"creator-4","label":"Clearing the vitamin shelf"}]},
+    {"type":"text","id":"title","label":"Title","default":"Creator video"},
+    {"type":"text","id":"credit","label":"Creator credit and disclosure"},
+    {"type":"textarea","id":"transcript","label":"Transcript"}]}]
+}
+{% endschema %}

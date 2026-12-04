@@ -1,0 +1,58 @@
+{
+  "layout": "bult-fieldwork",
+  "sections": {
+    "protocol": {
+      "type": "fw-protocol",
+      "settings": {}
+    },
+    "videos": {
+      "type": "fw-videos",
+      "settings": {},
+      "blocks": {
+        "creator_1": {
+          "type": "creator",
+          "settings": {
+            "clip": "creator-1",
+            "title": "From bottles to daily packs"
+          }
+        },
+        "creator_2": {
+          "type": "creator",
+          "settings": {
+            "clip": "creator-2",
+            "title": "Inside the BULT box"
+          }
+        },
+        "creator_3": {
+          "type": "creator",
+          "settings": {
+            "clip": "creator-3",
+            "title": "Reading the label"
+          }
+        },
+        "creator_4": {
+          "type": "creator",
+          "settings": {
+            "clip": "creator-4",
+            "title": "Clearing the vitamin shelf"
+          }
+        }
+      },
+      "block_order": [
+        "creator_1",
+        "creator_2",
+        "creator_3",
+        "creator_4"
+      ]
+    },
+    "details": {
+      "type": "fw-details",
+      "settings": {}
+    }
+  },
+  "order": [
+    "protocol",
+    "videos",
+    "details"
+  ]
+}

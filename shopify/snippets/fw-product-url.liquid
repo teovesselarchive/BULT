@@ -1,0 +1,1 @@
+{% assign protocol = settings.fw_protocol_product | default: all_products['protocol'] %}{%- if protocol != blank -%}{{ protocol.url }}?view=fieldwork{%- else -%}{{ routes.all_products_collection_url }}{%- endif -%}
