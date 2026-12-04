@@ -63,6 +63,7 @@
         <legend>Choose how to buy</legend>
         {%- if monthly -%}
           <label class="brw-plan">
+            <span class="plan-ribbon">Monthly delivery · Free shipping</span>
             <input type="radio" name="selling_plan" data-price="{{ monthly.price | money | escape }}" value="{{ monthly.selling_plan.id }}" checked{% unless can_purchase %} disabled{% endunless %}>
             <span class="brw-choice"><strong>Subscribe monthly</strong><small>{% if recurring_price != monthly.price %}Then {{ recurring_price | money }} every 30 days{% else %}Delivered every 30 days{% endif %} · Free shipping</small></span>
             <span class="brw-plan-price"><strong>{{ monthly.price | money }}</strong><small>{% if recurring_price == monthly.price %}every 30 days{% elsif intro_orders > 1 %}each for {{ intro_orders }} orders{% else %}first order{% endif %}</small><small>{{ monthly.price | divided_by: 30.0 | round | money }} / day</small></span>

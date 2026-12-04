@@ -1,0 +1,27 @@
+<dialog id="shop-bag" data-cart-path="{{ routes.cart_url }}" data-add-path="{{ routes.cart_add_url }}.js" data-change-path="{{ routes.cart_change_url }}.js" aria-labelledby="cart-heading">
+  <div class="drawer-content" data-drawer-content data-count="{{ cart.item_count }}">
+    <div class="dialog-top"><h2 id="cart-heading">Your bag ({{ cart.item_count }})</h2><button type="button" aria-label="Close bag" data-cart-close>×</button></div>
+    {% if cart.empty? %}
+      <p class="empty-copy">Your bag is empty.</p><a class="action" href="{% render 'fw-product-url' %}">Explore Daily Protocol</a>
+    {% else %}
+      {% for item in cart.items %}
+        <div class="bag-line">
+          {% if item.image %}{{ item.image | image_url: width: 160 | image_tag: loading: 'lazy' }}{% endif %}
+          <div><b>{{ item.product.title | escape }}</b>
+          {% unless item.product.has_only_default_variant %}<small>{{ item.variant.title | escape }}</small>{% endunless %}
+          <small>{{ item.selling_plan_allocation.selling_plan.name | default: 'One-time purchase' | escape }}</small>
+          {% render 'fw-renewal', item: item %}
+          <div class="quantity"><button type="button" data-key="{{ item.key | escape }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Remove one {{ item.title | escape }}">−</button><span>{{ item.quantity }}</span><button type="button" data-key="{{ item.key | escape }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Add one {{ item.title | escape }}">+</button></div></div>
+          <b>{{ item.final_line_price | money }}</b>
+        </div>
+      {% endfor %}
+      <div class="cart-summary"><h3>Order summary</h3>{% if cart.total_discount > 0 %}<p><span>Discounts</span><b>−{{ cart.total_discount | money }}</b></p>{% endif %}<p>Shipping and taxes calculated at checkout.</p>
+      <p class="bag-total"><b>Subtotal</b><b>{{ cart.total_price | money_with_currency }}</b></p>
+      <form action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="action">Checkout →</button></form></div>
+    {% endif %}
+  </div>
+  <p data-cart-error role="status"></p>
+</dialog>
+{% schema %}
+{"name":"BULT bag","settings":[]}
+{% endschema %}

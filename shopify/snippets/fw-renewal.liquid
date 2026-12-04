@@ -1,0 +1,13 @@
+{%- assign allocation = item.selling_plan_allocation -%}
+{%- assign plan_id = allocation.selling_plan.id | append: '' -%}
+{%- if plan_id == '2306146460' and allocation.price_adjustments.size <= 2 -%}
+  {%- assign renewal = allocation.price -%}
+  {%- assign first_stage = allocation.selling_plan.price_adjustments | first -%}
+  {%- if allocation.price_adjustments.size == 2 -%}
+    {%- assign next_stage = allocation.price_adjustments | last -%}
+    {%- assign renewal = next_stage.price -%}
+  {%- elsif first_stage.order_count -%}
+    {%- assign renewal = item.variant.price -%}
+  {%- endif -%}
+  <p class="product-option">Subscription price{% if first_stage.order_count %} after {{ first_stage.order_count }} {% if first_stage.order_count == 1 %}order{% else %}orders{% endif %}{% endif %}: {{ renewal | times: item.quantity | money }} every 30 days for {{ item.quantity }} {% if item.quantity == 1 %}box{% else %}boxes{% endif %}.</p>
+{%- endif -%}

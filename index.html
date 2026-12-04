@@ -255,27 +255,117 @@ header{position:sticky;top:0;z-index:8}
 .creators article>span {display:block;margin-top:.65rem;font-weight:700}
 #film-dialog:has(video[src*="creator-"]) {width:min(92vw,calc(42vh + 2.8rem))}
 @media(max-width:680px){.creators .film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .65rem}.creators .film-still i{width:2rem;height:2rem;left:.5rem;bottom:.55rem}.creators .clip-duration{right:.4rem;bottom:.65rem}}
+
+/* The storefront campaign uses the BULT carton, sachets and copper label as its palette. */
+:root{--copper:#944822;--charcoal:#191916;--sand:#f6f1e8;--gold:#efc699}
+.announcement{background:var(--charcoal);color:#fff2e3;font-size:.74rem;letter-spacing:.02em}
+header{height:0;overflow:visible;border:0;background:transparent;pointer-events:none}
+.head-inner{height:auto;max-width:1760px;padding:.85rem var(--margin);gap:1rem;align-items:flex-start}
+.head-inner>* ,header #mobile-nav{pointer-events:auto}
+.head-inner>.brand{width:6.7rem;padding:.68rem 1.15rem;background:#fffdf8f5;border:1px solid #0002;border-radius:3rem;height:2.95rem}
+.head-inner nav{display:none}
+.head-inner .utilities{margin-left:auto;background:var(--charcoal);color:white;border-radius:3rem;gap:.12rem;padding:.22rem .45rem .22rem .22rem}
+.utilities .nav-shop{background:#f0c693;color:#261d12;border-radius:2rem;padding:.5rem 1.15rem;font-size:.82rem;text-transform:none;letter-spacing:0}
+.utilities .bag-btn,.utilities .menu-btn{color:white;display:grid;min-width:2.5rem;min-height:2.5rem}
+#mobile-nav:not([hidden]){display:grid;position:absolute;right:var(--margin);top:4.1rem;padding:.8rem 1.2rem;background:#fffdf9;box-shadow:0 .5rem 2rem #201b1727;border-radius:1rem;min-width:13rem}
+#mobile-nav a{padding:.65rem 0}
+.reference-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:47% 53%;overflow:hidden;max-width:none;background:linear-gradient(110deg,#fbf8f1 19%,#f7f0e6 53%,#dcc0a2 100%);padding:5.4rem var(--margin) 2.4rem;gap:0}
+.reference-hero::after{content:"";position:absolute;z-index:-1;width:115%;height:49%;bottom:-37%;left:-4%;background:#fffcf7;border-radius:50% 60% 0 0;transform:rotate(-4deg)}
+.reference-hero .campaign-details{display:flex;flex-direction:column;align-items:flex-start;align-self:center;gap:0;padding:1rem 0;margin:0;max-width:44rem}
+.reference-hero .eyebrow{font-size:.8rem;letter-spacing:.09em;color:#6a4933;order:0;margin:0 0 .8rem}
+.reference-hero h1{margin:0 0 .85rem;font-size:clamp(3.1rem,5.65vw,6.6rem);line-height:.98;letter-spacing:-.067em;max-width:none;text-wrap:initial;order:0}
+.reference-hero h1 em,.formulas-reference h2 em,.routine-stat em{display:block;color:var(--copper);font-style:normal}
+.reference-hero .lede{max-width:31rem;margin:0 0 1.3rem;line-height:1.45;font-size:clamp(.95rem,1.15vw,1.2rem);order:0}
+.hero-purchase{width:min(100%,26rem)}
+.campaign-details .hero-purchase .shop-cta{background:var(--copper);margin:0;width:100%;padding:.9rem 1.4rem;border-radius:3rem;text-transform:none;letter-spacing:-.03em;min-height:3.35rem;display:flex;justify-content:space-between;gap:.6rem}
+.hero-purchase .shop-cta span{font-size:1.05rem}
+.hero-purchase p{font-size:.78rem;margin:.75rem 0 0;line-height:1.5;color:#41372f}
+.reference-hero .hero-policy{font-size:.76rem;line-height:1.5;color:#54463d;margin:.35rem 0 0;order:0}
+.hero-facts{display:flex;margin:1.6rem 0 0;gap:clamp(1.4rem,3vw,3.7rem)}
+.hero-facts div{display:grid;justify-items:center;gap:.3rem}
+.hero-facts strong{background:#e8bc90;color:#2b211c;padding:.1rem .55rem;border-radius:1.45rem 1.45rem .55rem .55rem;font-size:1.65rem;line-height:1.2;font-weight:800;min-width:2.6rem;text-align:center}
+.hero-facts span{font-size:.79rem;font-weight:700;color:#302921}
+.reference-hero .campaign-image{align-self:stretch;min-height:clamp(25rem,33vw,36rem);height:auto;position:relative;isolation:isolate;overflow:visible;mix-blend-mode:multiply}
+.reference-hero .hero-photo{position:absolute;left:0;top:-1%;width:85%;height:100%;object-fit:contain;object-position:center;filter:brightness(1.115);mix-blend-mode:multiply;transform:rotate(-7deg)}
+.reference-hero .hero-pouches{position:absolute;right:-1%;bottom:-2%;width:45%;height:55%;object-fit:contain;filter:brightness(1.115);mix-blend-mode:multiply;transform:rotate(5deg)}
+.supply-stamp{position:absolute;right:8%;top:11%;background:#f6e0c6;border:1px solid #754927;border-radius:50%;width:clamp(4.6rem,7vw,7.4rem);aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(11deg);color:#553319;outline:1px dashed #9f7553;outline-offset:-.36rem}
+.supply-stamp b{font-size:clamp(1.65rem,3vw,3.5rem);letter-spacing:-.08em;line-height:1}
+.supply-stamp small{font-size:clamp(.46rem,.64vw,.73rem);font-weight:800;letter-spacing:.04em}
+.press-band{background:#201e1b;justify-content:space-evenly;padding:1.25rem var(--margin);gap:1.5rem}
+.formulas-reference{max-width:none;background:#844225;padding-block:clamp(3rem,5vw,6rem);color:#fffaf0}
+.formulas-reference h2,.routine-stat h2{text-align:center;font-size:clamp(2.8rem,5.1vw,6rem);letter-spacing:-.064em;line-height:.98;margin-bottom:2rem;font-weight:800}
+.formulas-reference h2 em{display:inline;color:#f4ca9d}
+.formulas-reference .card-grid{margin:auto;max-width:1360px;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;display:grid}
+.formulas-reference .formula-entry{display:block;border:0;background:#fffaf3;border-radius:1.15rem;padding:.43rem;color:#221c18;text-align:center;overflow:hidden}
+.formula-photo{position:relative;overflow:hidden;aspect-ratio:1.65;border-radius:.83rem}
+.formula-photo img{position:absolute;width:335%;height:auto;max-width:none;top:50%;left:-33%;transform:translateY(-50%)}
+.formula-entry:nth-child(2) .formula-photo img{left:-202%}
+.formula-copy{padding:1.15rem 1rem 1.35rem}
+.formula-copy h3{font-size:clamp(1.65rem,2.15vw,2.6rem);letter-spacing:-.045em}
+.formula-copy small{color:var(--copper);font-weight:700;font-size:.76rem}
+.formula-entry .formula-copy p{margin:.6rem auto;color:#504941}
+.reference-routine{background:#25231f;padding:clamp(3rem,5vw,6rem) var(--margin);text-align:center;color:white}
+.routine-stat em{color:#edc29b;display:inline}
+.routine-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:2rem auto;max-width:1180px}
+.routine-steps img{aspect-ratio:1.8;object-fit:cover;width:100%;border-radius:.6rem}
+.routine-steps h3{margin:.85rem 0 .3rem;font-size:1.35rem}.routine-steps p{font-size:.93rem;color:#ded5c9}
+.reference-routine .action{background:#efc699;color:#211812;text-transform:none}
+.product-wrap{padding-top:5.5rem}
+.product-info h1{text-transform:none;letter-spacing:-.06em;font-weight:800;color:#733c23;line-height:1.02}
+.product-points{list-style:none;padding:0;margin:.9rem 0 1.15rem;line-height:1.8;font-size:.93rem}
+.product-points li::before{content:"✓";color:var(--copper);font-weight:800;margin-right:.55rem}
+.gallery-stage{background:#e6e6e6;border:1px solid #353129;border-radius:.7rem;overflow:hidden;aspect-ratio:1}
+.thumbs button{border-radius:.6rem}.thumbs button[aria-pressed=true]{outline:2px solid #8c4b2a}
+.plan,.brw-plan{border-color:#a3998d;border-radius:.7rem}.plan:has(input:checked),.brw-plan:has(input:checked){background:#fff8ee;border-color:var(--copper)}
+.subscription-card,.brw-plan:has(input[value="2306146460"]){position:relative;overflow:hidden;padding-top:2.7rem}
+.plan-ribbon{position:absolute;top:0;left:0;right:0;background:#eac39b;text-align:center;font-size:.73rem;font-weight:700;padding:.28rem .45rem;color:#332719}
+.buy-button,.brw-submit{border-radius:3rem;text-transform:none;background:var(--copper)}
+.community{padding:2rem var(--margin) 3rem;background:#faf7ef;overflow:hidden}
+.community-head{max-width:1250px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.community-head h2{font-size:clamp(1.25rem,2vw,2rem);letter-spacing:-.045em}
+.community-head button{font-size:.78rem;text-decoration:underline;padding:.65rem;color:#564537}
+.community-rail{display:flex;gap:clamp(.7rem,1.4vw,1.4rem);overflow-x:auto;scroll-snap-type:x mandatory;max-width:1250px;margin:auto;padding:.2rem .2rem .7rem;overscroll-behavior-x:contain}
+.community-rail .community-clip,.community-rail article{flex:0 0 26.8%;min-width:0;scroll-snap-align:start}
+.community-clip{display:block;width:100%;padding:0;overflow:hidden;border-radius:1.25rem;background:#25211e}
+.community-clip video{width:100%;display:block;aspect-ratio:9/16;object-fit:cover;pointer-events:none}
+.site-footer{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem;background:#191916;color:white;padding:3rem var(--margin)}
+.site-footer .foot-brand,.site-footer .foot-links>div{display:grid;align-content:start;justify-items:start;gap:.6rem}
+.site-footer .foot-links{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:1.1rem}
+.foot-links h3{color:#ecc098;font-size:1rem;letter-spacing:0}.foot-links a{font-size:.85rem}
+.site-footer .brand img{filter:brightness(0) invert(1)}
+@media(max-width:680px){
+ .head-inner{height:auto;padding:.55rem var(--margin)}.head-inner>.brand{width:5.5rem;height:2.65rem;padding:.6rem .85rem}
+ #mobile-nav:not([hidden]){top:3.6rem}.utilities .bag-btn,.utilities .menu-btn{min-width:2.35rem;min-height:2.35rem}
+ .reference-hero{padding:4.8rem var(--margin) 1.25rem;grid-template-columns:minmax(0,1fr);gap:.6rem}
+ .reference-hero .campaign-details{display:contents}.reference-hero .eyebrow{order:1;margin:0}.reference-hero h1{order:2;font-size:clamp(3rem,11.5vw,4.75rem);margin:0}
+ .reference-hero .lede{order:3;margin:0}.reference-hero .campaign-image{order:4;min-height:0;height:clamp(12rem,49vw,18rem);width:min(100%,29rem);margin:0 auto}
+ .reference-hero .hero-photo{width:75%;left:2%}.reference-hero .hero-pouches{width:44%;right:0}.supply-stamp{right:10%;top:3%;width:4rem}
+ .hero-purchase{order:5;width:100%}.hero-purchase p{text-align:center}.reference-hero .hero-policy{order:6;margin:0;text-align:center}.hero-facts{order:7;margin:.4rem auto 0}
+ .press-band{gap:.5rem;padding:.9rem var(--margin)}.press-band span{display:none}
+ .formulas-reference .card-grid,.routine-steps{grid-template-columns:minmax(0,1fr)}.formulas-reference .formula-entry{padding:.4rem}
+ .formulas-reference .formula-photo{aspect-ratio:2}.formula-copy{padding:.85rem 1rem 1rem}
+ .product-wrap{padding-top:4.65rem}.product-stage{grid-template-columns:minmax(0,1fr)}
+ .community{padding:1.7rem var(--margin)}.community-rail .community-clip,.community-rail article{flex-basis:43%}.community-clip{border-radius:.85rem}
+ .site-footer{grid-template-columns:1fr}.site-footer .foot-links{gap:.6rem}
+}
+#bag-dialog,#shop-bag{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(100%,32rem);padding:1.5rem clamp(1rem,2vw,2rem);border:0;background:#fffcf7;color:#221d19}
+#bag-dialog .dialog-top,#shop-bag .dialog-top{border-bottom:1px solid #cec8bc;padding-bottom:.75rem;margin-bottom:1rem}
+#bag-dialog h2,#shop-bag h2{font-size:1.65rem;letter-spacing:-.055em}
+.cart-banner{background:#eee0cd;color:#573822;border-radius:.45rem;text-align:center;font-size:.9rem;font-weight:700;padding:.7rem}
+.bag-line img{border-radius:.55rem}.quantity{border:1px solid #b3a89c;border-radius:2rem;padding:.05rem .3rem;width:max-content}
+.cart-summary{margin-top:1.5rem}.cart-summary h3{font-size:1.2rem;margin-bottom:.65rem}.cart-summary>p:not(.bag-total),.bag-line .product-option{font-size:.85rem;line-height:1.45;color:#5a5249}
+.cart-summary .action{width:100%;margin-top:.7rem;text-transform:none;background:var(--copper);border-radius:2rem}
 .serving-shape{display:block;height:clamp(2.8rem,7vw,6.5rem);width:clamp(1rem,2.5vw,2.35rem);border-radius:4rem;background:linear-gradient(90deg,#b3a68d,#ebe1c9 38%,#cec2a8 90%)}.omega .serving-shape{background:linear-gradient(90deg,#bc791f,#e9b34c 38%,#bd851c)}</style></head><body><a class="skip" href="#main">Skip to content</a>
 <div class="announcement">Free shipping on monthly subscriptions</div>
 <header><div class="head-inner"><a href="#home" class="brand" aria-label="BULT home"><img class="" src="https://bult.com/cdn/shop/files/BULT_LOGO_Dark.png?v=1762896187&width=600" alt="BULT" loading="eager" decoding="async"></a>
 <nav aria-label="Main"><a href="#protocol">Daily Protocol</a><a href="#formula">Ingredients</a><a href="#routine">Our routine</a></nav>
-<div class="utilities"><a class="nav-shop" href="#buy">Choose a plan</a><button class="bag-btn" data-bag aria-label="Open bag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span data-count hidden>0</span></button><button class="menu-btn" aria-label="Toggle navigation" aria-controls="mobile-nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg></button></div></div>
-<nav id="mobile-nav" aria-label="Mobile" hidden><a href="#protocol">Daily Protocol</a><a href="#formula">Ingredients</a><a href="#routine">Our routine</a></nav></header><main id="main"><div id="home-view"><section class="opener">
-<div class="campaign-details"><p class="eyebrow">BULT / Men’s Daily Protocol</p><h1>Three formulas. One daily pack.</h1><p class="lede">A multivitamin, a men’s vitality blend, and omega-3s. Already counted out for the next 30 days.</p>
-<div class="offer-summary"><strong>$69</strong><span>First subscription box<small>Then $89 every 30 days · Free shipping</small></span></div>
-<a class="action shop-cta" href="#buy">Choose my plan <span aria-hidden="true">→</span></a>
-<a class="hero-policy" href="https://bult.com/policies/refund-policy">30-day satisfaction guarantee</a></div>
-<div class="campaign-image"><img class="hero-photo" src="https://bult.com/cdn/shop/files/Minimalist_BULT_Supplement_Sachet_Still_Life.png?v=1792035237&width=1300" alt="Black BULT Men's Daily Protocol pack beside dumbbells in dark, moody light" fetchpriority="high"></div></section><div class="press-band" aria-label="As seen in"><span>As seen in</span><img class="" src="https://bult.com/cdn/shop/files/image_60_3.png?v=1793225210&width=600" alt="Men’s Fitness" loading="lazy" decoding="async"><img class="" src="https://bult.com/cdn/shop/files/image_56.png?v=1793225187&width=600" alt="Yahoo Finance" loading="lazy" decoding="async"><img class="" src="https://bult.com/cdn/shop/files/image_57.png?v=1793225186&width=600" alt="Associated Press" loading="lazy" decoding="async"><img class="" src="https://bult.com/cdn/shop/files/image_58.png?v=1793225297&width=600" alt="Parade" loading="lazy" decoding="async"></div><section class="section" id="formula"><div class="formula-header"><div><p class="eyebrow">Inside the pouch</p><h2>Meet your daily three.</h2></div><p>Five capsules and two softgels. Each formula has a different job.</p></div><div class="card-grid"><a class="formula-entry core" href="#facts-core"><div class="caps"><div><i class="serving-shape" aria-hidden="true"></i><i class="serving-shape" aria-hidden="true"></i></div></div><div class="formula-title"><h3>Core</h3><span>2 capsules</span></div><p class="formula-role">Daily foundation</p><p>Vitamins and minerals, including D, K2, B12, and zinc.</p><span class="formula-link">View ingredients <span aria-hidden="true">↗</span></span></a><a class="formula-entry vitality" href="#facts-vitality"><div class="caps"><div><i class="serving-shape" aria-hidden="true"></i><i class="serving-shape" aria-hidden="true"></i><i class="serving-shape" aria-hidden="true"></i></div></div><div class="formula-title"><h3>Vitality</h3><span>3 capsules</span></div><p class="formula-role">Men’s vitality</p><p>A blend of L-citrulline malate, KSM-66® ashwagandha, and botanicals.</p><span class="formula-link">View ingredients <span aria-hidden="true">↗</span></span></a><a class="formula-entry omega" href="#facts-omega"><div class="caps"><div><i class="serving-shape" aria-hidden="true"></i><i class="serving-shape" aria-hidden="true"></i></div></div><div class="formula-title"><h3>Omega</h3><span>2 softgels</span></div><p class="formula-role">Essential fatty acids</p><p>Anchovy fish oil with 370 mg EPA and 150 mg DHA per serving.</p><span class="formula-link">View ingredients <span aria-hidden="true">↗</span></span></a></div></section><section class="routine" id="routine"><div class="routine-photo"><img class="" src="https://bult.com/cdn/shop/files/Gritty_Monochrome_Street_Runner.png?v=1792033837&width=2000" alt="Man running across a city crosswalk in grainy black and white motion blur" loading="lazy" decoding="async"></div><div class="routine-copy"><p class="eyebrow">The daily routine</p><h2>Wherever the day takes you.</h2><p>Keep a pack by the coffee maker or slip one into your gym bag. Take the contents with a meal and water.</p><button class="film-link" data-film="https://bult.com/cdn/shop/videos/c/vp/70278ea487144dc398663ffb5819a58d/70278ea487144dc398663ffb5819a58d.HD-1080p-7.2Mbps-97366796.mp4?v=0" data-title="Watch the BULT film"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg></i>Watch the BULT film</button></div></section></div><div id="product-view" hidden><div class="product-wrap"><div class="crumb"><a href="#home">Home</a> / Men’s Daily Protocol</div><section class="product-stage"><div class="gallery"><div class="gallery-stage"><img class="" src="https://bult.com/cdn/shop/files/Minimalist_BULT_Supplement_Sachet_Still_Life.png?v=1792035237&width=1300" alt="Daily pouch" loading="eager" decoding="async"><span class="gallery-caption">Daily pouch</span></div>
-<div class="thumbs"><button aria-label="Show daily pouch" aria-pressed="true" data-gallery="https://bult.com/cdn/shop/files/Minimalist_BULT_Supplement_Sachet_Still_Life.png?v=1792035237&width=1300" data-alt="Daily pouch"><img class="" src="https://bult.com/cdn/shop/files/Minimalist_BULT_Supplement_Sachet_Still_Life.png?v=1792035237&width=1300" alt="" loading="eager" decoding="async"></button><button aria-label="Show daily pouch and serving" aria-pressed="false" data-gallery="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/01_One_pack_subscription_offer.jpg?v=1793305987" data-alt="Daily pouch and serving"><img class="" src="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/01_One_pack_subscription_offer.jpg?v=1793305987" alt="" loading="eager" decoding="async"></button><button aria-label="Show dispenser product details" aria-pressed="false" data-gallery="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/02.jpg?v=1793305986" data-alt="Dispenser product details"><img class="" src="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/02.jpg?v=1793305986" alt="" loading="eager" decoding="async"></button><button aria-label="Show core formula details" aria-pressed="false" data-gallery="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/03_CORE_deep_dive.jpg?v=1793347567" data-alt="Core formula details"><img class="" src="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/03_CORE_deep_dive.jpg?v=1793347567" alt="" loading="eager" decoding="async"></button><a class="video-thumb" href="#field-films"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg><span>Videos</span></a></div></div><div class="product-info" id="buy"><p class="kicker"><i></i>30 DAILY POUCHES</p><h1>Men’s Daily Protocol</h1><p>30 daily pouches. Each contains two Core capsules, three Vitality capsules and two Omega softgels.</p><form id="preview-form"><fieldset><legend>Choose how to buy</legend><label class="plan"><input type="radio" name="plan" value="monthly" checked><span><b>Monthly subscription</b><small>Then $89 every 30 days · Free shipping</small></span><strong>$69<small>first box</small><small>$2.30 / day</small></strong></label>
-<label class="plan"><input type="radio" name="plan" value="once"><span><b>One-time purchase</b><small>One box · Standard shipping applies</small></span><strong>$112<small>$3.73 / day</small></strong></label></fieldset><button class="action buy-button" type="submit">Add to bag <span data-selected-price>· $69</span></button><p class="plan-note" data-plan-note>Skip, pause, or cancel your subscription anytime.</p></form><div class="buyer-links"><a href="#ingredients">Ingredients &amp; doses <span>↓</span></a><a href="#field-films">Watch videos <span>↓</span></a></div><details class="purchase-detail"><summary>How to take it &amp; allergens</summary><p>Take one pouch with a meal and water. Omega contains anchovy fish oil. Check your box for the full label.</p></details><a class="guarantee" href="https://bult.com/policies/refund-policy">30-day satisfaction guarantee</a></div></section></div><section class="films section creators" id="field-films"><p class="kicker"><i></i>CREATOR VIDEOS</p><div class="section-heading"><h2>The daily pack in real life.</h2></div><div class="film-grid"><button type="button" class="film-card" data-film="shopify/assets/fw-creator-1.mp4" data-title="From bottles to daily packs" aria-label="Play From bottles to daily packs, 0:24">
-          <div class="film-still"><img class="" src="shopify/assets/fw-creator-1.jpg" alt="" loading="lazy" decoding="async"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg></i><span class="clip-duration">0:24</span></div>
-          <span>From bottles to daily packs</span></button><button type="button" class="film-card" data-film="shopify/assets/fw-creator-2.mp4" data-title="Inside the BULT box" aria-label="Play Inside the BULT box, 0:43">
-          <div class="film-still"><img class="" src="shopify/assets/fw-creator-2.jpg" alt="" loading="lazy" decoding="async"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg></i><span class="clip-duration">0:43</span></div>
-          <span>Inside the BULT box</span></button><button type="button" class="film-card" data-film="shopify/assets/fw-creator-3.mp4" data-title="Reading the label" aria-label="Play Reading the label, 0:52">
-          <div class="film-still"><img class="" src="shopify/assets/fw-creator-3.jpg" alt="" loading="lazy" decoding="async"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg></i><span class="clip-duration">0:52</span></div>
-          <span>Reading the label</span></button><button type="button" class="film-card" data-film="shopify/assets/fw-creator-4.mp4" data-title="Clearing the vitamin shelf" aria-label="Play Clearing the vitamin shelf, 0:59">
-          <div class="film-still"><img class="" src="shopify/assets/fw-creator-4.jpg" alt="" loading="lazy" decoding="async"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg></i><span class="clip-duration">0:59</span></div>
-          <span>Clearing the vitamin shelf</span></button></div></section><section class="ingredients section" id="ingredients"><div><p class="kicker"><i></i>INSIDE EACH POUCH</p><h2>Ingredients and doses</h2><p>See each active ingredient and its amount per daily serving. Omega contains fish (anchovy).</p></div><div><details id="facts-core"><summary><b>Core</b><span>2 capsules</span></summary><p>Vitamins and minerals, including D, K2, B12, and zinc.</p><table><thead><tr><th>Ingredient</th><th>Per serving</th></tr></thead><tbody><tr><td>Vitamin A (beta carotene)</td><td>900 mcg</td></tr><tr><td>Vitamin C</td><td>150 mg</td></tr><tr><td>Vitamin D</td><td>50 mcg</td></tr><tr><td>Vitamin E</td><td>15 mg</td></tr><tr><td>Vitamin K (MK-7)</td><td>120 mcg</td></tr><tr><td>Riboflavin</td><td>5 mg</td></tr><tr><td>Niacin</td><td>20 mg</td></tr><tr><td>Vitamin B6 (P-5-P)</td><td>10 mg</td></tr><tr><td>Folate (L-5-MTHF)</td><td>600 mcg</td></tr><tr><td>Vitamin B12 (methylcobalamin)</td><td>25 mcg</td></tr><tr><td>Magnesium (glycinate + citrate)</td><td>60 mg</td></tr><tr><td>Zinc (picolinate)</td><td>30 mg</td></tr><tr><td>Selenium</td><td>50 mcg</td></tr><tr><td>Copper (gluconate)</td><td>2 mg</td></tr><tr><td>Manganese</td><td>2.3 mg</td></tr><tr><td>Chromium</td><td>100 mcg</td></tr><tr><td>Pre + probiotic blend</td><td>100 mg</td></tr><tr><td>Boron</td><td>2 mg</td></tr></tbody></table></details><details id="facts-vitality"><summary><b>Vitality</b><span>3 capsules</span></summary><p>A blend of L-citrulline malate, KSM-66® ashwagandha, and botanicals.</p><table><thead><tr><th>Ingredient</th><th>Per serving</th></tr></thead><tbody><tr><td>L-citrulline malate</td><td>1 g</td></tr><tr><td>KSM-66® ashwagandha</td><td>400 mg</td></tr><tr><td>Maca root</td><td>150 mg</td></tr><tr><td>Muira puama</td><td>100 mg</td></tr><tr><td>Asian ginseng</td><td>100 mg</td></tr><tr><td>Pygeum</td><td>100 mg</td></tr><tr><td>Epimedium</td><td>80 mg</td></tr><tr><td>Beet root</td><td>50 mg</td></tr></tbody></table></details><details id="facts-omega"><summary><b>Omega</b><span>2 softgels</span></summary><p>Anchovy fish oil with 370 mg EPA and 150 mg DHA per serving.</p><table><thead><tr><th>Ingredient</th><th>Per serving</th></tr></thead><tbody><tr><td>Fish oil (anchovy)</td><td>750 mg</td></tr><tr><td>EPA</td><td>370 mg</td></tr><tr><td>DHA</td><td>150 mg</td></tr><tr><td>Sunflower lecithin</td><td>1,200 mg</td></tr></tbody></table></details></div></section><section class="faq section"><div><p class="kicker"><i></i>PRODUCT QUESTIONS</p><h2>Common questions</h2></div><div><details><summary>What comes in the box?</summary><p>Thirty individually packed daily servings. Each pouch contains two Core capsules, three Vitality capsules, and two Omega softgels.</p></details><details><summary>How do I take the protocol?</summary><p>Take the contents of one pouch with a meal and water each day. Follow the directions on your box.</p></details><details><summary>Does the protocol contain fish?</summary><p>Yes. Omega contains fish oil from anchovies. See the product label for the complete ingredient and allergen information.</p></details><details><summary>Can I buy just one box?</summary><p>Yes. Select the one-time option in the purchase panel for a single delivery.</p></details></div></section><div class="return-buy"><div><p class="kicker"><i></i>MEN’S DAILY PROTOCOL</p><h2>Choose your daily protocol.</h2></div><a class="action" href="#buy">Choose your plan</a></div></div></main><footer><a class="brand" href="#home" aria-label="BULT home"><img class="" src="https://bult.com/cdn/shop/files/BULT_LOGO_Dark.png?v=1762896187&width=600" alt="BULT" loading="eager" decoding="async"></a><div><a href="#protocol">Shop Protocol</a><a href="#formula">Formulas</a><a href="mailto:support@bult.com">Contact</a><a href="https://bult.com/policies/privacy-policy">Privacy</a></div><small>© BULT</small></footer><dialog id="film-dialog"><div class="dialog-top"><strong id="film-title">BULT film</strong><button data-close aria-label="Close video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><video controls playsinline preload="none" aria-labelledby="film-title"></video></dialog>
+<div class="utilities"><a class="nav-shop" href="#buy">Shop Now</a><button class="bag-btn" data-bag aria-label="Open bag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span data-count hidden>0</span></button><button class="menu-btn" aria-label="Toggle navigation" aria-controls="mobile-nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg></button></div></div>
+<nav id="mobile-nav" aria-label="Mobile" hidden><a href="#protocol">Daily Protocol</a><a href="#formula">Ingredients</a><a href="#routine">Our routine</a></nav></header><main id="main"><div id="home-view"><section class="opener reference-hero"><div class="campaign-details"><p class="eyebrow">Men’s Daily Protocol</p><h1>Your daily stack. <em>In one pack.</em></h1><p class="lede">A multivitamin, a men’s vitality blend, and omega-3s. Packed together for 30 days.</p>
+<div class="hero-purchase"><a class="action shop-cta" href="#buy"><span>Get Daily Protocol · $69</span><span aria-hidden="true">→</span></a><p><b>$69</b> first subscription box · Then <b>$89</b> every 30 days</p></div><a class="hero-policy" href="https://bult.com/policies/refund-policy">✓ &nbsp;30-day satisfaction guarantee</a>
+<div class="hero-facts"><div><strong>3</strong><span>Formulas</span></div><div><strong>1</strong><span>Daily pouch</span></div><div><strong>30</strong><span>Day supply</span></div></div></div>
+<div class="campaign-image"><img class="hero-photo" src="https://antoniemykallewis-source.github.io/bult-findings/redesign/assets/bult-product-box-1.webp" alt="Black BULT Men’s Daily Protocol dispenser box" fetchpriority="high"><img class="hero-pouches" src="https://antoniemykallewis-source.github.io/bult-findings/redesign/assets/bult-sachet.webp" alt="Front and back of BULT’s daily pouch"><div class="supply-stamp"><b>30</b><small>DAILY PACKS</small></div></div></section><div class="press-band" aria-label="As seen in"><span>As seen in</span><img class="" src="https://bult.com/cdn/shop/files/image_60_3.png?v=1793225210&width=600" alt="Men’s Fitness" loading="lazy" decoding="async"><img class="" src="https://bult.com/cdn/shop/files/image_56.png?v=1793225187&width=600" alt="Yahoo Finance" loading="lazy" decoding="async"><img class="" src="https://bult.com/cdn/shop/files/image_57.png?v=1793225186&width=600" alt="Associated Press" loading="lazy" decoding="async"><img class="" src="https://bult.com/cdn/shop/files/image_58.png?v=1793225297&width=600" alt="Parade" loading="lazy" decoding="async"></div><section class="section formulas-reference" id="formula"><h2>Three formulas.<br><em>One daily routine.</em></h2><div class="card-grid"><a class="formula-entry" href="#facts-core"><div class="formula-photo"><img class="" src="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/03_CORE_deep_dive.jpg?v=1793347567" alt="Men’s daily training" loading="lazy" decoding="async"></div><div class="formula-copy"><h3>Core</h3><small>2 capsules per pouch</small><p>Vitamins and minerals, including D, K2, B12, and zinc.</p><span class="formula-link">See ingredients ↗</span></div></a><a class="formula-entry" href="#facts-vitality"><div class="formula-photo"><img class="" src="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/04_VITALITY_deep_dive.jpg?v=1793347567" alt="Botanical ingredients" loading="lazy" decoding="async"></div><div class="formula-copy"><h3>Vitality</h3><small>3 capsules per pouch</small><p>A blend of L-citrulline malate, KSM-66® ashwagandha, and botanicals.</p><span class="formula-link">See ingredients ↗</span></div></a><a class="formula-entry" href="#facts-omega"><div class="formula-photo"><img class="" src="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/05_Omega.jpg?v=1793347566" alt="Golden omega softgels" loading="lazy" decoding="async"></div><div class="formula-copy"><h3>Omega</h3><small>2 softgels per pouch</small><p>Anchovy fish oil with 370 mg EPA and 150 mg DHA per serving.</p><span class="formula-link">See ingredients ↗</span></div></a></div></section><section class="reference-routine" id="routine"><div class="routine-stat"><h2>Five capsules.<br>Two softgels.<br><em>One daily pouch.</em></h2></div><div class="routine-steps"><div><img class="" src="https://antoniemykallewis-source.github.io/bult-findings/redesign/assets/bult-product-box-2.webp" alt="A BULT Daily Protocol box" loading="lazy" decoding="async"><h3>Open the box.</h3><p>Start with a month of individually packed servings.</p></div><div><img class="" src="https://antoniemykallewis-source.github.io/bult-findings/redesign/assets/bult-sachet.webp" alt="Two BULT daily packs" loading="lazy" decoding="async"><h3>Grab one pouch.</h3><p>Core, Vitality, and Omega come together in every pack.</p></div><div><img class="" src="https://bult.com/cdn/shop/files/Solitary_Runner_on_a_Sandstone_Slope.png?v=1792035007&width=2400" alt="A man on the trail" loading="lazy" decoding="async"><h3>Take it with a meal.</h3><p>Take your daily serving with food and water.</p></div></div><a class="action" href="#buy">Shop Daily Protocol →</a></section></div><div id="product-view" hidden><div class="product-wrap"><div class="crumb"><a href="#home">Home</a> / Men’s Daily Protocol</div><section class="product-stage"><div class="gallery"><div class="gallery-stage"><img class="" src="https://antoniemykallewis-source.github.io/bult-findings/redesign/assets/bult-product-box-1.webp" alt="30-day dispenser box" loading="eager" decoding="async"><span class="gallery-caption">30-day dispenser box</span></div>
+<div class="thumbs"><button aria-label="Show 30-day dispenser box" aria-pressed="true" data-gallery="https://antoniemykallewis-source.github.io/bult-findings/redesign/assets/bult-product-box-1.webp" data-alt="30-day dispenser box"><img class="" src="https://antoniemykallewis-source.github.io/bult-findings/redesign/assets/bult-product-box-1.webp" alt="" loading="eager" decoding="async"></button><button aria-label="Show daily pouches" aria-pressed="false" data-gallery="https://antoniemykallewis-source.github.io/bult-findings/redesign/assets/bult-sachet.webp" data-alt="Daily pouches"><img class="" src="https://antoniemykallewis-source.github.io/bult-findings/redesign/assets/bult-sachet.webp" alt="" loading="eager" decoding="async"></button><button aria-label="Show three-formula overview" aria-pressed="false" data-gallery="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/02.jpg?v=1793305986" data-alt="Three-formula overview"><img class="" src="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/02.jpg?v=1793305986" alt="" loading="eager" decoding="async"></button><button aria-label="Show ingredient and serving guide" aria-pressed="false" data-gallery="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/07_Supplement_Facts_placeholder.jpg?v=1793347567" data-alt="Ingredient and serving guide"><img class="" src="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/07_Supplement_Facts_placeholder.jpg?v=1793347567" alt="" loading="eager" decoding="async"></button><a class="video-thumb" href="#field-films"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg><span>Videos</span></a></div></div><div class="product-info" id="buy"><p class="kicker"><i></i>30 DAILY POUCHES</p><h1>Men’s Daily Protocol</h1><p>Three daily formulas, already measured into one pouch.</p><ul class="product-points"><li>Multivitamin and minerals</li><li>Men’s vitality blend</li><li>Omega-3s with EPA and DHA</li></ul><form id="preview-form"><fieldset><legend>Choose how to buy</legend><label class="plan subscription-card"><span class="plan-ribbon">Monthly delivery · Free shipping</span><input type="radio" name="plan" value="monthly" checked><span><b>Monthly subscription</b><small>Then $89 every 30 days · Free shipping</small></span><strong>$69<small>first box</small><small>$2.30 / day</small></strong></label>
+<label class="plan"><input type="radio" name="plan" value="once"><span><b>One-time purchase</b><small>One box · Standard shipping applies</small></span><strong>$112<small>$3.73 / day</small></strong></label></fieldset><button class="action buy-button" type="submit">Add to bag <span data-selected-price>· $69</span></button><p class="plan-note" data-plan-note>Skip, pause, or cancel your subscription anytime.</p></form><div class="buyer-links"><a href="#ingredients">Ingredients &amp; doses <span>↓</span></a><a href="#field-films">Watch videos <span>↓</span></a></div><details class="purchase-detail"><summary>How to take it &amp; allergens</summary><p>Take one pouch with a meal and water. Omega contains anchovy fish oil. Check your box for the full label.</p></details><a class="guarantee" href="https://bult.com/policies/refund-policy">30-day satisfaction guarantee</a></div></section></div><section class="community" id="field-films" aria-labelledby="community-title"><div class="community-head"><h2 id="community-title">In the BULT community</h2><button type="button" data-preview-toggle aria-pressed="false" aria-label="Pause video previews">Pause</button></div><div class="community-rail"><button type="button" class="community-clip" data-film="shopify/assets/fw-creator-1.mp4" data-title="From bottles to daily packs" aria-label="Watch From bottles to daily packs with sound, 0:24"><video data-community-preview muted loop playsinline preload="none" poster="shopify/assets/fw-creator-1.jpg" aria-hidden="true"></video></button><button type="button" class="community-clip" data-film="shopify/assets/fw-creator-2.mp4" data-title="Inside the BULT box" aria-label="Watch Inside the BULT box with sound, 0:43"><video data-community-preview muted loop playsinline preload="none" poster="shopify/assets/fw-creator-2.jpg" aria-hidden="true"></video></button><button type="button" class="community-clip" data-film="shopify/assets/fw-creator-3.mp4" data-title="Reading the label" aria-label="Watch Reading the label with sound, 0:52"><video data-community-preview muted loop playsinline preload="none" poster="shopify/assets/fw-creator-3.jpg" aria-hidden="true"></video></button><button type="button" class="community-clip" data-film="shopify/assets/fw-creator-4.mp4" data-title="Clearing the vitamin shelf" aria-label="Watch Clearing the vitamin shelf with sound, 0:59"><video data-community-preview muted loop playsinline preload="none" poster="shopify/assets/fw-creator-4.jpg" aria-hidden="true"></video></button></div></section><section class="ingredients section" id="ingredients"><div><p class="kicker"><i></i>INSIDE EACH POUCH</p><h2>Ingredients and doses</h2><p>See each active ingredient and its amount per daily serving. Omega contains fish (anchovy).</p></div><div><details id="facts-core"><summary><b>Core</b><span>2 capsules</span></summary><p>Vitamins and minerals, including D, K2, B12, and zinc.</p><table><thead><tr><th>Ingredient</th><th>Per serving</th></tr></thead><tbody><tr><td>Vitamin A (beta carotene)</td><td>900 mcg</td></tr><tr><td>Vitamin C</td><td>150 mg</td></tr><tr><td>Vitamin D</td><td>50 mcg</td></tr><tr><td>Vitamin E</td><td>15 mg</td></tr><tr><td>Vitamin K (MK-7)</td><td>120 mcg</td></tr><tr><td>Riboflavin</td><td>5 mg</td></tr><tr><td>Niacin</td><td>20 mg</td></tr><tr><td>Vitamin B6 (P-5-P)</td><td>10 mg</td></tr><tr><td>Folate (L-5-MTHF)</td><td>600 mcg</td></tr><tr><td>Vitamin B12 (methylcobalamin)</td><td>25 mcg</td></tr><tr><td>Magnesium (glycinate + citrate)</td><td>60 mg</td></tr><tr><td>Zinc (picolinate)</td><td>30 mg</td></tr><tr><td>Selenium</td><td>50 mcg</td></tr><tr><td>Copper (gluconate)</td><td>2 mg</td></tr><tr><td>Manganese</td><td>2.3 mg</td></tr><tr><td>Chromium</td><td>100 mcg</td></tr><tr><td>Pre + probiotic blend</td><td>100 mg</td></tr><tr><td>Boron</td><td>2 mg</td></tr></tbody></table></details><details id="facts-vitality"><summary><b>Vitality</b><span>3 capsules</span></summary><p>A blend of L-citrulline malate, KSM-66® ashwagandha, and botanicals.</p><table><thead><tr><th>Ingredient</th><th>Per serving</th></tr></thead><tbody><tr><td>L-citrulline malate</td><td>1 g</td></tr><tr><td>KSM-66® ashwagandha</td><td>400 mg</td></tr><tr><td>Maca root</td><td>150 mg</td></tr><tr><td>Muira puama</td><td>100 mg</td></tr><tr><td>Asian ginseng</td><td>100 mg</td></tr><tr><td>Pygeum</td><td>100 mg</td></tr><tr><td>Epimedium</td><td>80 mg</td></tr><tr><td>Beet root</td><td>50 mg</td></tr></tbody></table></details><details id="facts-omega"><summary><b>Omega</b><span>2 softgels</span></summary><p>Anchovy fish oil with 370 mg EPA and 150 mg DHA per serving.</p><table><thead><tr><th>Ingredient</th><th>Per serving</th></tr></thead><tbody><tr><td>Fish oil (anchovy)</td><td>750 mg</td></tr><tr><td>EPA</td><td>370 mg</td></tr><tr><td>DHA</td><td>150 mg</td></tr><tr><td>Sunflower lecithin</td><td>1,200 mg</td></tr></tbody></table></details></div></section><section class="faq section"><div><p class="kicker"><i></i>PRODUCT QUESTIONS</p><h2>Common questions</h2></div><div><details><summary>What comes in the box?</summary><p>Thirty individually packed daily servings. Each pouch contains two Core capsules, three Vitality capsules, and two Omega softgels.</p></details><details><summary>How do I take the protocol?</summary><p>Take the contents of one pouch with a meal and water each day. Follow the directions on your box.</p></details><details><summary>Does the protocol contain fish?</summary><p>Yes. Omega contains fish oil from anchovies. See the product label for the complete ingredient and allergen information.</p></details><details><summary>Can I buy just one box?</summary><p>Yes. Select the one-time option in the purchase panel for a single delivery.</p></details></div></section><div class="return-buy"><div><p class="kicker"><i></i>MEN’S DAILY PROTOCOL</p><h2>Choose your daily protocol.</h2></div><a class="action" href="#buy">Choose your plan</a></div></div></main><footer class="site-footer"><div class="foot-brand"><a class="brand" href="#home" aria-label="BULT home"><img class="" src="https://bult.com/cdn/shop/files/BULT_LOGO_Dark.png?v=1762896187&width=600" alt="BULT" loading="eager" decoding="async"></a><p>Men’s Daily Protocol</p></div><div class="foot-links"><div><h3>Shop</h3><a href="#protocol">Daily Protocol</a><a href="#buy">Purchase options</a></div><div><h3>Explore</h3><a href="#formula">Our formulas</a><a href="#field-films">Our community</a></div><div><h3>Support</h3><a href="mailto:support@bult.com">Contact BULT</a><a href="https://bult.com/policies/refund-policy">Returns</a><a href="https://bult.com/policies/privacy-policy">Privacy</a></div></div><small>© BULT</small></footer><dialog id="film-dialog"><div class="dialog-top"><strong id="film-title">BULT film</strong><button data-close aria-label="Close video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><video controls playsinline preload="none" aria-labelledby="film-title"></video></dialog>
 <dialog id="bag-dialog"><div class="dialog-top"><h2>Your bag</h2><button data-close aria-label="Close bag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div data-bag-body></div></dialog><script>(() => {
   const $ = (selector, parent = document) => parent.querySelector(selector);
   const $$ = (selector, parent = document) => Array.from(parent.querySelectorAll(selector));
@@ -289,6 +379,46 @@ header{position:sticky;top:0;z-index:8}
     $('#mobile-nav').hidden = true;
     menu.setAttribute('aria-expanded', 'false');
   }));
+  const previews = new Map();
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) previews.set(entry.target, entry.isIntersecting && entry.intersectionRatio >= .45);
+    updatePreviews();
+  }, {threshold:[0,.45,.95]}) : null;
+  function updatePreviews() {
+    const active = !paused && !document.hidden && !document.querySelector('dialog[open]');
+    for (const [video,visible] of previews) {
+      if (active && visible) {
+        if (!video.hasAttribute('src')) video.src = video.closest('[data-film]').dataset.film;
+        video.muted = true;
+        video.play().catch(() => {});
+      } else video.pause();
+    }
+    for (const toggle of $$('[data-preview-toggle]')) {
+      toggle.textContent = paused ? 'Play' : 'Pause';
+      toggle.setAttribute('aria-label', (paused ? 'Play' : 'Pause')+' video previews');
+      toggle.setAttribute('aria-pressed', String(paused));
+    }
+  }
+  function registerPreviews(root) {
+    for (const video of root.querySelectorAll('[data-community-preview]')) {
+      previews.set(video,false);
+      observer?.observe(video);
+    }
+    updatePreviews();
+  }
+  document.addEventListener('click',event=>{
+    if (event.target.closest('[data-preview-toggle]')) {paused = !paused;updatePreviews()}
+  });
+  document.addEventListener('visibilitychange',updatePreviews);
+  document.addEventListener('toggle',event=>{if (event.target.tagName === 'DIALOG') updatePreviews()},true);
+  motion.addEventListener('change',event=>{paused=event.matches;updatePreviews()});
+  document.addEventListener('shopify:section:load',e=>registerPreviews(e.target));
+  document.addEventListener('shopify:section:unload',e=>{
+    for (const video of e.target.querySelectorAll('[data-community-preview]')) {observer?.unobserve(video);video.pause();previews.delete(video)}
+  });
+  registerPreviews(document);
   const player = $('#film-dialog video');
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-film]');
@@ -296,12 +426,15 @@ header{position:sticky;top:0;z-index:8}
     $('#film-title').textContent = trigger.dataset.title;
     player.src = trigger.dataset.film;
     $('#film-dialog').showModal();
+    updatePreviews();
+    player.muted = false;
     player.play().catch(() => {});
   });
   $('#film-dialog')?.addEventListener('close', () => {
     player.pause();
     player.removeAttribute('src');
     player.load();
+    updatePreviews();
   });
   $$('dialog').forEach(dialog => {
     $('[data-close]', dialog)?.addEventListener('click', () => dialog.close());
@@ -326,6 +459,52 @@ header{position:sticky;top:0;z-index:8}
   }
   openIngredient();
   window.addEventListener('hashchange', openIngredient);
+  const shopBag = $('#shop-bag');
+  if (shopBag) {
+    let busy = false;
+    const open = () => {if (!shopBag.open) shopBag.showModal();updatePreviews()};
+    shopBag.addEventListener('close', updatePreviews);
+    function renderCart(markup) {
+      if (!markup) throw Error('Missing cart section');
+      const next = new DOMParser().parseFromString(markup,'text/html').querySelector('[data-drawer-content]');
+      if (!next) throw Error('Missing cart contents');
+      shopBag.querySelector('[data-drawer-content]').replaceWith(next);
+      const badge = document.querySelector('.bag-btn span');
+      if (badge) {badge.textContent=next.dataset.count;badge.hidden=next.dataset.count==='0'}
+      document.querySelector('.bag-btn')?.setAttribute('aria-label','View bag, '+next.dataset.count+' items');
+    }
+    async function changeCart(path, body, refocus) {
+      if (busy) return;
+      busy = true;
+      shopBag.setAttribute('aria-busy','true');
+      const error = shopBag.querySelector('[data-cart-error]');
+      error.textContent = '';
+      try {
+        body.set('sections','fw-cart-drawer');
+        body.set('sections_url',location.pathname);
+        const response = await fetch(path,{method:'POST',body,headers:{Accept:'application/json'}});
+        const result = await response.json();
+        if (!response.ok) {error.textContent=result.description || 'Please check your selection and try again.';open();return}
+        renderCart(result.sections?.['fw-cart-drawer']);
+        open();
+        if (refocus) (Array.from(shopBag.querySelectorAll('[data-key]')).find(el=>el.dataset.key===refocus)||shopBag.querySelector('[data-cart-close]')).focus();
+      } catch {location.assign(shopBag.dataset.cartPath)}
+      finally {busy=false;shopBag.removeAttribute('aria-busy')}
+    }
+    document.addEventListener('submit',event=>{
+      const form=event.target.closest('[data-brw-buy] form');
+      if (!form || !window.fetch) return;
+      event.preventDefault();
+      changeCart(shopBag.dataset.addPath,new FormData(form));
+    });
+    document.addEventListener('click',event=>{
+      const trigger=event.target.closest('a.bag-btn');
+      if (trigger && !event.metaKey && !event.ctrlKey) {event.preventDefault();open()}
+      if (event.target.closest('[data-cart-close]')) shopBag.close();
+      const qty=event.target.closest('#shop-bag [data-qty]');
+      if (qty) changeCart(shopBag.dataset.changePath,new URLSearchParams({id:qty.dataset.key,quantity:qty.dataset.qty}),qty.dataset.key);
+    });
+  }
   const previewBag = $('[data-bag]');
   if (!previewBag) return;
   const choices = {
@@ -349,9 +528,9 @@ header{position:sticky;top:0;z-index:8}
     let total = 0;
     const lines = Object.entries(choices).filter(([key]) => cart[key]).map(([key, plan]) => {
       total += plan.price * cart[key];
-      return '<div class="bag-line"><img src="https://cdn.shopify.com/s/files/1/0710/2310/0060/files/01_One_pack_subscription_offer.jpg?v=1793305987" alt=""><div><b>Men’s Daily Protocol</b><small>'+plan.title+'</small><small>'+plan.note+'</small><div class="quantity"><button data-adjust="-1" data-key="'+key+'" aria-label="Remove one '+plan.title+' box">−</button><span>'+cart[key]+'</span><button data-adjust="1" data-key="'+key+'" aria-label="Add one '+plan.title+' box">+</button></div></div><b>$'+plan.price*cart[key]+'</b></div>';
+      return '<div class="bag-line"><img src="https://antoniemykallewis-source.github.io/bult-findings/redesign/assets/bult-product-box-1.webp" alt=""><div><b>Men’s Daily Protocol</b><small>'+plan.title+'</small><small>'+plan.note+'</small><div class="quantity"><button data-adjust="-1" data-key="'+key+'" aria-label="Remove one '+plan.title+' box">−</button><span>'+cart[key]+'</span><button data-adjust="1" data-key="'+key+'" aria-label="Add one '+plan.title+' box">+</button></div></div><b>$'+plan.price*cart[key]+'</b></div>';
     }).join('');
-    $('[data-bag-body]').innerHTML = count ? lines+(cart.monthly ? '<p class="bag-note">Monthly renewal for '+cart.monthly+' box'+(cart.monthly === 1 ? '' : 'es')+': $'+(89*cart.monthly)+' every 30 days.</p>' : '')+'<p class="bag-total"><b>Subtotal today</b><b>$'+total+'</b></p><p class="bag-note">This is a design preview. For checkout, choose your plan on BULT’s live store.</p><a class="action" href="https://bult.com/products/protocol">Visit the live store</a>' : '<p class="empty-copy">Your bag is empty.</p><a class="action" href="#protocol">Explore the protocol</a>';
+    $('[data-bag-body]').innerHTML = count ? (cart.monthly && !cart.once ? '<p class="cart-banner">✓ &nbsp;Free shipping on your subscription</p>' : '')+lines+'<div class="cart-summary"><h3>Order summary</h3>'+(cart.monthly ? '<p class="bag-note">Monthly renewal for '+cart.monthly+' box'+(cart.monthly === 1 ? '' : 'es')+': $'+(89*cart.monthly)+' every 30 days.</p>' : '')+'<p class="bag-total"><b>Subtotal today</b><b>$'+total+'</b></p><p class="bag-note">This is a design preview. For checkout, choose your plan on BULT’s live store.</p><a class="action" href="https://bult.com/products/protocol">Continue to BULT.com →</a></div>' : '<p class="empty-copy">Your bag is empty.</p><a class="action" href="#protocol">Explore the protocol</a>';
   }
   function change(key, amount) {
     cart[key] = Math.max(0, Math.min(99, cart[key]+amount));
