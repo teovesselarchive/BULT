@@ -49,6 +49,14 @@
         "creator_4"
       ]
     },
+    "spotlight": {
+      "type": "fw-spotlight",
+      "settings": {}
+    },
+    "routine": {
+      "type": "fw-routine",
+      "settings": {}
+    },
     "assurance": {
       "type": "fw-assurance",
       "settings": {}
@@ -56,13 +64,20 @@
     "details": {
       "type": "fw-details",
       "settings": {}
+    },
+    "reviews": {
+      "type": "fw-reviews",
+      "settings": {}
     }
   },
   "order": [
     "protocol",
     "comparison",
     "videos",
+    "spotlight",
+    "routine",
     "assurance",
-    "details"
+    "details",
+    "reviews"
   ]
 }

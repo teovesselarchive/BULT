@@ -52,9 +52,7 @@
   });
   // Banners share one pause control. Each community rail respects its own focus and swipe state.
   const bannerToggle = $('[data-banner-toggle]');
-  const announcementSlides = $$('.ann-messages span');
   let bannersPaused = motion.matches;
-  let bannerIndex = 0;
   function updateBanners() {
     document.documentElement.classList.toggle('banners-paused', bannersPaused);
     if (!bannerToggle) return;
@@ -65,13 +63,6 @@
   bannerToggle?.addEventListener('click', () => {bannersPaused = !bannersPaused;updateBanners()});
   motion.addEventListener('change', e=>{bannersPaused=e.matches;updateBanners()});
   updateBanners();
-  window.setInterval(()=>{
-    if (bannersPaused || document.hidden || announcementSlides.length < 2 || $('.announcement')?.matches(':hover, :focus-within')) return;
-    announcementSlides[bannerIndex].hidden = true;
-    bannerIndex = (bannerIndex + 1) % announcementSlides.length;
-    announcementSlides[bannerIndex].hidden = false;
-  }, 4500);
-
   const railState = new WeakMap();
   function holdRail(event) {
     const rail = event.target.closest('.community-rail');
@@ -96,16 +87,64 @@
     }
   }, 4200);
 
-  document.addEventListener('click',event=>{
-    const btn=event.target.closest('[data-compare]');
-    if (!btn) return;
-    const section=btn.closest('[data-comparison]');
-    const mode=btn.dataset.compare;
-    for (const item of $$('[data-compare]',section)) item.setAttribute('aria-pressed',String(item===btn));
-    for (const cell of $$('[data-other]',section)) cell.hidden=cell.dataset.other!==mode;
-    $('[data-other-title]',section).textContent=btn.textContent;
+  function selectTab(tab) {
+    const panel = tab.closest('[data-pouch-tabs]');
+    for (const button of panel.querySelectorAll('[role=tab]')) {
+      const selected=button===tab;
+      button.setAttribute('aria-selected',String(selected));
+      button.tabIndex=selected?0:-1;
+      document.getElementById(button.getAttribute('aria-controls')).hidden=!selected;
+    }
+  }
+  document.addEventListener('click',e=>{
+    const tab=e.target.closest('[data-pouch-tabs] [role=tab]');
+    if (tab) selectTab(tab);
+  });
+  document.addEventListener('keydown',e=>{
+    const tab=e.target.closest('[data-pouch-tabs] [role=tab]');
+    if (!tab || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    const tabs=Array.from(tab.parentElement.querySelectorAll('[role=tab]'));
+    const index=e.key==='Home'?0:e.key==='End'?tabs.length-1:1-tabs.indexOf(tab);
+    e.preventDefault();selectTab(tabs[index]);tabs[index].focus();
   });
 
+  const sticky=$('[data-sticky]');
+  if(sticky) {
+    let scheduled=false;
+    function currentForm() {
+      return $$('[data-preview-form], [data-brw-buy] form').find(form=>form.getClientRects().length);
+    }
+    function refreshSticky() {
+      scheduled=false;
+      const form=currentForm();
+      const submit=form?.querySelector('[type=submit]');
+      const selected=form?.querySelector('input[type=radio]:checked');
+      const rect=submit?.getBoundingClientRect();
+      const hero=$('.reference-hero');
+      const heroVisible=hero?.getClientRects().length && hero.getBoundingClientRect().bottom>100;
+      sticky.hidden=!selected || !submit || submit.disabled || !!$('dialog[open]') || !!heroVisible || (rect.top<innerHeight && rect.bottom>0);
+      if(sticky.hidden) return;
+      const monthly=selected.name==='selling_plan'?!!selected.value:selected.value==='monthly';
+      const text=submit.querySelector('[data-selected-price],[data-button-price]')?.textContent.trim();
+      const planTerms=selected.closest('label')?.querySelector('.brw-choice small, input + span small')?.textContent;
+      sticky.querySelector('[data-sticky-plan]').textContent=monthly?(planTerms||'Monthly delivery · Free shipping'):'One-time purchase';
+      sticky.querySelector('[data-sticky-add] span').textContent=selected.dataset.price?'· '+selected.dataset.price:(text||'');
+    }
+    function scheduleSticky(){if(!scheduled){scheduled=true;requestAnimationFrame(refreshSticky)}}
+    for(const name of ['scroll','resize','hashchange','pageshow']) window.addEventListener(name,scheduleSticky,{passive:true});
+    for(const name of ['change','toggle','shopify:section:load']) document.addEventListener(name,scheduleSticky,true);
+    sticky.addEventListener('click',e=>{
+      const form=currentForm();if(!form) return;
+      if(e.target.closest('[data-sticky-add]')) {
+        const submit=form.querySelector('[type=submit]');
+        if(submit && !submit.disabled) form.requestSubmit(submit);
+      } else if(e.target.closest('[data-sticky-plan]')) {
+        form.scrollIntoView({block:'center',behavior:motion.matches?'instant':'smooth'});
+        form.querySelector('input:checked')?.focus({preventScroll:true});
+      }
+    });
+    scheduleSticky();
+  }
   registerPreviews(document);
   const player = $('#film-dialog video');
   document.addEventListener('click', event => {
@@ -144,7 +183,7 @@
     const id = window.location.hash.slice(1);
     if (!id.startsWith('facts-')) return;
     const section = document.getElementById(id);
-    if (section instanceof HTMLDetailsElement) section.open = true;
+    if (section instanceof HTMLDetailsElement) {section.closest('.pouch-fold').open=true;section.open=true;}
   }
   openIngredient();
   window.addEventListener('hashchange', openIngredient);
@@ -182,6 +221,7 @@
     for (const el of displays) el.textContent=text;
   }
 
+  showDelivery();
   const shopBag = $('#shop-bag');
   if (shopBag) {
     let busy = false;
@@ -224,6 +264,8 @@
       const trigger=event.target.closest('a.bag-btn');
       if (trigger && !event.metaKey && !event.ctrlKey) {event.preventDefault();open()}
       if (event.target.closest('[data-cart-close]')) shopBag.close();
+      const plan=event.target.closest('#shop-bag [data-plan-change]');
+      if (plan) changeCart(shopBag.dataset.changePath,new URLSearchParams({line:plan.dataset.line,quantity:plan.dataset.quantity,selling_plan:plan.dataset.planChange}),plan.dataset.key);
       const qty=event.target.closest('#shop-bag [data-qty]');
       if (qty) changeCart(shopBag.dataset.changePath,new URLSearchParams({id:qty.dataset.key,quantity:qty.dataset.qty}),qty.dataset.key);
     });

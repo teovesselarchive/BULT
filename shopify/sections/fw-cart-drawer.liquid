@@ -1,28 +1,67 @@
 <dialog id="shop-bag" data-cart-path="{{ routes.cart_url }}" data-add-path="{{ routes.cart_add_url }}.js" data-change-path="{{ routes.cart_change_url }}.js" aria-labelledby="cart-heading">
-  <div class="drawer-content" data-drawer-content data-count="{{ cart.item_count }}">
-    <div class="dialog-top"><h2 id="cart-heading">Your bag ({{ cart.item_count }})</h2><button type="button" aria-label="Close bag" data-cart-close>×</button></div>
-    {% if cart.empty? %}
-      <p class="empty-copy">Your bag is empty.</p><a class="action" href="{% render 'fw-product-url' %}">Explore Daily Protocol</a>
-    {% else %}
-      {% for item in cart.items %}
-        <div class="bag-line">
-          {% if item.image %}{{ item.image | image_url: width: 160 | image_tag: loading: 'lazy' }}{% endif %}
-          <div><b>{{ item.product.title | escape }}</b>
+<div data-drawer-content data-count="{{ cart.item_count }}">
+  <div class="dialog-top"><h2 id="cart-heading">Your cart <small class="cart-count">{{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}</small></h2><button type="button" aria-label="Close cart" data-cart-close>×</button></div>
+  {% if cart.item_count == 0 %}
+    <p class="empty-copy">Your cart is empty.</p><a class="action" href="{% render 'fw-product-url' %}">Explore Daily Protocol</a>
+  {% else %}
+    {% assign free_shipping = false %}
+    {% assign subscriber_tag = settings.fw_subscriber_tag | strip %}
+    {% if subscriber_tag != blank and customer.tags contains subscriber_tag %}{% assign free_shipping = true %}{% endif %}
+    {% assign plan_savings = 0 %}
+    {% for item in cart.items %}
+      {% if item.selling_plan_allocation %}
+        {% assign free_shipping = true %}
+        {% assign per_box_saving = item.variant.price | minus: item.selling_plan_allocation.price | at_least: 0 %}
+        {% assign savings = per_box_saving | times: item.quantity %}
+        {% assign plan_savings = plan_savings | plus: savings %}
+      {% endif %}
+    {% endfor %}
+    <p class="cart-banner">{% if free_shipping %}✓ &nbsp; Free subscriber shipping{% else %}Subscribers get free shipping on every order{% endif %}</p>
+    {% assign excluded = settings.restricted_selling_plan_ids | default: '' | remove: ' ' | prepend: ',' | append: ',' %}
+    {% assign protocol = settings.fw_protocol_product | default: all_products['protocol'] %}
+    {% for item in cart.items %}
+      {% assign monthly = nil %}
+      {% unless excluded contains ',2306146460,' %}
+        {% for allocation in item.variant.selling_plan_allocations %}
+          {% assign plan_id = allocation.selling_plan.id | append: '' %}
+          {% if plan_id == '2306146460' %}{% assign monthly = allocation %}{% break %}{% endif %}
+        {% endfor %}
+      {% endunless %}
+      <div class="bag-line">
+        {% if item.image %}{{ item.image | image_url: width: 180 | image_tag: loading: 'lazy' }}{% endif %}
+        <div><b>{{ item.product.title | escape }}</b>
           {% unless item.product.has_only_default_variant %}<small>{{ item.variant.title | escape }}</small>{% endunless %}
-          <small>{{ item.selling_plan_allocation.selling_plan.name | default: 'One-time purchase' | escape }}</small>
-          {% render 'fw-renewal', item: item %}
-          <div class="quantity"><button type="button" data-key="{{ item.key | escape }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Remove one {{ item.title | escape }}">−</button><span>{{ item.quantity }}</span><button type="button" data-key="{{ item.key | escape }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Add one {{ item.title | escape }}">+</button></div></div>
-          <b>{{ item.final_line_price | money }}</b>
-        </div>
-      {% endfor %}
-      <div class="delivery-window"><div><small>Estimated delivery</small><b data-delivery></b></div><span>Standard ground · Contiguous U.S.</span></div>
-      <div class="cart-summary"><h3>Order summary</h3>{% if cart.total_discount > 0 %}<p><span>Discounts</span><b>−{{ cart.total_discount | money }}</b></p>{% endif %}<p>Shipping and taxes calculated at checkout.</p>
-      <p class="bag-total"><b>Subtotal</b><b>{{ cart.total_price | money_with_currency }}</b></p>
-      <form action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="action">Checkout →</button></form></div>
-    {% endif %}
-  </div>
-  <p data-cart-error role="status"></p>
+          {% if item.product.id == protocol.id %}<details class="cart-contents"><summary>Inside the box</summary><p>30 pouches. Each contains two Core capsules, three Vitality capsules and two Omega softgels.</p></details>{% endif %}
+          <div class="quantity"><button data-key="{{ item.key | escape }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Remove one box">−</button><span>{{ item.quantity }}</span><button data-key="{{ item.key | escape }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Add one box">+</button></div>
+        </div><div class="line-end"><button data-key="{{ item.key | escape }}" data-qty="0" aria-label="Remove {{ item.title | escape }}">Remove</button><b>{{ item.final_line_price | money }}</b></div>
+        {% if item.selling_plan_allocation %}
+          {% assign active_id = item.selling_plan_allocation.selling_plan.id | append: '' %}
+          {% if active_id == '2306146460' and item.variant.requires_selling_plan != true and item.product.requires_selling_plan != true %}
+            <button class="cart-plan" role="switch" aria-label="Monthly subscription for this item" aria-checked="true" data-plan-change="" data-line="{{ forloop.index }}" data-quantity="{{ item.quantity }}" data-key="{{ item.key | escape }}"><i></i><span><b>Subscribed</b><small>Monthly delivery · Free shipping</small></span></button>
+          {% else %}<small class="cart-plan">{{ item.selling_plan_allocation.selling_plan.name | escape }} · Free shipping</small>{% endif %}
+          <div class="renewal-line">{% render 'fw-renewal', item: item %}</div>
+        {% elsif monthly and item.product.id == protocol.id %}
+          {% assign renewal_price = monthly.price %}
+          {% assign first_stage = monthly.selling_plan.price_adjustments | first %}
+          {% if monthly.price_adjustments.size == 2 %}
+            {% assign next_stage = monthly.price_adjustments | last %}
+            {% assign renewal_price = next_stage.price %}
+          {% elsif first_stage.order_count %}{% assign renewal_price = item.variant.price %}{% endif %}
+          <button class="cart-plan" role="switch" aria-label="Monthly subscription for this item" aria-checked="false" data-plan-change="{{ monthly.selling_plan.id }}" data-line="{{ forloop.index }}" data-quantity="{{ item.quantity }}" data-key="{{ item.key | escape }}"><i></i><span><b>Subscribe monthly</b><small>{{ monthly.price | money }} per box today · {{ renewal_price | money }} monthly after that · Free shipping</small></span></button>
+        {% endif %}
+      </div>
+    {% endfor %}
+    <div class="delivery-window"><div><small>Estimated delivery</small><b data-delivery></b></div><span>Standard ground · Contiguous U.S.</span></div>
+    <div class="cart-summary">
+      {% if plan_savings > 0 %}<p><span>Subscription savings today</span><b>−{{ plan_savings | money }}</b></p>{% endif %}
+      {% if cart.total_discount > 0 %}<p><span>Discounts</span><b>−{{ cart.total_discount | money }}</b></p>{% endif %}
+      <p><span>Shipping</span><b>{% if free_shipping %}Free{% else %}Calculated at checkout{% endif %}</b></p>
+      <p class="bag-total"><b>Subtotal today</b><b>{{ cart.total_price | money_with_currency }}</b></p>
+      <form action="{{ routes.cart_url }}" method="post"><a href="{{ routes.cart_url }}">View cart</a><button type="submit" name="checkout" class="action">Checkout →</button></form>
+    </div>
+  {% endif %}
+</div><p data-cart-error role="status"></p>
 </dialog>
 {% schema %}
-{"name":"BULT bag","settings":[]}
+{"name":"BULT cart","settings":[]}
 {% endschema %}
