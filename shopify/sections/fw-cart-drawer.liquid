@@ -15,6 +15,7 @@
           <b>{{ item.final_line_price | money }}</b>
         </div>
       {% endfor %}
+      <div class="delivery-window"><div><small>Estimated delivery</small><b data-delivery></b></div><span>Standard ground · Contiguous U.S.</span></div>
       <div class="cart-summary"><h3>Order summary</h3>{% if cart.total_discount > 0 %}<p><span>Discounts</span><b>−{{ cart.total_discount | money }}</b></p>{% endif %}<p>Shipping and taxes calculated at checkout.</p>
       <p class="bag-total"><b>Subtotal</b><b>{{ cart.total_price | money_with_currency }}</b></p>
       <form action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="action">Checkout →</button></form></div>

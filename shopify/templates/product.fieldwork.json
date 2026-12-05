@@ -5,6 +5,10 @@
       "type": "fw-protocol",
       "settings": {}
     },
+    "comparison": {
+      "type": "fw-comparison",
+      "settings": {}
+    },
     "videos": {
       "type": "fw-videos",
       "settings": {},
@@ -45,6 +49,10 @@
         "creator_4"
       ]
     },
+    "assurance": {
+      "type": "fw-assurance",
+      "settings": {}
+    },
     "details": {
       "type": "fw-details",
       "settings": {}
@@ -52,7 +60,9 @@
   },
   "order": [
     "protocol",
+    "comparison",
     "videos",
+    "assurance",
     "details"
   ]
 }

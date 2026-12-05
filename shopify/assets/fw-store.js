@@ -50,12 +50,69 @@
   document.addEventListener('shopify:section:unload',e=>{
     for (const video of e.target.querySelectorAll('[data-community-preview]')) {observer?.unobserve(video);video.pause();previews.delete(video)}
   });
+  // Banners share one pause control. Each community rail respects its own focus and swipe state.
+  const bannerToggle = $('[data-banner-toggle]');
+  const announcementSlides = $$('.ann-messages span');
+  let bannersPaused = motion.matches;
+  let bannerIndex = 0;
+  function updateBanners() {
+    document.documentElement.classList.toggle('banners-paused', bannersPaused);
+    if (!bannerToggle) return;
+    bannerToggle.textContent = bannersPaused ? '▷' : 'Ⅱ';
+    bannerToggle.setAttribute('aria-pressed', String(bannersPaused));
+    bannerToggle.setAttribute('aria-label', bannersPaused ? 'Play rotating banners' : 'Pause rotating banners');
+  }
+  bannerToggle?.addEventListener('click', () => {bannersPaused = !bannersPaused;updateBanners()});
+  motion.addEventListener('change', e=>{bannersPaused=e.matches;updateBanners()});
+  updateBanners();
+  window.setInterval(()=>{
+    if (bannersPaused || document.hidden || announcementSlides.length < 2 || $('.announcement')?.matches(':hover, :focus-within')) return;
+    announcementSlides[bannerIndex].hidden = true;
+    bannerIndex = (bannerIndex + 1) % announcementSlides.length;
+    announcementSlides[bannerIndex].hidden = false;
+  }, 4500);
+
+  const railState = new WeakMap();
+  function holdRail(event) {
+    const rail = event.target.closest('.community-rail');
+    if (rail) railState.set(rail,{until:Date.now()+9000, left:false});
+  }
+  for (const event of ['pointerdown','wheel','touchmove','keydown']) document.addEventListener(event,holdRail,{passive:true});
+  window.setInterval(()=>{
+    if (paused || document.hidden || $('dialog[open]')) return;
+    for (const rail of $$('.community-rail')) {
+      const first=rail.firstElementChild;
+      const limit=rail.scrollWidth-rail.clientWidth;
+      const state=railState.get(rail)||{until:0,left:false};
+      if (!first || limit<3 || state.until>Date.now() || rail.contains(document.activeElement)) continue;
+      if (window.matchMedia('(hover: hover)').matches && rail.matches(':hover')) continue;
+      if (![...rail.querySelectorAll('video')].some(v=>previews.get(v))) continue;
+      const pos=rail.scrollLeft;
+      if (pos>=limit-2) state.left=true;
+      if (pos<=2) state.left=false;
+      const step=first.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||0);
+      rail.scrollTo({left:Math.max(0,Math.min(limit,pos+(state.left?-step:step))),behavior:motion.matches?'auto':'smooth'});
+      railState.set(rail,state);
+    }
+  }, 4200);
+
+  document.addEventListener('click',event=>{
+    const btn=event.target.closest('[data-compare]');
+    if (!btn) return;
+    const section=btn.closest('[data-comparison]');
+    const mode=btn.dataset.compare;
+    for (const item of $$('[data-compare]',section)) item.setAttribute('aria-pressed',String(item===btn));
+    for (const cell of $$('[data-other]',section)) cell.hidden=cell.dataset.other!==mode;
+    $('[data-other-title]',section).textContent=btn.textContent;
+  });
+
   registerPreviews(document);
   const player = $('#film-dialog video');
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-film]');
     if (!trigger) return;
-    $('#film-title').textContent = trigger.dataset.title;
+    player.setAttribute('aria-label', trigger.dataset.title || 'BULT community video');
+    player.poster = trigger.querySelector('video')?.poster || '';
     player.src = trigger.dataset.film;
     $('#film-dialog').showModal();
     updatePreviews();
@@ -91,10 +148,44 @@
   }
   openIngredient();
   window.addEventListener('hashchange', openIngredient);
+  // Standard ground estimate for the contiguous US. Advance weekdays using calendar dates, independent of DST.
+  function deliveryWindow(now = new Date()) {
+    const date = new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+    const afterCutoff = now.getHours() >= 12;
+    function businessDay(d) {
+      const day=d.getUTCDay(), month=d.getUTCMonth()+1, n=d.getUTCDate();
+      if (day===0 || day===6) return false;
+      // Common US shipping holidays and their observed weekdays.
+      const stamp=d.getTime(), year=d.getUTCFullYear();
+      for (const [y,m,k] of [[year,1,1],[year+1,1,1],[year,6,19],[year,7,4],[year,11,11],[year,12,25]]) {
+        const actual=new Date(Date.UTC(y,m-1,k));
+        const observed=actual.getUTCDate()+(actual.getUTCDay()===6?-1:actual.getUTCDay()===0?1:0);
+        if (stamp===Date.UTC(y,m-1,observed)) return false;
+      }
+      return !(day===1 && (([1,2].includes(month) && n>=15 && n<=21) || (month===5 && n>=25) || (month===9 && n<=7) || (month===10 && n>=8 && n<=14)) || month===11 && day===4 && n>=22 && n<=28);
+    }
+    function advance(d,count) {
+      const next=new Date(d);
+      while(count>0) {next.setUTCDate(next.getUTCDate()+1);if(businessDay(next)) count--}
+      return next;
+    }
+    const start=afterCutoff || !businessDay(date) ? advance(date,1) : date;
+    const ship=advance(start,1);
+    return [advance(ship,3),advance(ship,7)];
+  }
+  function showDelivery() {
+    const displays=$$('[data-delivery]');
+    if (!displays.length) return;
+    const [start,end]=deliveryWindow();
+    const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',...(start.getUTCFullYear()!==end.getUTCFullYear()?{year:'numeric'}:{})});
+    const text=fmt.formatRange ? fmt.formatRange(start,end) : fmt.format(start)+' – '+fmt.format(end);
+    for (const el of displays) el.textContent=text;
+  }
+
   const shopBag = $('#shop-bag');
   if (shopBag) {
     let busy = false;
-    const open = () => {if (!shopBag.open) shopBag.showModal();updatePreviews()};
+    const open = () => {showDelivery();if (!shopBag.open) shopBag.showModal();updatePreviews()};
     shopBag.addEventListener('close', updatePreviews);
     function renderCart(markup) {
       if (!markup) throw Error('Missing cart section');
