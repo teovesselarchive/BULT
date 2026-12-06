@@ -643,7 +643,8 @@ label:has(input:disabled) .plan-mark {opacity:.55}
 .refund-card>summary::marker,.refund-card>summary::-webkit-details-marker {display:none;content:''}
 .refund-card>summary:after {display:none}
 .refund-card .order-icon {color:#f2c79c;background:#504033}
-.refund-card strong {display:block;color:inherit;font-size:clamp(.91rem,1.15vw,1.04rem);line-height:1.24}
+.refund-card summary>span:nth-child(2) {color:#fffaf1;font-family:inherit}
+.refund-card strong {display:block;color:#fffaf1;font-size:clamp(.91rem,1.15vw,1.04rem);line-height:1.24}
 .refund-card small {margin-top:.12rem;color:#e9d3bb}
 .refund-plus {margin-left:auto;color:#f2c79c;font-size:1.25rem;transition:rotate .2s}
 .refund-card[open] .refund-plus {rotate:45deg}
@@ -653,6 +654,7 @@ label:has(input:disabled) .plan-mark {opacity:.55}
 :is(#bag-dialog,#shop-bag) .dialog-top {flex:none;padding:.8rem 1rem;margin:0}
 [data-drawer-content],[data-bag-body]{min-height:0;display:flex;flex:1;flex-direction:column}
 .bag-scroll {overflow:auto;flex:1;min-height:0;padding:.2rem 1rem .75rem;overscroll-behavior:contain}
+.bag-scroll .cart-summary>p>b {flex:none;white-space:nowrap}
 .bag-scroll .cart-summary {margin:.75rem 0 0}
 .bag-pay {flex:none;display:grid;gap:.45rem;padding:.65rem 1rem max(.7rem,env(safe-area-inset-bottom));background:#fffaf3;border-top:1px solid #c7bca9}
 .bag-pay .action {width:100%;margin:0;min-height:46px;background:var(--copper);color:white;border-radius:3rem;text-transform:none}
