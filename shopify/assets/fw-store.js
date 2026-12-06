@@ -308,64 +308,126 @@
   }
 })();
 
-// The demo uses the shopper’s device voice. A merchant recording uses native audio.
+// Preserve native radio, keyboard and selling-plan behavior. A second tap on
+// the already-selected monthly option gets the same small acknowledgement.
 (() => {
-  const synth = window.speechSynthesis;
-  if (!synth || !window.SpeechSynthesisUtterance) return;
-  let active = null;
-  let utterance = null;
-  function stop() {
-    if (!active) return;
-    active.textContent = 'Play note';
-    active.setAttribute('aria-pressed', 'false');
-    active = null;
-    utterance = null;
-    synth.cancel();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let lastInput, lastAt = -Infinity;
+  const animations = new WeakMap();
+  function acknowledge(event) {
+    const input = event.target;
+    if (!input.matches?.('.plan input[type=radio], .brw-plan input[type=radio]') || !input.checked || input.disabled || reduce.matches) return;
+    const mark = input.nextElementSibling;
+    if (!mark?.matches('.plan-mark') || !mark.animate) return;
+    const now = performance.now();
+    if (input === lastInput && now - lastAt < 60) return;
+    lastInput = input;
+    lastAt = now;
+    animations.get(mark)?.cancel();
+    animations.set(mark, mark.animate([
+      {transform:'scale(.84)'}, {transform:'scale(1.13)',offset:.55}, {transform:'scale(1)'}
+    ], {duration:250,easing:'cubic-bezier(.2,.78,.25,1)'}));
   }
-  function setup(root) {
-    for (const button of root.querySelectorAll('[data-demo-play][hidden]')) {
+  document.addEventListener('change', acknowledge);
+  document.addEventListener('click', acknowledge);
+})();
+
+(() => {
+  const players = new Map();
+  const synth = window.speechSynthesis;
+  function init(root) {
+    for (const note of root.querySelectorAll('[data-founder-player]')) {
+      if (players.has(note)) continue;
+      const button = note.querySelector('[data-voice-toggle]');
+      const audio = note.querySelector('audio');
+      const status = note.querySelector('.voice-status');
+      const script = note.querySelector('[data-demo-script]')?.content.textContent || '';
+      const sentences = script.match(/[^.!?]+[.!?]*/g) || [];
+      const chars = sentences.reduce((n,s) => n + s.length, 0);
+      let line = 0, completed = 0, current = null;
+      if (!audio && (!synth || !window.SpeechSynthesisUtterance)) {
+        status.textContent = 'Voice playback is unavailable in this browser.';
+        continue;
+      }
       button.hidden = false;
-      button.setAttribute('aria-pressed', 'false');
+      if (audio) audio.controls = false;
+      function setState(state) {
+        note.dataset.state = state;
+        const label = state === 'playing' ? 'Pause founder note' : state === 'paused' ? 'Resume founder note' : 'Play founder note';
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      }
+      function progress(fraction) {
+        note.style.setProperty('--voice-progress', Math.min(100, Math.max(0, fraction * 100)) + '%');
+      }
+      function reset() {
+        current = null;
+        line = completed = 0;
+        progress(0);
+        setState('idle');
+      }
+      function fail() {
+        reset();
+        status.textContent = 'Couldn’t play the note. Tap play to try again.';
+      }
+      function speakLine() {
+        if (line === sentences.length) { reset(); return; }
+        const speech = new SpeechSynthesisUtterance(sentences[line]);
+        current = speech;
+        speech.lang = 'en-US';
+        speech.rate = .98;
+        speech.onboundary = e => { if (speech === current) progress((completed + e.charIndex) / chars); };
+        speech.onend = () => {
+          if (speech !== current) return;
+          completed += sentences[line++].length;
+          current = null;
+          progress(completed / chars);
+          if (note.dataset.state === 'playing') speakLine();
+        };
+        speech.onerror = () => { if (speech === current) fail(); };
+        synth.speak(speech);
+      }
+      function pause() {
+        if (note.dataset.state !== 'playing') return;
+        setState('paused');
+        if (audio) audio.pause();
+        else synth.pause();
+      }
+      function dispose() {
+        const ownsSpeech = Boolean(current);
+        reset();
+        if (audio) audio.pause();
+        else if (ownsSpeech) { synth.cancel(); synth.resume(); }
+        players.delete(note);
+      }
+      if (audio) {
+        audio.addEventListener('timeupdate', () => { if (audio.duration) progress(audio.currentTime / audio.duration); });
+        audio.addEventListener('ended', reset);
+        audio.addEventListener('error', fail);
+        audio.addEventListener('pause', () => { if (!audio.ended && note.dataset.state === 'playing') setState('paused'); });
+      }
+      players.set(note, {pause,dispose});
       button.addEventListener('click', () => {
-        const wasPlaying = active === button;
-        stop();
-        if (wasPlaying) return;
-        const note = button.closest('.offer-voice');
-        const status = note.querySelector('[data-voice-status]');
-        const sentences = note.querySelector('[data-note-script]').textContent.match(/[^.!?]+[.!?]*/g) || [];
+        if (note.dataset.state === 'playing') { pause(); return; }
+        for (const [other, player] of players) if (other !== note) player.pause();
         status.textContent = '';
-        active = button;
-        button.textContent = 'Stop note';
-        button.setAttribute('aria-pressed', 'true');
-        function finish() {
-          active = null;
-          utterance = null;
-          button.textContent = 'Play note';
-          button.setAttribute('aria-pressed', 'false');
+        setState('playing');
+        if (audio) audio.play().catch(fail);
+        else {
+          if (synth.paused) synth.resume();
+          if (!current) speakLine();
         }
-        function speakNext() {
-          if (!sentences.length) { finish(); return; }
-          const speech = new SpeechSynthesisUtterance(sentences.shift().trim());
-          utterance = speech;
-          speech.lang = 'en-US';
-          speech.rate = .98;
-          speech.onend = () => { if (utterance === speech) speakNext(); };
-          speech.onerror = () => {
-            if (utterance !== speech) return;
-            finish();
-            status.textContent = 'Audio is unavailable on this device. Open the transcript to read the note.';
-            note.querySelector('details').open = true;
-          };
-          synth.speak(speech);
-        }
-        speakNext();
       });
     }
   }
-  setup(document);
-  document.addEventListener('shopify:section:load', e => setup(e.target));
-  document.addEventListener('shopify:section:unload', e => { if (active && e.target.contains(active)) stop() });
-  document.addEventListener('submit', stop);
-  document.addEventListener('click', e => { if (e.target.closest('[data-film], [data-bag], .bag-btn')) stop() });
-  window.addEventListener('pagehide', stop);
+  function pauseAll() { for (const player of players.values()) player.pause(); }
+  init(document);
+  document.addEventListener('submit', pauseAll);
+  document.addEventListener('click', e => { if (e.target.closest('[data-film], [data-bag], .bag-btn')) pauseAll(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAll(); });
+  document.addEventListener('shopify:section:load', e => init(e.target));
+  document.addEventListener('shopify:section:unload', e => {
+    for (const [note, player] of players) if (e.target.contains(note)) player.dispose();
+  });
+  window.addEventListener('pagehide', pauseAll);
 })();
