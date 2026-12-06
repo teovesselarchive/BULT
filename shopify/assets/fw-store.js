@@ -59,7 +59,7 @@
     clearInterval(announcementTimer);
     for (const slide of slides) slide.classList.remove('leaving', 'arriving');
     if (!motion.matches && !document.hidden && slides.length > 1) {
-      announcementTimer = setInterval(advanceAnnouncement, 5000);
+      announcementTimer = setInterval(advanceAnnouncement, 10000);
     }
   }
   slides[0]?.classList.add('current');
@@ -257,10 +257,39 @@
         if (!response.ok) {error.textContent=result.description || 'Please check your selection and try again.';open();return}
         renderCart(result.sections?.['fw-cart-drawer']);
         open();
+        if (body.has('discount')) {
+          const applied = result.discount_codes?.some(entry => entry.applicable && entry.code.toLowerCase() === body.get('discount').split(',').at(-1).toLowerCase());
+          error.textContent = applied ? 'Discount applied to your cart.' : 'This code could not be confirmed for this cart. Check the code and offer terms.';
+        }
         if (refocus) (Array.from(shopBag.querySelectorAll('[data-key]')).find(el=>el.dataset.key===refocus)||shopBag.querySelector('[data-cart-close]')).focus();
       } catch {location.assign(shopBag.dataset.cartPath)}
       finally {busy=false;shopBag.removeAttribute('aria-busy')}
     }
+    shopBag.addEventListener('submit', async event => {
+      const form = event.target;
+      if (form.matches('[data-discount-form]')) {
+        event.preventDefault();
+        const code = form.elements.code.value.trim();
+        const previous = Array.from(shopBag.querySelectorAll('[data-applied-code]'), el => el.dataset.appliedCode);
+        if (code) changeCart(shopBag.dataset.cartPath + '/update.js', new URLSearchParams({discount: [...new Set([...previous, code])].join(',')}));
+        return;
+      }
+      if (!form.matches('[data-rate-form]')) return;
+      event.preventDefault();
+      const result = form.parentElement.querySelector('[data-rate-result]');
+      const button = form.querySelector('button');
+      const address = new URLSearchParams({'shipping_address[zip]': form.elements.zip.value.trim(), 'shipping_address[country]': 'United States', 'shipping_address[province]': form.elements.state.value});
+      result.textContent = 'Checking shipping rates…';
+      button.disabled = true;
+      try {
+        const response = await fetch(shopBag.dataset.cartPath + '/shipping_rates.json?' + address);
+        if (!response.ok) throw Error();
+        const {shipping_rates: rates} = await response.json();
+        const currency = shopBag.dataset.currency;
+        result.textContent = rates.length ? rates.map(rate => rate.name + ' · ' + new Intl.NumberFormat(undefined, {style:'currency', currency:rate.currency || currency}).format(rate.price)).join(' / ') : 'No shipping options found for this address.';
+      } catch { result.textContent = 'Rates are unavailable right now. Checkout will confirm shipping before payment.'; }
+      finally { button.disabled = false; }
+    });
     document.addEventListener('submit',event=>{
       const form=event.target.closest('[data-brw-buy] form');
       if (!form || !window.fetch) return;
@@ -277,4 +306,66 @@
       if (qty) changeCart(shopBag.dataset.changePath,new URLSearchParams({id:qty.dataset.key,quantity:qty.dataset.qty}),qty.dataset.key);
     });
   }
+})();
+
+// The demo uses the shopper’s device voice. A merchant recording uses native audio.
+(() => {
+  const synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) return;
+  let active = null;
+  let utterance = null;
+  function stop() {
+    if (!active) return;
+    active.textContent = 'Play note';
+    active.setAttribute('aria-pressed', 'false');
+    active = null;
+    utterance = null;
+    synth.cancel();
+  }
+  function setup(root) {
+    for (const button of root.querySelectorAll('[data-demo-play][hidden]')) {
+      button.hidden = false;
+      button.setAttribute('aria-pressed', 'false');
+      button.addEventListener('click', () => {
+        const wasPlaying = active === button;
+        stop();
+        if (wasPlaying) return;
+        const note = button.closest('.offer-voice');
+        const status = note.querySelector('[data-voice-status]');
+        const sentences = note.querySelector('[data-note-script]').textContent.match(/[^.!?]+[.!?]*/g) || [];
+        status.textContent = '';
+        active = button;
+        button.textContent = 'Stop note';
+        button.setAttribute('aria-pressed', 'true');
+        function finish() {
+          active = null;
+          utterance = null;
+          button.textContent = 'Play note';
+          button.setAttribute('aria-pressed', 'false');
+        }
+        function speakNext() {
+          if (!sentences.length) { finish(); return; }
+          const speech = new SpeechSynthesisUtterance(sentences.shift().trim());
+          utterance = speech;
+          speech.lang = 'en-US';
+          speech.rate = .98;
+          speech.onend = () => { if (utterance === speech) speakNext(); };
+          speech.onerror = () => {
+            if (utterance !== speech) return;
+            finish();
+            status.textContent = 'Audio is unavailable on this device. Open the transcript to read the note.';
+            note.querySelector('details').open = true;
+          };
+          synth.speak(speech);
+        }
+        speakNext();
+      });
+    }
+  }
+  setup(document);
+  document.addEventListener('shopify:section:load', e => setup(e.target));
+  document.addEventListener('shopify:section:unload', e => { if (active && e.target.contains(active)) stop() });
+  document.addEventListener('submit', stop);
+  document.addEventListener('click', e => { if (e.target.closest('[data-film], [data-bag], .bag-btn')) stop() });
+  window.addEventListener('pagehide', stop);
 })();

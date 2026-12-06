@@ -45,10 +45,6 @@
         "creator_4"
       ]
     },
-    "founder": {
-      "type": "fw-founder",
-      "settings": {}
-    },
     "comparison": {
       "type": "fw-comparison",
       "settings": {}
@@ -64,14 +60,23 @@
     "reviews": {
       "type": "fw-reviews",
       "settings": {}
+    },
+    "routine": {
+      "type": "fw-routine",
+      "settings": {}
+    },
+    "advisors": {
+      "type": "fw-advisors",
+      "settings": {}
     }
   },
   "order": [
     "protocol",
     "videos",
-    "founder",
     "comparison",
     "ingredients",
+    "routine",
+    "advisors",
     "details",
     "reviews"
   ]
