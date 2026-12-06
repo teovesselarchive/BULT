@@ -50,19 +50,36 @@
   document.addEventListener('shopify:section:unload',e=>{
     for (const video of e.target.querySelectorAll('[data-community-preview]')) {observer?.unobserve(video);video.pause();previews.delete(video)}
   });
-  // Banners share one pause control. Each community rail respects its own focus and swipe state.
+  const slides = $$('.ann-slide');
   const bannerToggle = $('[data-banner-toggle]');
+  let slideIndex = 0;
+  let timer;
   let bannersPaused = motion.matches;
-  function updateBanners() {
-    document.documentElement.classList.toggle('banners-paused', bannersPaused);
-    if (!bannerToggle) return;
-    bannerToggle.textContent = bannersPaused ? '▷' : 'Ⅱ';
-    bannerToggle.setAttribute('aria-pressed', String(bannersPaused));
-    bannerToggle.setAttribute('aria-label', bannersPaused ? 'Play rotating banners' : 'Pause rotating banners');
+  function advanceAnnouncement() {
+    const previous = slides[slideIndex];
+    slideIndex = (slideIndex + 1) % slides.length;
+    const next = slides[slideIndex];
+    previous.classList.remove('current');
+    previous.classList.add('leaving');
+    previous.setAttribute('aria-hidden','true');
+    next.classList.remove('leaving');
+    next.classList.add('current');
+    next.removeAttribute('aria-hidden');
   }
-  bannerToggle?.addEventListener('click', () => {bannersPaused = !bannersPaused;updateBanners()});
-  motion.addEventListener('change', e=>{bannersPaused=e.matches;updateBanners()});
-  updateBanners();
+  function scheduleAnnouncements() {
+    clearInterval(timer);
+    if (!bannersPaused && !document.hidden && slides.length > 1) timer=setInterval(advanceAnnouncement,4600);
+    if (!bannerToggle) return;
+    bannerToggle.textContent=bannersPaused?'▷':'Ⅱ';
+    bannerToggle.setAttribute('aria-label',bannersPaused?'Play announcements':'Pause announcements');
+    bannerToggle.setAttribute('aria-pressed',String(bannersPaused));
+  }
+  slides[0]?.classList.add('current');
+  slides.forEach(slide=>slide.addEventListener('animationend',()=>slide.classList.remove('leaving')));
+  bannerToggle?.addEventListener('click',()=>{bannersPaused=!bannersPaused;scheduleAnnouncements()});
+  motion.addEventListener('change',e=>{bannersPaused=e.matches;scheduleAnnouncements()});
+  document.addEventListener('visibilitychange',scheduleAnnouncements);
+  scheduleAnnouncements();
   const railState = new WeakMap();
   function holdRail(event) {
     const rail = event.target.closest('.community-rail');
@@ -221,6 +238,7 @@
     for (const el of displays) el.textContent=text;
   }
 
+  document.addEventListener('cart:rendered',showDelivery);
   showDelivery();
   const shopBag = $('#shop-bag');
   if (shopBag) {

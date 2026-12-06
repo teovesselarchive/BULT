@@ -11,3 +11,4 @@
   {%- endif -%}
   <p class="product-option">Subscription price{% if first_stage.order_count %} after {{ first_stage.order_count }} {% if first_stage.order_count == 1 %}order{% else %}orders{% endif %}{% endif %}: {{ renewal | times: item.quantity | money }} every 30 days for {{ item.quantity }} {% if item.quantity == 1 %}box{% else %}boxes{% endif %}.</p>
 {%- endif -%}
+

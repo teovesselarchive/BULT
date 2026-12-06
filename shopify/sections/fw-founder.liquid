@@ -1,0 +1,24 @@
+{% if section.settings.recording != blank or request.design_mode %}
+<section class="founder-note" id="founder-note"><div class="founder-intro"><span class="voice-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div><p class="eyebrow">From the Founder</p><h2>Why I Started BULT</h2></div></div>
+<div>{% if section.settings.recording != blank %}
+<audio controls preload="none" src="{{ section.settings.recording | escape }}" aria-label="Listen to the founder’s note"></audio>
+{% if section.settings.transcript != blank %}<details><summary>Read Transcript</summary><p>{{ section.settings.transcript | escape | newline_to_br }}</p></details>{% endif %}
+{% else %}<p class="audio-status">Add the founder’s audio file URL to publish this note.</p>{% endif %}</div></section>{% endif %}
+{% schema %}
+{
+  "name": "Founder voice note",
+  "settings": [
+    {
+      "type": "url",
+      "id": "recording",
+      "label": "Recording URL",
+      "info": "Upload the MP3 in Content > Files and paste its link here."
+    },
+    {
+      "type": "textarea",
+      "id": "transcript",
+      "label": "Transcript"
+    }
+  ]
+}
+{% endschema %}

@@ -1,1 +1,27 @@
-{"layout": "bult-fieldwork", "sections": {"campaign": {"type": "fw-campaign", "settings": {}}, "formulas": {"type": "fw-formulas", "settings": {}}, "comparison": {"type": "fw-comparison", "settings": {}}, "home-order": {"type": "fw-home-order", "settings": {}}, "assurance": {"type": "fw-assurance", "settings": {}}, "routine": {"type": "fw-routine", "settings": {}}}, "order": ["campaign", "formulas", "comparison", "home-order", "assurance", "routine"]}
+{
+  "layout": "bult-fieldwork",
+  "sections": {
+    "campaign": {
+      "type": "fw-campaign",
+      "settings": {}
+    },
+    "formulas": {
+      "type": "fw-formulas",
+      "settings": {}
+    },
+    "routine": {
+      "type": "fw-routine",
+      "settings": {}
+    },
+    "assurance": {
+      "type": "fw-assurance",
+      "settings": {}
+    }
+  },
+  "order": [
+    "campaign",
+    "formulas",
+    "routine",
+    "assurance"
+  ]
+}

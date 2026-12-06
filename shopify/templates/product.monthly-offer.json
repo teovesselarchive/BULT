@@ -1,0 +1,12 @@
+{
+  "layout": "bult-offer",
+  "sections": {
+    "monthly-offer": {
+      "type": "fw-monthly-offer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "monthly-offer"
+  ]
+}

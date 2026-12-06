@@ -17,7 +17,7 @@
   endif
 
   assign one_time = true
-  if chosen_variant.requires_selling_plan or item.requires_selling_plan
+  if monthly_only or chosen_variant.requires_selling_plan or item.requires_selling_plan
     assign one_time = false
   endif
   assign can_purchase = false
@@ -47,7 +47,7 @@
   {%- if item == blank -%}
     <p class="brw-buy-error">The BULT Protocol is currently unavailable.</p>
   {%- else -%}
-    {%- unless item.has_only_default_variant -%}
+    {%- unless item.has_only_default_variant or monthly_only -%}
       <details class="brw-variants">
         <summary>Product option: {{ chosen_variant.title | escape }}</summary>
         <ul>{% for option_variant in item.variants %}<li><a href="{{ item.url }}?view=fieldwork&amp;variant={{ option_variant.id }}#buy"{% if option_variant.id == chosen_variant.id %} aria-current="true"{% endif %}>{{ option_variant.title | escape }}{% unless option_variant.available %} — Sold out{% endunless %}</a></li>{% endfor %}</ul>
@@ -77,7 +77,7 @@
           </label>
         {%- endif -%}
       </fieldset>
-      <button class="action brw-submit" type="submit"{% unless can_purchase %} disabled{% endunless %}>{% if can_purchase %}Add to bag <span data-button-price></span>{% elsif chosen_variant.available %}Unavailable{% else %}Sold out{% endif %}</button>
+      <button class="action brw-submit" type="submit"{% unless can_purchase %} disabled{% endunless %}>{% if can_purchase %}Add to Cart <span data-button-price></span>{% elsif chosen_variant.available %}Unavailable{% else %}Sold out{% endif %}</button>
       {%- if can_purchase -%}<p class="brw-purchase-note">30 daily pouches{% if monthly %}<span data-renewal-note> · Skip, pause or cancel your subscription</span>{% endif %}</p>{%- endif -%}
     {% endform %}
   {%- endif -%}

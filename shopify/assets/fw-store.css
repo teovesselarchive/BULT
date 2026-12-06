@@ -1,3 +1,4 @@
+@font-face{font-family:Montserrat;src:url(fw-montserrat.woff) format("woff");font-style:normal;font-weight:100 900;font-display:swap}
 
 
 
@@ -480,3 +481,45 @@ button:active:not(:disabled),a.action:active,.plan:active,.brw-plan:active{trans
 @media(prefers-reduced-motion:reduce){.banners-paused .ann-window,.banners-paused .press-window{overflow-x:auto}}
 
 .brand img{height:auto}.film-still video{width:100%;height:100%;display:block;background:#111;object-fit:contain}.serving-shape{display:block;height:clamp(2.8rem,7vw,6.5rem);width:clamp(1rem,2.5vw,2.35rem);border-radius:4rem;background:linear-gradient(90deg,#b3a68d,#ebe1c9 38%,#cec2a8 90%)}.omega .serving-shape{background:linear-gradient(90deg,#bc791f,#e9b34c 38%,#bd851c)}
+/* Announcements hold one message before sliding left to the next. */
+.announcement{padding:0 2.9rem;min-height:2.25rem;overflow:hidden;background:#28241f}
+.ann-slider{position:relative;overflow:hidden;width:min(32rem,100%);height:2.25rem}
+.ann-slide{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;opacity:0;font:600 clamp(.66rem,1.7vw,.78rem)/1.2 var(--display);letter-spacing:.015em}
+.ann-slide:first-child:not([aria-hidden]),.ann-slide.current{opacity:1}
+.ann-slide.current{animation:announcement-in .48s ease-out both}.ann-slide.leaving{animation:announcement-out .48s ease-in both}
+@keyframes announcement-in{from{transform:translateX(101%)}to{transform:translateX(0)}}
+@keyframes announcement-out{from{opacity:1;transform:translateX(0)}to{opacity:1;transform:translateX(-101%)}}
+.announcement [data-banner-toggle]{background:transparent}.announcement [data-banner-toggle]:hover{background:#ffffff19}
+@media(prefers-reduced-motion:reduce){.ann-slide.current,.ann-slide.leaving{animation:none}}
+.press-panel{padding:1.65rem var(--margin) 1.9rem;background:#fffdfa;border-block:1px solid #dfd8cf;text-align:center}
+.press-panel h2{display:flex;align-items:center;gap:.9rem;justify-content:center;margin:0 0 1.2rem;font-size:.78rem;line-height:1.2;letter-spacing:.1em;font-weight:650;color:#655648}
+.press-panel h2:before,.press-panel h2:after{content:"";width:2.8rem;height:1px;background:#bcab98}
+.press-marks{display:grid;max-width:72rem;margin:auto;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;justify-items:center;gap:1.5rem}
+.press-marks img{width:auto;max-width:min(100%,8rem);height:1.65rem;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply}
+.press-marks img[alt="Associated Press"]{height:1.9rem}.press-marks img[alt="Benzinga"]{height:2rem}
+.protocol-numbers{padding-block:1.4rem}.protocol-numbers strong{font-size:clamp(1.8rem,3vw,3rem)}
+.reference-hero .campaign-details .hero-purchase .shop-cta{max-width:20rem}
+.assurance{display:block;background:#eae0d3}.assurance h2{margin-top:0;margin-bottom:1.65rem}
+.assurance-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3.3vw,4rem)}.assurance-list>div{border-color:#b9a692}
+.compare-routines,.label-section{padding:clamp(2.8rem,5.5vw,5.8rem) var(--margin);background:#f4ece0}
+.compare-title{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:.65rem 8%;align-items:end;max-width:78rem;margin:0 auto 1.4rem}
+.compare-title .eyebrow{grid-column:1/-1;color:#855038}.compare-title h2,.label-heading h2,.founder-intro h2{font-size:clamp(2rem,3.8vw,4.1rem);line-height:1.04;letter-spacing:-.057em}.compare-title>p:last-child{max-width:34rem;line-height:1.5}
+.compare-routines .compare-sheet{max-width:78rem;margin:auto}.compare-sheet th,.compare-sheet td{padding:clamp(.7rem,1.4vw,1.35rem);font-size:clamp(.82rem,1.1vw,1.06rem)}.compare-sheet thead th:first-child{width:23%}
+.label-section{background:#fffaf3}.label-heading,.label-section>.pouch-panel{max-width:78rem;margin:0 auto}.label-heading h2{margin:.55rem 0 1.6rem}.label-section .pouch-icons{padding:.7rem 0 1.25rem}.label-section .pouch-tabs [role=tablist]{max-width:30rem;margin:auto}.label-section [role=tabpanel]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,1.8vw,2rem);margin-top:.9rem}.pouch-tabs li+li{border-top:0}.label-section .pouch-fold>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;align-items:start}
+.faq.section{display:block;background:#f4ece0;padding:clamp(2.8rem,5vw,5rem) var(--margin);border:0}.faq.section>div{max-width:58rem;margin:auto}.faq.section h2{font-size:clamp(2.2rem,4vw,4.3rem);letter-spacing:-.055em}.faq.section .kicker{display:none}
+.community{padding:clamp(2rem,4vw,4rem) var(--margin);background:#302823;color:#fff9ed}.community-head h2{font-size:clamp(1.8rem,3vw,3.2rem);color:inherit}.community-head button{color:#fff3e0;border:1px solid #a39283;border-radius:2rem;text-decoration:none;min-width:4.3rem}
+.community-rail{scrollbar-color:#a8907e #403730}.community-rail .community-clip,.community-rail article{flex-basis:clamp(10.4rem,23%,18rem)}.community-clip{position:relative}.community-clip:after{content:"▶";position:absolute;left:.75rem;bottom:.75rem;width:2rem;height:2rem;display:grid;place-items:center;background:#211c17bd;color:white;border:1px solid #ffffff80;border-radius:50%;font-size:.74rem}
+.founder-note{padding:1.6rem var(--margin);background:#e9d7c1;display:flex;justify-content:space-between;align-items:center;gap:1.6rem}.founder-intro{display:flex;align-items:center;gap:1.15rem}.founder-intro .eyebrow{margin:0 0 .35rem;color:#74452b}.founder-intro h2{font-size:clamp(1.5rem,2.6vw,2.8rem)}.voice-symbol{display:flex;gap:3px;align-items:center;justify-content:center;width:3.75rem;height:3.75rem;flex:none;border-radius:50%;background:#34271e;color:#f0bc87}.voice-symbol i{width:2px;height:10px;background:currentColor;border-radius:2px}.voice-symbol i:nth-child(2n){height:18px}.voice-symbol i:nth-child(3n){height:24px}.voice-symbol i:nth-child(5){height:32px}.audio-status{font-size:.85rem;color:#5b4637}.founder-note audio{max-width:100%}
+.ad-header{position:relative;height:auto;background:#fffaf3;border-bottom:1px solid #d8cbbb;pointer-events:auto}.ad-header-inner{padding:.65rem var(--margin);display:flex;align-items:center;justify-content:space-between}.ad-brand img{width:5.5rem;height:auto}.ad-header .bag-btn{color:#2a231d}.ad-header .bag-btn span{color:white;background:#7c4225}
+.ad-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#f7f0e7;min-height:min(76vh,54rem)}.ad-photo{background:#201d1b;min-height:100%;position:relative}.ad-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ad-copy{padding:clamp(2rem,4.5vw,6rem);max-width:49rem;align-self:center}.ad-copy h1{font-size:clamp(3rem,5vw,6rem);letter-spacing:-.07em;line-height:.99;margin:.7rem 0 1rem}.ad-copy h1 em{color:#974621;font-style:normal}.ad-copy>p:not(.eyebrow){max-width:34rem}.ad-copy dl{display:flex;gap:1.6rem;margin:1.4rem 0;padding:1rem 0;border-block:1px solid #d7c9b9}.ad-copy dl div{flex:1}.ad-copy dt{font-size:1.7rem;font-weight:750;color:#834527;line-height:1}.ad-copy dd{margin:.3rem 0 0;font-size:.76rem}.ad-copy .plan,.ad-copy .brw-plan{background:#fff9ef}.ad-footer{display:flex;align-items:center;justify-content:center;gap:1.6rem;padding:1.6rem var(--margin) 5rem;background:#302823;color:#fff4e3;font-size:.85rem}.ad-footer a{text-decoration:underline}
+@media(min-width:831px){.pouch-routine ol{gap:1.25rem}.product-stage .gallery{top:5rem}.community-rail{justify-content:space-between}.community-rail .community-clip,.community-rail article{flex:0 0 calc((100% - 3 * clamp(.7rem,1.4vw,1.4rem))/4)}}
+@media(max-width:760px){.compare-title,.assurance-list,.label-section [role=tabpanel],.label-section .pouch-fold>div{grid-template-columns:1fr}.compare-title{gap:.55rem}.compare-title h2{margin-bottom:.25rem}.label-section .pouch-tabs li+li{border-top:1px solid #e3d8c9}.assurance-list{gap:0}.press-marks{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem 1.5rem}.press-marks img{height:1.25rem;max-width:min(100%,6rem)}.press-marks img[alt="Associated Press"],.press-marks img[alt="Benzinga"]{height:1.55rem}.press-panel{padding:1.15rem var(--margin) 1.45rem}.founder-note{align-items:flex-start;flex-direction:column;gap:.8rem}.founder-note>div:last-child{max-width:100%}.ad-offer{grid-template-columns:1fr}.ad-photo{min-height:0;height:clamp(10rem,42vw,17rem)}.ad-photo img{object-position:center 60%}.ad-copy{padding:1.65rem var(--margin) 2.5rem}.community-rail .community-clip,.community-rail article{flex-basis:43%}}
+/* Frame the photography within BULT's approved formula artwork. The gallery keeps the full label. */
+.formulas-reference .formula-photo{position:relative;overflow:hidden;aspect-ratio:1.65}
+.formulas-reference .formula-photo img,.pouch-routine li:nth-child(3) img{max-width:none}
+.formulas-reference .formula-photo img{position:absolute;width:340%;height:auto;top:50%;transform:translateY(-50%);object-fit:initial}
+.formula-entry:nth-child(1) .formula-photo img{left:-26%}.formula-entry:nth-child(2) .formula-photo img{left:auto;right:-30%}.formula-entry:nth-child(3) .formula-photo img{left:-26%}
+.pouch-routine li:nth-child(3){position:relative}.pouch-routine li:nth-child(3) img{object-fit:cover;object-position:center;width:100%;height:auto}
+.community-clip:after{content:'▶︎'}
+.step-omega{position:relative;margin-top:auto;width:100%;aspect-ratio:1.8;overflow:hidden}.pouch-routine li:nth-child(3) .step-omega img{position:absolute;width:285%;height:auto;left:-13%;top:50%;transform:translateY(-50%)}
+@media(min-width:900px){.reference-hero h1{font-size:clamp(3.5rem,4.85vw,5.6rem)}}

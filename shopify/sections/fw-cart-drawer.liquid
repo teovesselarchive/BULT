@@ -1,6 +1,6 @@
 <dialog id="shop-bag" data-cart-path="{{ routes.cart_url }}" data-add-path="{{ routes.cart_add_url }}.js" data-change-path="{{ routes.cart_change_url }}.js" aria-labelledby="cart-heading">
 <div data-drawer-content data-count="{{ cart.item_count }}">
-  <div class="dialog-top"><h2 id="cart-heading">Your cart <small class="cart-count">{{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}</small></h2><button type="button" aria-label="Close cart" data-cart-close>×</button></div>
+  <div class="dialog-top"><h2 id="cart-heading">Your Cart <small class="cart-count">{{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}</small></h2><button type="button" aria-label="Close cart" data-cart-close>×</button></div>
   {% if cart.item_count == 0 %}
     <p class="empty-copy">Your cart is empty.</p><a class="action" href="{% render 'fw-product-url' %}">Explore Daily Protocol</a>
   {% else %}

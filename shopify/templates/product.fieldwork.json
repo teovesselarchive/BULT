@@ -5,10 +5,6 @@
       "type": "fw-protocol",
       "settings": {}
     },
-    "comparison": {
-      "type": "fw-comparison",
-      "settings": {}
-    },
     "videos": {
       "type": "fw-videos",
       "settings": {},
@@ -49,16 +45,16 @@
         "creator_4"
       ]
     },
-    "spotlight": {
-      "type": "fw-spotlight",
+    "founder": {
+      "type": "fw-founder",
       "settings": {}
     },
-    "routine": {
-      "type": "fw-routine",
+    "comparison": {
+      "type": "fw-comparison",
       "settings": {}
     },
-    "assurance": {
-      "type": "fw-assurance",
+    "ingredients": {
+      "type": "fw-ingredients",
       "settings": {}
     },
     "details": {
@@ -72,11 +68,10 @@
   },
   "order": [
     "protocol",
-    "comparison",
     "videos",
-    "spotlight",
-    "routine",
-    "assurance",
+    "founder",
+    "comparison",
+    "ingredients",
     "details",
     "reviews"
   ]
