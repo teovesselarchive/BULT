@@ -13,24 +13,18 @@
   }));
   const previews = new Map();
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = motion.matches;
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const entry of entries) previews.set(entry.target, entry.isIntersecting && entry.intersectionRatio >= .45);
     updatePreviews();
   }, {threshold:[0,.45,.95]}) : null;
   function updatePreviews() {
-    const active = !paused && !document.hidden && !document.querySelector('dialog[open]');
+    const active = !motion.matches && !document.hidden && !document.querySelector('dialog[open]');
     for (const [video,visible] of previews) {
       if (active && visible) {
         if (!video.hasAttribute('src')) video.src = video.closest('[data-film]').dataset.film;
         video.muted = true;
         video.play().catch(() => {});
       } else video.pause();
-    }
-    for (const toggle of $$('[data-preview-toggle]')) {
-      toggle.textContent = paused ? 'Play' : 'Pause';
-      toggle.setAttribute('aria-label', (paused ? 'Play' : 'Pause')+' video previews');
-      toggle.setAttribute('aria-pressed', String(paused));
     }
   }
   function registerPreviews(root) {
@@ -40,45 +34,40 @@
     }
     updatePreviews();
   }
-  document.addEventListener('click',event=>{
-    if (event.target.closest('[data-preview-toggle]')) {paused = !paused;updatePreviews()}
-  });
   document.addEventListener('visibilitychange',updatePreviews);
   document.addEventListener('toggle',event=>{if (event.target.tagName === 'DIALOG') updatePreviews()},true);
-  motion.addEventListener('change',event=>{paused=event.matches;updatePreviews()});
+  motion.addEventListener('change',updatePreviews);
   document.addEventListener('shopify:section:load',e=>registerPreviews(e.target));
   document.addEventListener('shopify:section:unload',e=>{
     for (const video of e.target.querySelectorAll('[data-community-preview]')) {observer?.unobserve(video);video.pause();previews.delete(video)}
   });
   const slides = $$('.ann-slide');
-  const bannerToggle = $('[data-banner-toggle]');
   let slideIndex = 0;
-  let timer;
-  let bannersPaused = motion.matches;
+  let announcementTimer;
   function advanceAnnouncement() {
-    const previous = slides[slideIndex];
+    const outgoing = slides[slideIndex];
     slideIndex = (slideIndex + 1) % slides.length;
-    const next = slides[slideIndex];
-    previous.classList.remove('current');
-    previous.classList.add('leaving');
-    previous.setAttribute('aria-hidden','true');
-    next.classList.remove('leaving');
-    next.classList.add('current');
-    next.removeAttribute('aria-hidden');
+    const incoming = slides[slideIndex];
+    outgoing.classList.remove('current', 'arriving');
+    outgoing.classList.add('leaving');
+    outgoing.setAttribute('aria-hidden', 'true');
+    incoming.classList.remove('leaving');
+    incoming.classList.add('current', 'arriving');
+    incoming.removeAttribute('aria-hidden');
   }
   function scheduleAnnouncements() {
-    clearInterval(timer);
-    if (!bannersPaused && !document.hidden && slides.length > 1) timer=setInterval(advanceAnnouncement,4600);
-    if (!bannerToggle) return;
-    bannerToggle.textContent=bannersPaused?'▷':'Ⅱ';
-    bannerToggle.setAttribute('aria-label',bannersPaused?'Play announcements':'Pause announcements');
-    bannerToggle.setAttribute('aria-pressed',String(bannersPaused));
+    clearInterval(announcementTimer);
+    for (const slide of slides) slide.classList.remove('leaving', 'arriving');
+    if (!motion.matches && !document.hidden && slides.length > 1) {
+      announcementTimer = setInterval(advanceAnnouncement, 5000);
+    }
   }
   slides[0]?.classList.add('current');
-  slides.forEach(slide=>slide.addEventListener('animationend',()=>slide.classList.remove('leaving')));
-  bannerToggle?.addEventListener('click',()=>{bannersPaused=!bannersPaused;scheduleAnnouncements()});
-  motion.addEventListener('change',e=>{bannersPaused=e.matches;scheduleAnnouncements()});
-  document.addEventListener('visibilitychange',scheduleAnnouncements);
+  for (const slide of slides) {
+    slide.addEventListener('animationend', () => slide.classList.remove('arriving', 'leaving'));
+  }
+  motion.addEventListener('change', scheduleAnnouncements);
+  document.addEventListener('visibilitychange', scheduleAnnouncements);
   scheduleAnnouncements();
   const railState = new WeakMap();
   function holdRail(event) {
@@ -87,7 +76,7 @@
   }
   for (const event of ['pointerdown','wheel','touchmove','keydown']) document.addEventListener(event,holdRail,{passive:true});
   window.setInterval(()=>{
-    if (paused || document.hidden || $('dialog[open]')) return;
+    if (motion.matches || document.hidden || $('dialog[open]')) return;
     for (const rail of $$('.community-rail')) {
       const first=rail.firstElementChild;
       const limit=rail.scrollWidth-rail.clientWidth;

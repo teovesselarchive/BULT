@@ -361,7 +361,6 @@ header{height:0;overflow:visible;border:0;background:transparent;pointer-events:
 .visually-hidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 .announcement{display:flex;align-items:center;justify-content:center;position:relative;min-height:2.1rem}
 .ann-messages span:not([hidden]){display:block;animation:bult-appear .35s ease-out}
-.announcement [data-banner-toggle]{position:absolute;top:0;right:var(--margin);height:100%;min-width:2.25rem;color:#f6e2cb;font-weight:700}
 .press-band{display:flex;align-items:center;gap:clamp(1.3rem,4vw,4rem);padding:1.15rem var(--margin);overflow:hidden}
 .press-band>strong{flex:none;color:#dfd2c3;font-size:.7rem;text-transform:uppercase;letter-spacing:.11em}
 .press-window{min-width:0;flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 3%,black 97%,transparent)}
@@ -408,7 +407,6 @@ button:active:not(:disabled),a.action:active,.plan:active,.brw-plan:active{trans
 
 /* Moving masthead and the three product facts. */
 .announcement{padding:.48rem 2.8rem .48rem 0}
-.announcement [data-banner-toggle]{right:0;width:2.8rem;background:var(--charcoal)}
 .ann-window,.press-window{width:100%;min-width:0;overflow:hidden}
 .ann-track,.ann-track>div{display:flex;align-items:center;width:max-content}
 .ann-track{animation:bult-press 30s linear infinite}
@@ -481,16 +479,16 @@ button:active:not(:disabled),a.action:active,.plan:active,.brw-plan:active{trans
 @media(prefers-reduced-motion:reduce){.banners-paused .ann-window,.banners-paused .press-window{overflow-x:auto}}
 
 .brand img{height:auto}.film-still video{width:100%;height:100%;display:block;background:#111;object-fit:contain}.serving-shape{display:block;height:clamp(2.8rem,7vw,6.5rem);width:clamp(1rem,2.5vw,2.35rem);border-radius:4rem;background:linear-gradient(90deg,#b3a68d,#ebe1c9 38%,#cec2a8 90%)}.omega .serving-shape{background:linear-gradient(90deg,#bc791f,#e9b34c 38%,#bd851c)}
-/* Announcements hold one message before sliding left to the next. */
-.announcement{padding:0 2.9rem;min-height:2.25rem;overflow:hidden;background:#28241f}
-.ann-slider{position:relative;overflow:hidden;width:min(32rem,100%);height:2.25rem}
-.ann-slide{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;opacity:0;font:600 clamp(.66rem,1.7vw,.78rem)/1.2 var(--display);letter-spacing:.015em}
+/* Each message travels between the viewport edge and its resting point at center. */
+.announcement{padding:0;min-height:2.25rem;overflow:hidden;background:#28241f}
+.ann-slider{position:relative;container-type:inline-size;overflow:hidden;width:100%;height:2.25rem}
+.ann-slide{position:absolute;inset-block:0;left:50%;width:max-content;max-width:100%;display:grid;align-items:center;text-align:center;transform:translateX(-50%);opacity:0;font:600 clamp(.66rem,1.7vw,.78rem)/1.2 var(--display);letter-spacing:.015em}
 .ann-slide:first-child:not([aria-hidden]),.ann-slide.current{opacity:1}
-.ann-slide.current{animation:announcement-in .48s ease-out both}.ann-slide.leaving{animation:announcement-out .48s ease-in both}
-@keyframes announcement-in{from{transform:translateX(101%)}to{transform:translateX(0)}}
-@keyframes announcement-out{from{opacity:1;transform:translateX(0)}to{opacity:1;transform:translateX(-101%)}}
-.announcement [data-banner-toggle]{background:transparent}.announcement [data-banner-toggle]:hover{background:#ffffff19}
-@media(prefers-reduced-motion:reduce){.ann-slide.current,.ann-slide.leaving{animation:none}}
+.ann-slide.leaving{animation:announcement-out .45s ease-in both}
+.ann-slide.arriving{animation:announcement-in .45s .45s ease-out both}
+@keyframes announcement-out{from{opacity:1;transform:translateX(-50%)}to{opacity:1;transform:translateX(calc(-50cqw - 100%))}}
+@keyframes announcement-in{from{transform:translateX(50cqw)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ann-slide.arriving,.ann-slide.leaving{animation:none}}
 .press-panel{padding:1.65rem var(--margin) 1.9rem;background:#fffdfa;border-block:1px solid #dfd8cf;text-align:center}
 .press-panel h2{display:flex;align-items:center;gap:.9rem;justify-content:center;margin:0 0 1.2rem;font-size:.78rem;line-height:1.2;letter-spacing:.1em;font-weight:650;color:#655648}
 .press-panel h2:before,.press-panel h2:after{content:"";width:2.8rem;height:1px;background:#bcab98}
