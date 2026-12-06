@@ -2,7 +2,7 @@
 <div data-drawer-content data-count="{{ cart.item_count }}">
   <div class="dialog-top"><h2 id="cart-heading">Your Cart <small class="cart-count">{{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}</small></h2><button type="button" aria-label="Close cart" data-cart-close>×</button></div>
   {% if cart.item_count == 0 %}
-    <p class="empty-copy">Your cart is empty.</p><a class="action" href="{% render 'fw-product-url' %}">Explore Daily Protocol</a>
+    <p class="empty-copy">Your cart is empty.</p><a class="action" href="{% render 'fw-product-url' %}">Explore Daily Protocol</a>{% render 'fw-refund' %}
   {% else %}
     {% assign free_shipping = false %}
     {% assign subscriber_tag = settings.fw_subscriber_tag | strip %}
@@ -16,7 +16,7 @@
         {% assign plan_savings = plan_savings | plus: savings %}
       {% endif %}
     {% endfor %}
-    <blockquote class="cart-proof">“One pouch in the morning and I’m done.” <cite>— Ethan R., BULT customer</cite></blockquote><p class="cart-banner">{% if free_shipping %}✓ &nbsp; Free subscriber shipping{% else %}Subscribers get free shipping on every order{% endif %}</p>
+    <div class="bag-scroll"><blockquote class="cart-proof">“One pouch in the morning and I’m done.” <cite>— Ethan R., BULT customer</cite></blockquote><p class="cart-banner">{% if free_shipping %}✓ &nbsp; Free subscriber shipping{% else %}Subscribers get free shipping on every order{% endif %}</p>
     {% assign excluded = settings.restricted_selling_plan_ids | default: '' | remove: ' ' | prepend: ',' | append: ',' %}
     {% assign protocol = settings.fw_protocol_product | default: all_products['protocol'] %}
     {% for item in cart.items %}
@@ -57,7 +57,11 @@
       {% if cart.total_discount > 0 %}{% for application in cart.cart_level_discount_applications %}{% if application.type == "discount_code" %}<small data-applied-code="{{ application.title | escape }}">{{ application.title | escape }}</small>{% endif %}{% endfor %}<p><span>Discounts</span><b>−{{ cart.total_discount | money }}</b></p>{% endif %}
       <p><span>Shipping</span><b>{% if free_shipping %}$0 · Free{% else %}Based on destination{% endif %}</b></p>
       <p class="bag-total"><b>Subtotal today</b><b>{{ cart.total_price | money_with_currency }}</b></p>
-      <form action="{{ routes.cart_url }}" method="post"><a href="{{ routes.cart_url }}">View cart</a><button type="submit" name="checkout" class="action">Checkout →</button></form><div class="delivery-window"><div><small>Estimated delivery</small><b data-delivery></b></div><span>Standard ground · Contiguous U.S.</span></div><small class="cart-guarantee">30-day first-order guarantee · <a href="mailto:support@bult.com">Contact BULT</a></small>
+    </div></div>
+    <div class="bag-pay">
+      {% render 'fw-refund' %}
+      <form action="{{ routes.cart_url }}" method="post"><a href="{{ routes.cart_url }}">View cart</a><button type="submit" name="checkout" class="action">Checkout →</button></form>
+      {% render 'fw-arrival' %}
     </div>
   {% endif %}
 </div><p data-cart-error role="status"></p>

@@ -185,14 +185,18 @@
     $('.gallery-caption').textContent = button.dataset.alt;
     $$('[data-gallery]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   }));
-  function openIngredient() {
-    const id = window.location.hash.slice(1);
+  function openIngredient(hash = window.location.hash) {
+    const id = hash.slice(1);
     if (!id.startsWith('facts-')) return;
     const section = document.getElementById(id);
     if (section instanceof HTMLDetailsElement) {section.closest('.pouch-fold').open=true;section.open=true;}
   }
   openIngredient();
-  window.addEventListener('hashchange', openIngredient);
+  window.addEventListener('hashchange', () => openIngredient());
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#facts-"]');
+    if (link) openIngredient(link.hash);
+  });
   // Standard ground estimate for the contiguous US. Advance weekdays using calendar dates, independent of DST.
   function deliveryWindow(now = new Date()) {
     const date = new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
@@ -216,15 +220,17 @@
     }
     const start=afterCutoff || !businessDay(date) ? advance(date,1) : date;
     const ship=advance(start,1);
-    return [advance(ship,3),advance(ship,7)];
+    return [advance(ship,3),advance(ship,7),ship];
   }
   function showDelivery() {
     const displays=$$('[data-delivery]');
     if (!displays.length) return;
-    const [start,end]=deliveryWindow();
+    const [start,end,ship]=deliveryWindow();
     const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',...(start.getUTCFullYear()!==end.getUTCFullYear()?{year:'numeric'}:{})});
     const text=fmt.formatRange ? fmt.formatRange(start,end) : fmt.format(start)+' – '+fmt.format(end);
     for (const el of displays) el.textContent=text;
+    const dispatch = new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric'}).format(ship);
+    for (const el of $$('[data-dispatch]')) el.textContent = dispatch;
   }
 
   document.addEventListener('cart:rendered',showDelivery);
@@ -257,6 +263,11 @@
         if (!response.ok) {error.textContent=result.description || 'Please check your selection and try again.';open();return}
         renderCart(result.sections?.['fw-cart-drawer']);
         open();
+        if (path === shopBag.dataset.addPath) document.dispatchEvent(new CustomEvent('bult:added',{detail:shopBag}));
+        if (body.has('selling_plan') && body.has('line')) {
+          const toggle = Array.from(shopBag.querySelectorAll('[data-plan-change]')).find(el => el.dataset.line === body.get('line'));
+          if (toggle) toggle.dispatchEvent(new Event('bult:plan-updated',{bubbles:true}));
+        }
         if (body.has('discount')) {
           const applied = result.discount_codes?.some(entry => entry.applicable && entry.code.toLowerCase() === body.get('discount').split(',').at(-1).toLowerCase());
           error.textContent = applied ? 'Discount applied to your cart.' : 'This code could not be confirmed for this cart. Check the code and offer terms.';
@@ -323,6 +334,15 @@
     if (input === lastInput && now - lastAt < 60) return;
     lastInput = input;
     lastAt = now;
+    const option = input.closest('label');
+    if (option?.animate) {
+      animations.get(option)?.cancel();
+      animations.set(option,option.animate([
+        {boxShadow:'inset 0 0 0 1px #935632, 0 0 0 0 rgba(155,91,49,.48)'},
+        {boxShadow:'inset 0 0 0 1px #935632, 0 0 0 5px rgba(155,91,49,.18)', offset:.5},
+        {boxShadow:'inset 0 0 0 1px #935632, 0 0 0 8px rgba(155,91,49,0)'}
+      ],{duration:370,easing:'ease-out'}));
+    }
     animations.get(mark)?.cancel();
     animations.set(mark, mark.animate([
       {transform:'scale(.84)'}, {transform:'scale(1.13)',offset:.55}, {transform:'scale(1)'}
@@ -431,3 +451,45 @@
   });
   window.addEventListener('pagehide', pauseAll);
 })();
+
+// Animate the actual control, including controls inserted by a cart refresh.
+(() => {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const selector = 'button:not(:disabled),a.action,.nav-shop,.nav-buy,summary,.guide-next';
+  const active = new WeakMap();
+  function press(event) {
+    if (motion.matches) return;
+    const control = event.target.closest(selector);
+    if (!control || !control.animate) return;
+    active.get(control)?.cancel();
+    active.set(control,control.animate([
+      {scale:'.95',filter:'brightness(.88)'},
+      {scale:'1.018',filter:'brightness(1.07)',offset:.65},
+      {scale:'1',filter:'brightness(1)'}
+    ],{duration:280,easing:'cubic-bezier(.2,.75,.3,1)'}));
+  }
+  document.addEventListener('pointerdown', press, true);
+  document.addEventListener('click',event => { if (event.detail === 0) press(event); },true);
+  document.addEventListener('bult:added', event => {
+    const title = event.detail.querySelector('.dialog-top h2');
+    if (!title) return;
+    title.querySelector('.added-receipt')?.remove();
+    const receipt = document.createElement('span');
+    receipt.className = 'added-receipt';
+    receipt.setAttribute('role','status');
+    receipt.textContent = '✓ Added';
+    title.append(receipt);
+    if (!motion.matches && receipt.animate) receipt.animate([
+      {opacity:0,transform:'translateY(6px) scale(.8)'},
+      {opacity:1,transform:'translateY(0) scale(1.07)',offset:.65},
+      {opacity:1,transform:'scale(1)'}
+    ],{duration:360});
+    setTimeout(() => receipt.remove(),2300);
+  });
+})();
+document.addEventListener('bult:plan-updated',event => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const track = event.target.querySelector('i');
+  if (!track) return;
+  track.classList.add(event.target.getAttribute('aria-checked') === 'true' ? 'switched-on' : 'switched-off');
+});
