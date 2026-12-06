@@ -1,0 +1,12 @@
+{%- assign subscription_listed = false -%}
+{%- assign contact_listed = false -%}
+{% for policy in shop.policies %}
+  {% if policy.url != blank %}
+    <a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>
+    {% if policy.url contains '/subscription-policy' %}{% assign subscription_listed = true %}{% endif %}
+    {% if policy.url contains '/contact-information' %}{% assign contact_listed = true %}{% endif %}
+  {% endif %}
+{% endfor %}
+{% unless subscription_listed %}{% if shop.subscription_policy.url != blank %}<a href="{{ shop.subscription_policy.url | escape }}">Subscription Policy</a>{% endif %}{% endunless %}
+{% unless contact_listed %}<a href="{{ routes.root_url }}policies/contact-information">Contact Information</a>{% endunless %}
+{% assign choices = pages['data-sharing-opt-out'] %}{% if choices != blank %}<a href="{{ choices.url }}">Your Privacy Choices</a>{% endif %}

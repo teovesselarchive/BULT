@@ -741,3 +741,11 @@ label:has(input:disabled) .plan-mark {opacity:.55}
  @keyframes bult-switch-on{from{transform:translateX(-.9rem)}80%{transform:translateX(.07rem)}to{transform:none}}
  @keyframes bult-switch-off{from{transform:translateX(.9rem)}80%{transform:translateX(-.07rem)}to{transform:none}}
 }
+
+.practitioners{background:#29241f;color:#fbf6ee;padding:clamp(3rem,6vw,6rem) max(5vw,calc((100vw - 77rem)/2));scroll-margin-top:6rem}
+.practitioner-head{max-width:44rem}.practitioner-head>p:first-child,.practitioner-id p{color:#efc6a3;font-size:.88rem}.practitioner-head h2{font-size:clamp(2rem,4.6vw,4.1rem);line-height:1.04;margin:.4rem 0 1rem;color:inherit}.practitioner-head>p:last-child{color:#e8dbce;line-height:1.55}
+.practitioner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4.5vw,4.5rem);margin:2rem 0}
+.practitioner{border-top:1px solid #85715f;padding-top:1.35rem}.practitioner-id{display:flex;align-items:center;gap:1rem}.practitioner-id img{width:clamp(4rem,7.5vw,6.5rem);height:clamp(4rem,7.5vw,6.5rem);object-fit:cover;object-position:center 22%;border-radius:50%}.practitioner-id p{margin:0 0 .2rem}.practitioner-id h3{margin:0;color:inherit;font-size:clamp(1.12rem,2vw,1.6rem);line-height:1.2}.credentials{color:#e8dbce;line-height:1.5;font-size:.95rem;margin:1rem 0}.practitioner blockquote{margin:1rem 0 0;font-size:clamp(1.08rem,1.55vw,1.35rem);line-height:1.55;color:#fbf6ee;letter-spacing:-.018em}
+.clinician-reviews{display:inline-block;color:#fbf6ee;text-underline-offset:.25em;text-decoration:underline;padding:.55rem 0}.clinician-reviews:hover{color:#edbc95}
+.ad-footer{display:flex;flex-wrap:wrap;gap:.5rem 1rem}.policy-document,.shopify-policy__container{max-width:49rem;margin:4rem auto;padding:0 1.3rem 4rem;line-height:1.65;overflow-wrap:anywhere}.policy-document h1,.shopify-policy__container h1{font-size:clamp(2rem,5vw,3.3rem)}.policy-document h2,.shopify-policy__container h2{font-size:1.35rem;margin:2rem 0 .6rem}.policy-document a,.shopify-policy__container a{text-decoration:underline}.policy-document p{margin:.8rem 0}.policy-document ul{padding-left:1.4rem}
+@media(max-width:700px){.practitioner-grid{grid-template-columns:1fr;margin:1.5rem 0}.practitioners{padding-inline:1.3rem}.practitioner blockquote{margin-bottom:.4rem}}

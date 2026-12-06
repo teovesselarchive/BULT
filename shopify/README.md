@@ -1,7 +1,7 @@
-# BULT storefront updates
+# BULT Shopify theme
 
-Merge the shopify directory into the existing BULT theme. The homepage uses the index template. The complete product experience uses product.fieldwork. Link ads to /products/protocol?view=monthly-offer for the monthly-only offer.
+Upload the complete BULT-Shopify-Theme.zip under Online Store → Themes → Import theme → Upload zip file. Preview the draft before publishing. This is a standalone one-product theme. BULT’s existing store supplies its catalog, checkout, selling plans, policy records, and content pages. Any layouts or app embeds unique to another theme need a separate review in the draft.
 
-In the product template, select Founder voice note. Upload the recording in Shopify Content > Files, paste the MP3 link in Recording URL, and optionally enter its transcript. The theme editor shows the slot while it is empty. The storefront displays the player once the recording is set.
+The product.protocol template matches the current Shopify product assignment. The fieldwork template uses the same sections. The monthly-offer template is the ad landing page. The advisor blocks are editable in the product template. Their fallback portraits use BULT’s original Shopify-hosted photos.
 
-The Creator videos section is immediately below the product. Its four blocks use bundled MP4s by default and can each be replaced with a Shopify-hosted video. The monthly ad offer reads its price, renewal and availability from the same selling plan as the product page.
+The design pulls policies from the store. For installation on another shop, the companion backup contains all six original policy bodies as HTML for Settings → Policies. Configure the destination shop’s privacy choices page and check links to BULT.com. Theme uploads do not populate legal settings or change subscription rules.

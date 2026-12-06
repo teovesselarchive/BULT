@@ -1,0 +1,109 @@
+{
+  "layout": "bult-fieldwork",
+  "sections": {
+    "protocol": {
+      "type": "fw-protocol",
+      "settings": {}
+    },
+    "videos": {
+      "type": "fw-videos",
+      "settings": {},
+      "blocks": {
+        "creator_1": {
+          "type": "creator",
+          "settings": {
+            "clip": "creator-1",
+            "title": "From bottles to daily packs"
+          }
+        },
+        "creator_2": {
+          "type": "creator",
+          "settings": {
+            "clip": "creator-2",
+            "title": "Inside the BULT box"
+          }
+        },
+        "creator_3": {
+          "type": "creator",
+          "settings": {
+            "clip": "creator-3",
+            "title": "Reading the label"
+          }
+        },
+        "creator_4": {
+          "type": "creator",
+          "settings": {
+            "clip": "creator-4",
+            "title": "Clearing the vitamin shelf"
+          }
+        }
+      },
+      "block_order": [
+        "creator_1",
+        "creator_2",
+        "creator_3",
+        "creator_4"
+      ]
+    },
+    "comparison": {
+      "type": "fw-comparison",
+      "settings": {}
+    },
+    "ingredients": {
+      "type": "fw-ingredients",
+      "settings": {}
+    },
+    "details": {
+      "type": "fw-details",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "fw-reviews",
+      "settings": {}
+    },
+    "routine": {
+      "type": "fw-routine",
+      "settings": {}
+    },
+    "advisors": {
+      "type": "fw-advisors",
+      "settings": {},
+      "blocks": {
+        "brant": {
+          "type": "advisor",
+          "settings": {
+            "name": "Dr. William Brant, MD",
+            "role": "Medical advisor",
+            "bio": "Chief of Urology, VA Medical Center. Fellowship-trained in sexual medicine (UCSF).",
+            "quote": "I stand behind BULT's daily protocol because it brings clinical rigor to a simple daily routine. The dosing is appropriate, the forms are bioavailable, and it avoids the clutter and guesswork I see in most supplement routines.",
+            "original_photo": "https://bult.com/cdn/shop/files/Brant-William-O.MD_-e1540475889797.jpg?v=1774379854&width=320"
+          }
+        },
+        "white": {
+          "type": "advisor",
+          "settings": {
+            "name": "Jim White, RDN, ACSM-EP",
+            "role": "Nutrition advisor",
+            "bio": "Registered Dietitian. 25+ years in nutrition and performance.",
+            "quote": "I trust BULT's daily protocol because it aligns with how I coach men in real life. It keeps things simple, covers the essentials, and supports consistent energy and resilience without relying on quick fixes.",
+            "original_photo": "https://bult.com/cdn/shop/files/jim-white-coach.jpg?v=1774379854&width=320"
+          }
+        }
+      },
+      "block_order": [
+        "brant",
+        "white"
+      ]
+    }
+  },
+  "order": [
+    "protocol",
+    "videos",
+    "ingredients",
+    "comparison",
+    "routine",
+    "advisors",
+    "details",
+    "reviews"
+  ]
+}

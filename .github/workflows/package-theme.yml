@@ -1,0 +1,42 @@
+name: Package Shopify theme
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'shopify/**'
+      - '.github/workflows/package-theme.yml'
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check purchase flow
+        run: node --test tests/purchase-flow.test.cjs
+      - name: Package the uploadable theme
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile, ZIP_DEFLATED
+          from pathlib import Path
+          root = Path('shopify')
+          with ZipFile('BULT-Shopify-Theme.zip','w',ZIP_DEFLATED) as bundle:
+              for path in sorted(root.rglob('*')):
+                  if path.is_file() and path.suffix != '.md':
+                      bundle.write(path,path.relative_to(root))
+          with ZipFile('BULT-Shopify-Theme.zip') as bundle:
+              assert bundle.testzip() is None
+              assert {'layout/theme.liquid','templates/product.protocol.json','templates/index.json','config/settings_schema.json'} <= set(bundle.namelist())
+          assert Path('BULT-Shopify-Theme.zip').stat().st_size < 50_000_000
+          PY
+      - name: Attach the theme ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="theme-${GITHUB_SHA}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" BULT-Shopify-Theme.zip --clobber
+          else
+            gh release create "$tag" BULT-Shopify-Theme.zip --target "$GITHUB_SHA" --title "BULT Shopify theme" --notes "Upload the ZIP as a draft in Shopify."
+          fi

@@ -1,0 +1,5 @@
+<section class="policy-document"><h1>Your Cart</h1>
+{% if cart.empty? %}<p>Your cart is empty.</p><a href="{% render 'fw-product-url' %}">Shop Daily Protocol</a>
+{% else %}<form action="{{ routes.cart_url }}" method="post">
+{% for item in cart.items %}<div class="bag-line">{% if item.image %}{{ item.image | image_url: width: 140 | image_tag: loading: 'lazy' }}{% endif %}<div><a href="{{ item.url }}">{{ item.product.title | escape }}</a>{% if item.selling_plan_allocation %}<p>{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{% endif %}<label>Quantity <input type="number" min="0" step="1" name="updates[]" value="{{ item.quantity }}"></label></div><b>{{ item.final_line_price | money }}</b></div>{% endfor %}
+<p>Subtotal <b>{{ cart.total_price | money_with_currency }}</b></p>{% render 'fw-refund' %}<p><button type="submit" name="update">Update cart</button> <button type="submit" name="checkout" class="action">Checkout</button></p>{% render 'fw-arrival' %}</form>{% endif %}</section>
