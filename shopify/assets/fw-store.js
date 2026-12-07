@@ -134,11 +134,11 @@
       const text=submit.querySelector('[data-selected-price],[data-button-price]')?.textContent.trim();
       const planTerms=selected.closest('label')?.querySelector('.brw-choice small, input + span small')?.textContent;
       sticky.querySelector('[data-sticky-plan]').textContent=monthly?(planTerms||'Monthly delivery · Free shipping'):'One-time purchase';
-      sticky.querySelector('[data-sticky-add] span').textContent=selected.dataset.price?'· '+selected.dataset.price:(text||'');
+      sticky.querySelector('[data-sticky-add] span').textContent=text || (selected.dataset.price ? '· '+selected.dataset.price : '');
     }
     function scheduleSticky(){if(!scheduled){scheduled=true;requestAnimationFrame(refreshSticky)}}
     for(const name of ['scroll','resize','hashchange','pageshow']) window.addEventListener(name,scheduleSticky,{passive:true});
-    for(const name of ['change','toggle','shopify:section:load']) document.addEventListener(name,scheduleSticky,true);
+    for(const name of ['change','input','toggle','shopify:section:load']) document.addEventListener(name,scheduleSticky,true);
     sticky.addEventListener('click',e=>{
       const form=currentForm();if(!form) return;
       if(e.target.closest('[data-sticky-add]')) {
@@ -180,11 +180,47 @@
   });
   $$('[data-gallery]').forEach(button => button.addEventListener('click', () => {
     const picture = $('.gallery-stage img');
+    picture.parentElement.dataset.cover = String(button.hasAttribute('data-cover-slide'));
     picture.src = button.dataset.gallery;
     picture.alt = button.dataset.alt;
     $('.gallery-caption').textContent = button.dataset.alt;
     $$('[data-gallery]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   }));
+  for (const picker of $$('.formula-picker')) {
+    const options = Array.from(picker.querySelectorAll('[data-formula]'));
+    const detail = picker.querySelector('.formula-readout');
+    function select(option) {
+      for (const peer of options) peer.setAttribute('aria-pressed', String(peer === option));
+      detail.querySelector('p').textContent = option.dataset.description;
+      detail.querySelector('a').href = option.getAttribute('href');
+      detail.hidden = false;
+    }
+    for (const option of options) {
+      option.setAttribute('role','button');
+      option.addEventListener('click', event => { event.preventDefault(); select(option); });
+      option.addEventListener('keydown', event => {
+        if (event.key === ' ') { event.preventDefault(); option.click(); }
+      });
+    }
+    select(options[0]);
+  }
+  for (const counter of $$('.box-count')) {
+    const input = counter.querySelector('input');
+    function updateButtons() {
+      counter.querySelector('[data-box-step="-1"]').disabled = Number(input.value) <= Number(input.min);
+      counter.querySelector('[data-box-step="1"]').disabled = !!input.max && Number(input.value) >= Number(input.max);
+    }
+    counter.addEventListener('click', event => {
+      const button = event.target.closest('[data-box-step]');
+      if (!button) return;
+      if (Number(button.dataset.boxStep) > 0) input.stepUp();
+      else input.stepDown();
+      input.dispatchEvent(new Event('input', { bubbles:true }));
+      input.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+    input.addEventListener('input', updateButtons);
+    updateButtons();
+  }
   function openIngredient(hash = window.location.hash) {
     const id = hash.slice(1);
     if (!id.startsWith('facts-')) return;

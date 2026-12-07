@@ -64,3 +64,26 @@ test('Action buttons acknowledge pointer and keyboard input immediately and resp
     if (!reduced) assert.ok(calls.every(c=>c.frames.length>=3 && c.options.duration<=400));
   }
 });
+
+test('The product preview adds the chosen number of boxes at the selected plan price', () => {
+  for (const [plan, price] of [['monthly',69], ['once',112]]) {
+    const handlers = new Map();
+    const elements = new Map();
+    let saved;
+    function lookup(selector) {
+      if (!elements.has(selector)) elements.set(selector, {
+        dataset:{}, textContent:'', innerHTML:'', setAttribute(){}, addEventListener(){}, showModal(){}
+      });
+      return elements.get(selector);
+    }
+    const form = {elements:{plan:{value:plan},quantity:{value:'3'}},querySelector:lookup,
+      addEventListener(event,handler){handlers.set(event,handler)}};
+    const document = {body:{dataset:{assetPath:'/assets/'}},querySelector:lookup,
+      querySelectorAll:selector=>selector==='[data-preview-form]'?[form]:[],dispatchEvent(){}};
+    vm.runInNewContext(read('preview/cart.js'),{document,URL,location:{href:'https://example.test/'},
+      localStorage:{getItem:()=>null,setItem:(k,v)=>{saved=JSON.parse(v)}},Event:class {},CustomEvent:class {}});
+    assert.equal(lookup('[data-selected-price]').textContent,'· $'+3*price);
+    handlers.get('submit')({preventDefault(){}});
+    assert.equal(saved[plan],3);
+  }
+});

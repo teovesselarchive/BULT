@@ -64,14 +64,16 @@
   });
   previewBag.addEventListener('click', () => {showDelivery();$('#bag-dialog').showModal()});
   for (const form of $$('[data-preview-form]')) {
+    const quantity = () => Number(form.elements.quantity?.value) || 1;
     function showPrice() {
     const plan = form.elements.plan.value;
-    $('[data-selected-price]',form).textContent = '· $'+choices[plan].price;
+    $('[data-selected-price]',form).textContent = '· $'+choices[plan].price * quantity();
     $('[data-plan-note]',form).textContent = plan === 'monthly' ? 'Skip, pause, or cancel your subscription anytime.' : 'One delivery. Shipping calculated at checkout.';
   }
     showPrice();
+    form.addEventListener('input', showPrice);
     form.addEventListener('change', showPrice);
-    form.addEventListener('submit', e => {e.preventDefault();change(form.elements.plan.value, 1);const drawer=$('#bag-dialog');drawer.showModal();document.dispatchEvent(new CustomEvent('bult:added',{detail:drawer}));});
+    form.addEventListener('submit', e => {e.preventDefault();change(form.elements.plan.value, quantity());const drawer=$('#bag-dialog');drawer.showModal();document.dispatchEvent(new CustomEvent('bult:added',{detail:drawer}));});
   }
   renderBag();
 })();
