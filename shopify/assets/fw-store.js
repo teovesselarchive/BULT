@@ -197,39 +197,20 @@
     });
   }
 
-  for (const selector of $$('[data-supply-selector]')) {
-    const form = selector.closest('form');
-    const input = form.elements.quantity;
-    const cards = $$('[data-supply]', selector);
-    const formatter = new Intl.NumberFormat(document.documentElement.lang || 'en', {
-      style:'currency', currency:selector.dataset.currency
-    });
-
-    function refreshSupply() {
-      const plan = form.querySelector('input[data-cents]:checked');
-      if (!plan || plan.disabled) return;
-      const unit = Number(plan.dataset.cents) / 100;
-      const min = Number(input.min) || 1;
-      const step = Number(input.step) || 1;
-      for (const card of cards) {
-        const count = Number(card.dataset.supply);
-        card.disabled = count < min || (count - min) % step !== 0 || (!!input.max && count > Number(input.max));
-        card.setAttribute('aria-pressed', String(Number(input.value) === count));
-        card.querySelector('[data-supply-price]').textContent = formatter.format(count * unit);
-      }
-      form.closest('.product-info').querySelector('.reference-price').textContent = formatter.format(unit);
-      selector.hidden = cards.every(card => card.disabled);
+  for (const info of $$('.reference-pdp .product-info')) {
+    const form = info.querySelector('form');
+    const price = info.querySelector('.reference-price');
+    if (!form || !price) continue;
+    function showUnitPrice() {
+      const selected = form.querySelector('input[type="radio"]:checked');
+      if (!selected) return;
+      const rowPrice = selected.closest('label').querySelector('.brw-plan-price strong, :scope > strong');
+      if (!rowPrice) return;
+      price.textContent = selected.dataset.price || rowPrice.firstChild.textContent.trim();
+      price.hidden = false;
     }
-    selector.addEventListener('click', event => {
-      const card = event.target.closest('[data-supply]');
-      if (!card || card.disabled) return;
-      input.value = card.dataset.supply;
-      input.dispatchEvent(new Event('input', {bubbles:true}));
-      input.dispatchEvent(new Event('change', {bubbles:true}));
-    });
-    form.addEventListener('input', refreshSupply);
-    form.addEventListener('change', refreshSupply);
-    refreshSupply();
+    form.addEventListener('change', showUnitPrice);
+    showUnitPrice();
   }
 
   for (const picker of $$('.formula-picker')) {

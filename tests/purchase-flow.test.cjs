@@ -87,3 +87,11 @@ test('The product preview adds the chosen number of boxes at the selected plan p
     assert.equal(saved[plan],3);
   }
 });
+
+test('Product pages put the purchase button directly below the two original plan choices', () => {
+  for (const form of [page, read('shopify/snippets/fw-buy.liquid')]) {
+    assert.doesNotMatch(form, /data-supply-selector/);
+    assert.match(form, /class="purchase-quantity"[\s\S]+<fieldset[^>]*>[\s\S]+Buy once[\s\S]+Subscribe monthly[\s\S]+<\/fieldset>\s*(?:\{% if show_founder_note %\})?<div class="protocol-purchase-actions">(?:\{% endif %\})?\s*<button[^>]+type="submit"/);
+  }
+  assert.match(page, /name="plan" value="monthly" checked/);
+});
