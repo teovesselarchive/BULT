@@ -88,10 +88,12 @@ test('The product preview adds the chosen number of boxes at the selected plan p
   }
 });
 
-test('Product pages put the purchase button directly below the two original plan choices', () => {
-  for (const form of [page, read('shopify/snippets/fw-buy.liquid')]) {
-    assert.doesNotMatch(form, /data-supply-selector/);
-    assert.match(form, /class="purchase-quantity"[\s\S]+<fieldset[^>]*>[\s\S]+Buy once[\s\S]+Subscribe monthly[\s\S]+<\/fieldset>\s*(?:\{% if show_founder_note %\})?<div class="protocol-purchase-actions">(?:\{% endif %\})?\s*<button[^>]+type="submit"/);
+test('The two purchase options precede the terms, submit button and delivery estimate', () => {
+  for (const [source, terms] of [[page, 'data-plan-note'], [read('shopify/snippets/fw-buy.liquid'), 'data-purchase-terms']]) {
+    const panel = source.slice(source.indexOf('<fieldset class="pack-panel">'));
+    const positions = ['Buy once', 'Subscribe monthly', '</fieldset>', terms, 'type="submit"', 'class="pack-ship"'].map(token => panel.indexOf(token));
+    assert.ok(positions.every((p, i) => p >= 0 && (!i || p > positions[i-1])));
+    assert.doesNotMatch(panel.split('</fieldset>')[0], /data-supply|class="purchase-quantity"/);
   }
   assert.match(page, /name="plan" value="monthly" checked/);
 });

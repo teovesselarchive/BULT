@@ -197,22 +197,6 @@
     });
   }
 
-  for (const info of $$('.reference-pdp .product-info')) {
-    const form = info.querySelector('form');
-    const price = info.querySelector('.reference-price');
-    if (!form || !price) continue;
-    function showUnitPrice() {
-      const selected = form.querySelector('input[type="radio"]:checked');
-      if (!selected) return;
-      const rowPrice = selected.closest('label').querySelector('.brw-plan-price strong, :scope > strong');
-      if (!rowPrice) return;
-      price.textContent = selected.dataset.price || rowPrice.firstChild.textContent.trim();
-      price.hidden = false;
-    }
-    form.addEventListener('change', showUnitPrice);
-    showUnitPrice();
-  }
-
   for (const picker of $$('.formula-picker')) {
     const options = Array.from(picker.querySelectorAll('[data-formula]'));
     const detail = picker.querySelector('.formula-readout');

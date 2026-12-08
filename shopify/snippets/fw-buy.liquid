@@ -59,12 +59,11 @@
       <input type="hidden" name="id" value="{{ chosen_variant.id }}">
       {% unless show_founder_note %}<input type="hidden" name="quantity" value="1">{% endunless %}
       <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
-      {% if show_founder_note %}<div class="purchase-quantity"><span>Quantity</span><div class="box-count"><button type="button" data-box-step="-1" aria-label="One fewer box">−</button><input type="number" name="quantity" min="{{ chosen_variant.quantity_rule.min | default: 1 }}" value="{{ chosen_variant.quantity_rule.min | default: 1 }}" step="{{ chosen_variant.quantity_rule.increment | default: 1 }}"{% if chosen_variant.quantity_rule.max %} max="{{ chosen_variant.quantity_rule.max }}"{% endif %} required aria-label="Number of boxes" inputmode="numeric"><button type="button" data-box-step="1" aria-label="One more box">+</button></div></div>{% endif %}
-      <fieldset class="brw-plans">
+      {% if show_founder_note %}<fieldset class="pack-panel"><legend class="visually-hidden">Choose how to buy</legend><div class="pack-bar" aria-hidden="true">Select your purchase option</div><div class="pack-rows">{% if one_time %}<label class="pack-option brw-plan"><input type="radio" name="selling_plan" data-cents="{{ chosen_variant.price }}" data-price="{{ chosen_variant.price | money | escape }}" value=""{% unless monthly %} checked{% endunless %}{% unless can_purchase %} disabled{% endunless %}><span class="plan-mark" aria-hidden="true"></span><span class="pack-title">Buy once </span><span class="pack-price"><strong>{{ chosen_variant.price | money }}</strong></span><span class="pack-perks"><span>One box with 30 daily pouches</span><span>Standard shipping applies</span><span>30-day guarantee on your first order</span></span></label>{% endif %}{% if monthly %}<label class="pack-option brw-plan"><input type="radio" name="selling_plan" data-cents="{{ monthly.price }}" data-price="{{ monthly.price | money | escape }}" value="{{ monthly.selling_plan.id }}" checked{% unless can_purchase %} disabled{% endunless %}><span class="plan-mark" aria-hidden="true"></span><span class="pack-title">Subscribe monthly {% if monthly.price < chosen_variant.price %}<span class="pack-save">Save {{ chosen_variant.price | minus: monthly.price | money }}</span>{% endif %}</span><span class="pack-price"><strong>{{ monthly.price | money }}</strong>{% if recurring_price != monthly.price %}<small>{% if intro_orders > 1 %}Each of first {{ intro_orders }} orders{% else %}First box{% endif %}</small>{% endif %}</span><span class="pack-perks"><span>{% if recurring_price != monthly.price %}Then {{ recurring_price | money }} every 30 days{% else %}Delivered every 30 days{% endif %}</span><span>Free shipping on every monthly box</span><span>Skip, pause, or cancel your subscription</span></span></label>{% endif %}</div></fieldset>{% else %}<fieldset class="brw-plans">
         <legend>Choose how to buy</legend>
         {%- if one_time -%}
           <label class="brw-plan">
-            <input type="radio" name="selling_plan" data-cents="{{ chosen_variant.price }}" data-price="{{ chosen_variant.price | money | escape }}" value=""{% unless monthly %} checked{% endunless %}{% unless can_purchase %} disabled{% endunless %}><span class="plan-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4.8 10 3.4 3.4 7-7"/></svg></span>{% if show_founder_note %}<img class="plan-box-photo" src="{{ 'fw-dispenser.webp' | asset_url }}" alt="" width="62" height="62">{% endif %}
+            <input type="radio" name="selling_plan" data-cents="{{ chosen_variant.price }}" data-price="{{ chosen_variant.price | money | escape }}" value=""{% unless monthly %} checked{% endunless %}{% unless can_purchase %} disabled{% endunless %}><span class="plan-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4.8 10 3.4 3.4 7-7"/></svg></span>
             <span class="brw-choice"><strong>Buy once</strong><small>No subscription</small></span>
             <span class="brw-plan-price"><strong>{{ chosen_variant.price | money }}</strong><small>{{ chosen_variant.price | divided_by: 30.0 | round | money }} / day</small></span>
           </label>
@@ -72,16 +71,16 @@
         {%- if monthly -%}
           <label class="brw-plan">
             
-            <input type="radio" name="selling_plan" data-cents="{{ monthly.price }}" data-price="{{ monthly.price | money | escape }}" value="{{ monthly.selling_plan.id }}" checked{% unless can_purchase %} disabled{% endunless %}><span class="plan-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4.8 10 3.4 3.4 7-7"/></svg></span>{% if show_founder_note %}<img class="plan-box-photo" src="{{ 'fw-dispenser.webp' | asset_url }}" alt="" width="62" height="62">{% endif %}
+            <input type="radio" name="selling_plan" data-cents="{{ monthly.price }}" data-price="{{ monthly.price | money | escape }}" value="{{ monthly.selling_plan.id }}" checked{% unless can_purchase %} disabled{% endunless %}><span class="plan-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4.8 10 3.4 3.4 7-7"/></svg></span>
             <span class="brw-choice"><strong>Subscribe monthly</strong><small>{% if recurring_price != monthly.price %}Then {{ recurring_price | money }} every 30 days{% else %}Delivered every 30 days{% endif %} · Free shipping</small>{% if monthly.price < chosen_variant.price %}<span class="plan-benefit"><span>This box costs {{ chosen_variant.price | minus: monthly.price | money }} less than buying once.</span></span>{% endif %}</span>
             <span class="brw-plan-price"><strong>{{ monthly.price | money }}</strong><small>{% if recurring_price == monthly.price %}every 30 days{% elsif intro_orders > 1 %}each for {{ intro_orders }} orders{% else %}first order{% endif %}</small><small>{{ monthly.price | divided_by: 30.0 | round | money }} / day</small></span>
           </label>
         {%- endif -%}
-      </fieldset>
-      {% if show_founder_note %}<div class="protocol-purchase-actions">{% endif %}
+      </fieldset>{% endif %}
+      {% if show_founder_note %}{% if can_purchase %}<p class="plan-note" data-purchase-terms>{% if monthly %}Monthly subscription · Skip, pause or cancel{% else %}One-time purchase · No subscription{% endif %}</p>{% endif %}<div class="protocol-purchase-actions">{% endif %}
       <button class="action brw-submit" type="submit"{% unless can_purchase %} disabled{% endunless %}>{% if can_purchase %}Add to Cart <span data-button-price></span>{% elsif chosen_variant.available %}Unavailable{% else %}Sold out{% endif %}</button>{% if show_founder_note %}</div>{% endif %}
-      {%- if can_purchase -%}<p class="brw-purchase-note">30 daily pouches{% if monthly %}<span data-renewal-note> · Skip, pause or cancel your subscription</span>{% endif %}</p>{%- endif -%}
-      {% if show_founder_note %}{% render 'fw-offer-voice', recording: recording %}{% endif %}
+      {%- if can_purchase and show_founder_note != true -%}<p class="brw-purchase-note">30 daily pouches{% if monthly %}<span data-renewal-note> · Skip, pause or cancel your subscription</span>{% endif %}</p>{%- endif -%}
+      {% if show_founder_note %}{% if can_purchase %}<p class="pack-ship"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg> Estimated delivery <span data-delivery>at checkout</span></p><details class="pack-qty"><summary>Change quantity</summary><div class="purchase-quantity"><span>Quantity</span><div class="box-count"><button type="button" data-box-step="-1" aria-label="One fewer box">−</button><input type="number" name="quantity" min="{{ chosen_variant.quantity_rule.min | default: 1 }}" value="{{ chosen_variant.quantity_rule.min | default: 1 }}" step="{{ chosen_variant.quantity_rule.increment | default: 1 }}"{% if chosen_variant.quantity_rule.max %} max="{{ chosen_variant.quantity_rule.max }}"{% endif %} required aria-label="Number of boxes" inputmode="numeric"><button type="button" data-box-step="1" aria-label="One more box">+</button></div></div></details>{% endif %}{% render 'fw-offer-voice', recording: recording %}{% endif %}
     {% endform %}
   {%- endif -%}
 </div>
@@ -108,6 +107,8 @@
         });
         total.textContent = ' · ' + (quantity === 1 ? selected.dataset.price : formatter.format(Number(selected.dataset.cents) * quantity / 100));
       }
+      const terms = form.querySelector('[data-purchase-terms]');
+      if (terms && selected) terms.textContent = selected.value ? 'Monthly subscription · Skip, pause or cancel' : 'One-time purchase · No subscription';
       const note = form.querySelector('[data-renewal-note]');
       if (note) note.hidden = !selected || !selected.value;
     }

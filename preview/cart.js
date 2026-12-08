@@ -68,7 +68,7 @@
     function showPrice() {
     const plan = form.elements.plan.value;
     $('[data-selected-price]',form).textContent = '· $'+choices[plan].price * quantity();
-    $('[data-plan-note]',form).textContent = plan === 'monthly' ? 'Skip, pause, or cancel your subscription anytime.' : 'One delivery. Shipping calculated at checkout.';
+    $('[data-plan-note]',form).textContent = plan === 'monthly' ? 'Monthly subscription · Skip, pause or cancel' : 'One-time purchase · No subscription';
   }
     showPrice();
     form.addEventListener('input', showPrice);
