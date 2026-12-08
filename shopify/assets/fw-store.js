@@ -186,6 +186,52 @@
     $('.gallery-caption').textContent = button.dataset.alt;
     $$('[data-gallery]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   }));
+  for (const gallery of $$('.reference-gallery')) {
+    const images = $$('[data-gallery]', gallery);
+    gallery.querySelector('.gallery-next').addEventListener('click', () => {
+      const current = images.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+      const next = images[(current + 1) % images.length];
+      next.click();
+      const rail = gallery.querySelector('.thumbs');
+      rail.scrollTo({left:next.offsetLeft - rail.offsetLeft, top:next.offsetTop - rail.offsetTop, behavior:'instant'});
+    });
+  }
+
+  for (const selector of $$('[data-supply-selector]')) {
+    const form = selector.closest('form');
+    const input = form.elements.quantity;
+    const cards = $$('[data-supply]', selector);
+    const formatter = new Intl.NumberFormat(document.documentElement.lang || 'en', {
+      style:'currency', currency:selector.dataset.currency
+    });
+
+    function refreshSupply() {
+      const plan = form.querySelector('input[data-cents]:checked');
+      if (!plan || plan.disabled) return;
+      const unit = Number(plan.dataset.cents) / 100;
+      const min = Number(input.min) || 1;
+      const step = Number(input.step) || 1;
+      for (const card of cards) {
+        const count = Number(card.dataset.supply);
+        card.disabled = count < min || (count - min) % step !== 0 || (!!input.max && count > Number(input.max));
+        card.setAttribute('aria-pressed', String(Number(input.value) === count));
+        card.querySelector('[data-supply-price]').textContent = formatter.format(count * unit);
+      }
+      form.closest('.product-info').querySelector('.reference-price').textContent = formatter.format(unit);
+      selector.hidden = cards.every(card => card.disabled);
+    }
+    selector.addEventListener('click', event => {
+      const card = event.target.closest('[data-supply]');
+      if (!card || card.disabled) return;
+      input.value = card.dataset.supply;
+      input.dispatchEvent(new Event('input', {bubbles:true}));
+      input.dispatchEvent(new Event('change', {bubbles:true}));
+    });
+    form.addEventListener('input', refreshSupply);
+    form.addEventListener('change', refreshSupply);
+    refreshSupply();
+  }
+
   for (const picker of $$('.formula-picker')) {
     const options = Array.from(picker.querySelectorAll('[data-formula]'));
     const detail = picker.querySelector('.formula-readout');

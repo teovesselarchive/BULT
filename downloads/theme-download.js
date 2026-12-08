@@ -64,6 +64,7 @@ const filenames = [
   "assets/fw-creator-4.jpg",
   "assets/fw-creator-4.mp4",
   "assets/fw-dispenser.webp",
+  "assets/fw-one-pack.jpg",
   "assets/fw-eat-this.webp",
   "assets/fw-formula-overview.webp",
   "assets/fw-label-guide.webp",
