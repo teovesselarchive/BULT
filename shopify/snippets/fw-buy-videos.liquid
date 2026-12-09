@@ -1,10 +1,13 @@
+{% if section != blank %}
 {% capture cards %}
   {% for block in section.blocks %}
-    {% unless block.type == 'creator' %}{% continue %}{% endunless %}
-    {% render 'fw-creator-card', block: block %}
+    {% if block.type == 'creator' %}
+      {% render 'fw-creator-card', block: block %}
+    {% endif %}
   {% endfor %}
 {% endcapture %}
 {% assign visible_cards = cards | strip %}
 {% if visible_cards != blank %}
-<section class="community buy-films" id="field-films" aria-labelledby="community-title"><div class="community-head"><h2 id="community-title">BULT in the Wild</h2></div><div class="community-rail">{{ cards }}</div><p class="video-disclosure">Some creators received product or compensation. Individual results vary.</p></section>
+<section class="community buy-films" id="field-films" aria-labelledby="community-title"><div class="pp-films-head"><h2 id="community-title">BULT in the wild</h2><span class="pp-films-hint" aria-hidden="true">Tap to watch</span></div><div class="community-rail">{{ cards }}</div><p class="video-disclosure">Some creators received product or compensation. Individual results vary.</p></section>
+{% endif %}
 {% endif %}

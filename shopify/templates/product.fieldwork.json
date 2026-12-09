@@ -3,86 +3,6 @@
   "sections": {
     "protocol": {
       "type": "fw-protocol",
-      "settings": {}
-    },
-    "recognition": {
-      "type": "fw-recognition",
-      "settings": {},
-      "blocks": {
-        "line_1": {
-          "type": "line",
-          "settings": {
-            "text": "A routine you keep restarting"
-          }
-        },
-        "line_2": {
-          "type": "line",
-          "settings": {
-            "text": "A shelf full of half-used bottles"
-          }
-        },
-        "line_3": {
-          "type": "line",
-          "settings": {
-            "text": "One more decision on a busy morning"
-          }
-        }
-      },
-      "block_order": [
-        "line_1",
-        "line_2",
-        "line_3"
-      ]
-    },
-    "simplicity": {
-      "type": "fw-packet-simplicity",
-      "settings": {}
-    },
-    "ingredients": {
-      "type": "fw-ingredients",
-      "settings": {}
-    },
-    "routine": {
-      "type": "fw-comparison",
-      "settings": {}
-    },
-    "timeline": {
-      "type": "fw-timeline",
-      "settings": {},
-      "blocks": {
-        "step_1": {
-          "type": "step",
-          "settings": {
-            "period": "Week 1",
-            "title": "Build the habit",
-            "text": "Pick a meal you eat most days and keep the box in sight."
-          }
-        },
-        "step_2": {
-          "type": "step",
-          "settings": {
-            "period": "Weeks 2–4",
-            "title": "Notice your own baseline",
-            "text": "Pay attention to how you feel alongside your usual sleep, meals, and training. Experiences vary."
-          }
-        },
-        "step_3": {
-          "type": "step",
-          "settings": {
-            "period": "After a month",
-            "title": "Decide what earns a place",
-            "text": "Check whether the routine fits your day and whether you want to keep it going."
-          }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3"
-      ]
-    },
-    "reviews": {
-      "type": "fw-reviews",
       "settings": {},
       "blocks": {
         "ulisses_p": {
@@ -188,6 +108,194 @@
         "jeremy_b"
       ]
     },
+    "recognition": {
+      "type": "fw-recognition",
+      "settings": {}
+    },
+    "simplicity": {
+      "type": "fw-packet-simplicity",
+      "settings": {},
+      "blocks": {
+        "multi": {
+          "type": "bottle",
+          "settings": {
+            "name": "Multivitamin",
+            "note": "Refill in 30 days"
+          }
+        },
+        "mag": {
+          "type": "bottle",
+          "settings": {
+            "name": "Magnesium",
+            "note": "Refill in 45 days"
+          }
+        },
+        "fish": {
+          "type": "bottle",
+          "settings": {
+            "name": "Fish oil",
+            "note": "Refill in 60 days"
+          }
+        },
+        "ash": {
+          "type": "bottle",
+          "settings": {
+            "name": "Ashwagandha",
+            "note": "Refill in 30 days"
+          }
+        }
+      },
+      "block_order": [
+        "multi",
+        "mag",
+        "fish",
+        "ash"
+      ]
+    },
+    "ingredients": {
+      "type": "fw-ingredients",
+      "settings": {}
+    },
+    "routine": {
+      "type": "fw-comparison",
+      "settings": {}
+    },
+    "timeline": {
+      "type": "fw-timeline",
+      "settings": {},
+      "blocks": {
+        "meal": {
+          "type": "tip",
+          "settings": {
+            "title": "Tie it to a meal you never skip.",
+            "text": "Same meal, same time. Most guys pick breakfast, with food and a full glass of water."
+          }
+        },
+        "box": {
+          "type": "tip",
+          "settings": {
+            "title": "Keep the box where you’ll see it.",
+            "text": "Next to the coffee maker or your keys. Out of sight tends to mean out of routine."
+          }
+        },
+        "travel": {
+          "type": "tip",
+          "settings": {
+            "title": "Don’t break the streak when you travel.",
+            "text": "Drop a few sealed packets in your bag for trips, long days and gym sessions."
+          }
+        },
+        "habit": {
+          "type": "tip",
+          "settings": {
+            "title": "Tighten one other habit.",
+            "text": "Sleep, protein, water and training still do the heavy lifting. Pick one to work on this month."
+          }
+        },
+        "check": {
+          "type": "tip",
+          "settings": {
+            "title": "Check in at day 30.",
+            "text": "Look back at how consistent you were, then decide whether it earns a permanent spot."
+          }
+        }
+      },
+      "block_order": [
+        "meal",
+        "box",
+        "travel",
+        "habit",
+        "check"
+      ]
+    },
+    "reviews": {
+      "type": "fw-reviews",
+      "settings": {},
+      "blocks": {
+        "weeks": {
+          "type": "clinician",
+          "settings": {
+            "quote": "This vitamin system from BULT can be a solid starting point for men who are new to supplements.",
+            "name": "Jennifer Weeks",
+            "credential": "NP · Primary Care",
+            "photo_url": "https://assets.app.thefrontrowhealth.com/nr4tfq9ys5ijz2ayozyk3ylvuqsn"
+          }
+        },
+        "dexter": {
+          "type": "clinician",
+          "settings": {
+            "quote": "Even men who try to eat well can fall short on a few nutrients, which is why I think BULT’s CORE capsules are worth considering.",
+            "name": "Dr. Kelsey Blair Dexter",
+            "credential": "MD · Internal Medicine",
+            "photo_url": "https://assets.app.thefrontrowhealth.com/i13ad446yoedl7xfc30vr1p2atya"
+          }
+        },
+        "veet": {
+          "type": "clinician",
+          "settings": {
+            "quote": "I appreciate the focus on nutrient forms in this protocol.",
+            "name": "Dr. Clark Veet",
+            "credential": "MD · Internal Medicine",
+            "photo_url": "https://assets.app.thefrontrowhealth.com/yh8tzsoqcok0qqhojsqzm6mmnpul"
+          }
+        },
+        "stanton": {
+          "type": "clinician",
+          "settings": {
+            "quote": "The body depends on B vitamins to turn food into usable energy.",
+            "name": "Dana Stanton",
+            "credential": "PA · Geriatric Medicine",
+            "photo_url": "https://assets.app.thefrontrowhealth.com/t2hsnraaftwpu1th8ixsg9ohi39f"
+          }
+        },
+        "hermiller": {
+          "type": "clinician",
+          "settings": {
+            "quote": "This daily system may appeal to men who could use extra nutrients but don’t have time to keep up with a complicated routine.",
+            "name": "Jessica Hermiller",
+            "credential": "NP · Family Medicine",
+            "photo_url": "https://assets.app.thefrontrowhealth.com/x2tles1g5eyergwohdfn4f3vulb2"
+          }
+        },
+        "mahony": {
+          "type": "clinician",
+          "settings": {
+            "quote": "Active men may appreciate the ingredients in the VITALITY formula.",
+            "name": "Dr. Matthew Mahony",
+            "credential": "DO · Internal Medicine",
+            "photo_url": "https://assets.app.thefrontrowhealth.com/bn2nwqzu7stqk784yahs0r7bq0s6"
+          }
+        },
+        "sadeq": {
+          "type": "clinician",
+          "settings": {
+            "quote": "Heart health is one of the most important things to look after as men get older, so I like that BULT’s protocol includes an omega-3 formula.",
+            "name": "Dr. Zakiya Sadeq",
+            "credential": "MD · Internal Medicine",
+            "photo_url": "https://assets.app.thefrontrowhealth.com/108w98hx5chg22nny9hbfcah6zl7"
+          }
+        },
+        "smith": {
+          "type": "clinician",
+          "settings": {
+            "quote": "Men’s Daily Protocol can be great for men wanting to give their brain some extra support with age.",
+            "name": "Erika Smith",
+            "credential": "PA · Primary Care",
+            "photo_url": "https://assets.app.thefrontrowhealth.com/wdh7gm4v3htli78h0t4nf70iol4e"
+          }
+        }
+      },
+      "block_order": [
+        "weeks",
+        "dexter",
+        "veet",
+        "stanton",
+        "hermiller",
+        "mahony",
+        "sadeq",
+        "smith"
+      ]
+    },
     "advisors": {
       "type": "fw-advisors",
       "settings": {},
@@ -196,14 +304,14 @@
           "type": "advisor",
           "settings": {
             "name": "Dr. William Brant, MD",
-            "role": "Medical advisor"
+            "role": "Medical advisor · Urology"
           }
         },
         "white": {
           "type": "advisor",
           "settings": {
-            "name": "Jim White, RDN",
-            "role": "Nutrition advisor"
+            "name": "Jim White, RDN, ACSM-EP",
+            "role": "Nutrition advisor · Registered dietitian"
           }
         }
       },
@@ -214,11 +322,117 @@
     },
     "alternatives": {
       "type": "fw-alternatives",
-      "settings": {}
+      "settings": {},
+      "blocks": {
+        "format": {
+          "type": "row",
+          "settings": {
+            "label": "Daily format",
+            "bult": "One pre-portioned packet",
+            "multi": "Vitamin and mineral serving",
+            "diy": "Separate servings"
+          }
+        },
+        "what": {
+          "type": "row",
+          "settings": {
+            "label": "What you get",
+            "bult": "Core, Vitality and Omega",
+            "multi": "Mostly vitamins and minerals",
+            "diy": "Depends on what you choose"
+          }
+        },
+        "pills": {
+          "type": "row",
+          "settings": {
+            "label": "Pills per day",
+            "bult": "5 capsules, 2 softgels",
+            "multi": "Check the label",
+            "diy": "Depends on products and doses"
+          }
+        },
+        "dose": {
+          "type": "row",
+          "settings": {
+            "label": "Dose information",
+            "bult": "Full label for all three formulas",
+            "multi": "Check the label",
+            "diy": "Several labels to compare"
+          }
+        },
+        "refill": {
+          "type": "row",
+          "settings": {
+            "label": "Refills",
+            "bult": "One box, once a month",
+            "multi": "One product to refill",
+            "diy": "Each runs out on its own schedule"
+          }
+        }
+      },
+      "block_order": [
+        "format",
+        "what",
+        "pills",
+        "dose",
+        "refill"
+      ]
     },
     "fit": {
       "type": "fw-fit",
-      "settings": {}
+      "settings": {},
+      "blocks": {
+        "for_1": {
+          "type": "point",
+          "settings": {
+            "side": "for",
+            "text": "Are 18 or older and want one daily serving."
+          }
+        },
+        "for_2": {
+          "type": "point",
+          "settings": {
+            "side": "for",
+            "text": "Want a multivitamin, a vitality formula and omega-3s in one routine."
+          }
+        },
+        "for_3": {
+          "type": "point",
+          "settings": {
+            "side": "for",
+            "text": "Like seeing exactly what you’re taking, down to the milligram."
+          }
+        },
+        "check_1": {
+          "type": "point",
+          "settings": {
+            "side": "check",
+            "text": "Take prescription medication, including blood thinners."
+          }
+        },
+        "check_2": {
+          "type": "point",
+          "settings": {
+            "side": "check",
+            "text": "Have a medical condition."
+          }
+        },
+        "check_3": {
+          "type": "point",
+          "settings": {
+            "side": "check",
+            "text": "Have a fish allergy. Omega contains anchovy oil."
+          }
+        }
+      },
+      "block_order": [
+        "for_1",
+        "for_2",
+        "for_3",
+        "check_1",
+        "check_2",
+        "check_3"
+      ]
     },
     "founder": {
       "type": "fw-product-founder",
@@ -230,7 +444,137 @@
     },
     "details": {
       "type": "fw-details",
-      "settings": {}
+      "settings": {},
+      "blocks": {
+        "faq_pricing": {
+          "type": "question",
+          "settings": {
+            "anchor": "pricing",
+            "question": "What does my order include?",
+            "answer": "<p>One box contains 30 pouches. Each pouch includes all three formulas in a daily serving. The buy box shows the current one-time price, subscription price, and renewal terms.</p>"
+          }
+        },
+        "faq_difference": {
+          "type": "question",
+          "settings": {
+            "anchor": "difference",
+            "question": "How is BULT different from a regular multivitamin?",
+            "answer": "<p>Core is the multivitamin and mineral portion. Each pouch also includes Vitality botanicals and amino acids, plus Omega softgels with EPA and DHA.</p>"
+          }
+        },
+        "faq_price": {
+          "type": "question",
+          "settings": {
+            "anchor": "price",
+            "question": "Why does BULT cost more than a basic multivitamin?",
+            "answer": "<p>A basic multi covers vitamins and minerals. Each BULT pouch also includes the Vitality formula and two Omega softgels, so you’re comparing one box with a multivitamin plus two more products. On a monthly subscription it works out to about [per_day] a day ([renew] every 30 days).</p>"
+          }
+        },
+        "faq_pill_count": {
+          "type": "question",
+          "settings": {
+            "anchor": "pill-count",
+            "question": "Why seven pills a day?",
+            "answer": "<p>Each formula keeps its own defined serving: two Core capsules, three Vitality capsules, and two Omega softgels. They come pre-portioned in one pouch, so there’s nothing to count or measure. Take them with a meal and water.</p>"
+          }
+        },
+        "faq_timing": {
+          "type": "question",
+          "settings": {
+            "anchor": "timing",
+            "question": "How long until I notice a difference?",
+            "answer": "<p>The daily routine starts with the first pouch. When or whether you notice a change varies. <a href=\"#expectations\">How to make your first month count.</a></p>"
+          }
+        },
+        "faq_current_multi": {
+          "type": "question",
+          "settings": {
+            "anchor": "current-multi",
+            "question": "Can I keep taking my current multivitamin?",
+            "answer": "<p>Show both labels to your clinician before combining them. Core already contains vitamins and minerals that may also be in your current multi.</p>"
+          }
+        },
+        "faq_separate": {
+          "type": "question",
+          "settings": {
+            "anchor": "separate",
+            "question": "Can I buy the ingredients separately?",
+            "answer": "<p>Yes. Separate products let you choose each serving. A BULT pouch gives you one labeled daily serving across all three formulas, with one box to refill.</p>"
+          }
+        },
+        "faq_testosterone": {
+          "type": "question",
+          "settings": {
+            "anchor": "testosterone",
+            "question": "Is BULT designed to raise testosterone?",
+            "answer": "<p>BULT is a dietary supplement. If you’re concerned about your testosterone level, talk to your clinician about an evaluation.</p>"
+          }
+        },
+        "faq_prescriptions": {
+          "type": "question",
+          "settings": {
+            "anchor": "prescriptions",
+            "question": "What if I take medication or have a medical condition?",
+            "answer": "<p>Ask your clinician to check the <a href=\"#ingredients\">full ingredient list</a> before starting any supplement, including BULT.</p>"
+          }
+        },
+        "faq_batch_testing": {
+          "type": "question",
+          "settings": {
+            "anchor": "batch-testing",
+            "question": "Is BULT third-party tested?",
+            "answer": "<p>An independent lab checks each batch for identity, potency, and contaminants. <a href=\"#advisors\">See the testing details and how to request a certificate.</a></p>"
+          }
+        },
+        "faq_clinical_trial": {
+          "type": "question",
+          "settings": {
+            "anchor": "clinical-trial",
+            "question": "Has the finished product been clinically tested?",
+            "answer": "<p>BULT’s finished product has not been tested in a clinical trial. The <a href=\"https://bult.com/pages/the-science\">Science page</a> links to published ingredient research.</p>"
+          }
+        },
+        "faq_subscription": {
+          "type": "question",
+          "settings": {
+            "anchor": "subscription",
+            "question": "Can I pause or cancel my subscription?",
+            "answer": "<p>Yes. Sign in to <a href=\"https://bult.com/account\">your BULT account</a> to skip, pause, or cancel. The buy box shows what you pay today and what the subscription renews at.</p>"
+          }
+        },
+        "faq_refund": {
+          "type": "question",
+          "settings": {
+            "anchor": "refund",
+            "question": "What does the 30-day guarantee cover?",
+            "answer": "<p>It covers your first order. Email <a href=\"mailto:support@bult.com\">support@bult.com</a> with your order number to request a refund.</p>"
+          }
+        },
+        "faq_allergen": {
+          "type": "question",
+          "settings": {
+            "anchor": "allergen",
+            "question": "Does BULT contain fish?",
+            "answer": "<p>Yes. Omega contains anchovy oil. See the <a href=\"#facts-omega\">Omega ingredient list</a> for the complete breakdown.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_pricing",
+        "faq_difference",
+        "faq_price",
+        "faq_pill_count",
+        "faq_timing",
+        "faq_current_multi",
+        "faq_separate",
+        "faq_testosterone",
+        "faq_prescriptions",
+        "faq_batch_testing",
+        "faq_clinical_trial",
+        "faq_subscription",
+        "faq_refund",
+        "faq_allergen"
+      ]
     },
     "closing": {
       "type": "fw-closing-cta",

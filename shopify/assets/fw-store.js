@@ -61,6 +61,7 @@
   function scheduleAnnouncements() {
     clearInterval(announcementTimer);
     for (const slide of slides) slide.classList.remove('leaving', 'arriving');
+    if (document.body.classList.contains('pp')) return;
     if (!motion.matches && !document.hidden && slides.length > 1) {
       announcementTimer = setInterval(advanceAnnouncement, 10000);
     }
@@ -533,6 +534,7 @@ document.addEventListener('bult:plan-updated',event => {
 
 
 function setUpClinicianReviews(section) {
+  if (section.closest('.pp')) return;
   if (section.dataset.rotationReady) return;
   const cards = [...section.querySelectorAll('.clinical-track article')];
   if (cards.length < 2) return;
@@ -583,8 +585,12 @@ document.addEventListener('shopify:section:load', event => {
 function connectJourney(root) {
   const choice = root.querySelector('[data-comparison-choice]');
   if (choice && !choice.closest('section').dataset.comparisonActive) {
-    const table = choice.closest('section');
-    const change = () => {table.dataset.comparisonActive = choice.value;};
+    const section = choice.closest('section');
+    const table = section.querySelector('.journey-table');
+    const change = () => {
+      section.dataset.comparisonActive = choice.value;
+      if (table) table.dataset.show = choice.value;
+    };
     change();
     choice.addEventListener('change', change);
   }

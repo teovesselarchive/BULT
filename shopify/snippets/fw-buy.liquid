@@ -59,7 +59,7 @@
       <input type="hidden" name="id" value="{{ chosen_variant.id }}">
       <input type="hidden" name="quantity" value="{{ chosen_variant.quantity_rule.min | default: 1 }}">
       <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
-      {% capture purchase_button %}<button class="action brw-submit" type="submit"{% unless can_purchase %} disabled{% endunless %}>{% if can_purchase %}Add to Cart <span data-button-price>{% if show_founder_note %}{% assign initial_price = monthly.price | default: chosen_variant.price %}{% assign minimum_quantity = chosen_variant.quantity_rule.min | default: 1 %}· {{ initial_price | times: minimum_quantity | money }}{% endif %}</span>{% if show_founder_note %} <span class="purchase-arrow" aria-hidden="true">→</span>{% endif %}{% elsif chosen_variant.available %}Unavailable{% else %}Sold out{% endif %}</button>{% endcapture %}
+      {% capture purchase_button %}<button class="action {% if show_founder_note %}buy-button{% else %}brw-submit{% endif %}" type="submit"{% unless can_purchase %} disabled{% endunless %}>{% if can_purchase %}{% if show_founder_note %}Add to cart{% else %}Add to Cart{% endif %} <span data-button-price{% if show_founder_note %} data-selected-price{% endif %}>{% if show_founder_note %}· {{ monthly.price | default: chosen_variant.price | money }}{% endif %}</span>{% elsif chosen_variant.available %}Unavailable{% else %}Sold out{% endif %}</button>{% endcapture %}
       {% if show_founder_note %}
       {% liquid
         assign stock_state = 'available'
@@ -74,37 +74,33 @@
           endif
         endunless
       %}
-      <p class="protocol-stock" data-state="{{ stock_state }}">{{ stock_text }}{% if stock_state == 'available' %}<span class="stock-delivery">Est. delivery in 3–5 business days</span>{% endif %}</p>
+      <div class="pp-plan-head"><p class="protocol-stock" data-state="{{ stock_state }}">{{ stock_text }}{% if stock_state == 'available' %}<span class="stock-delivery">Arrives in 3–5 business days</span>{% endif %}</p>
       {% if monthly and one_time and can_purchase and monthly.price < chosen_variant.price %}
-      <p class="first-box-promo"><strong>Save {{ chosen_variant.price | minus: monthly.price | money }} on your first box</strong><span>Subscription discount auto-applied</span></p>
-      {% endif %}
+      <p class="first-box-promo"><strong>Save {{ chosen_variant.price | minus: monthly.price | money }} on your first box</strong><span>Applied automatically</span></p>
+      {% endif %}</div>
       <fieldset class="protocol-offer"><legend class="visually-hidden">Choose how you order</legend>
       {% if monthly %}
 <label class="subscription-card">
   <input class="visually-hidden" type="radio" name="selling_plan" value="{{ monthly.selling_plan.id }}" data-cents="{{ monthly.price }}" data-price="{{ monthly.price | money | escape }}" checked{% unless can_purchase %} disabled{% endunless %}>
-  <span class="subscription-band">Monthly delivery</span>
   <span class="subscription-body">
-    <span class="subscription-title"><i class="subscription-dot" aria-hidden="true"></i><strong>Subscribe Monthly</strong></span>
-    <span class="subscription-price"><b>{{ monthly.price | money }}</b><span>today</span><small>{{ monthly.price | divided_by: 30.0 | round | money }}/day{% if monthly.price != recurring_price and intro_orders == 1 %} for your first box{% elsif monthly.price != recurring_price %} for your first {{ intro_orders }} boxes{% endif %}</small></span>
-    <span class="subscription-terms" data-sticky-terms>{% if monthly.price == recurring_price %}{{ recurring_price | money }} every 30 days{% elsif intro_orders > 1 %}First {{ intro_orders }} boxes at {{ monthly.price | money }} each, then {{ recurring_price | money }} every 30 days{% else %}Then {{ recurring_price | money }} every 30 days{% endif %}</span>
-    <span class="subscription-supply">30 daily packets per box</span>
-    <span class="subscription-perks" role="list">
-      <span role="listitem">Free shipping on every subscription delivery</span>
-      <span role="listitem">Reminder before each refill</span>
-      <span role="listitem">Skip, pause, or cancel anytime</span>
-    </span>
+    <span class="subscription-title"><i class="subscription-dot" aria-hidden="true"></i><strong>Subscribe monthly</strong>{% if chosen_variant.price > monthly.price %}<em class="subscription-band">Save {{ chosen_variant.price | minus: monthly.price | money }}</em>{% endif %}</span>
+    <span class="subscription-price"><b>{{ monthly.price | money }}</b>{% if chosen_variant.price > monthly.price %}<s aria-label="Regular price {{ chosen_variant.price | money | escape }}">{{ chosen_variant.price | money }}</s>{% endif %}</span>
+    <span class="subscription-terms" data-sticky-terms>{% if monthly.price == recurring_price %}{{ recurring_price | money }} every 30 days. Free shipping, cancel anytime.{% elsif intro_orders > 1 %}First {{ intro_orders }} boxes at {{ monthly.price | money }} each, then {{ recurring_price | money }} every 30 days. Free shipping, cancel anytime.{% else %}First box, then {{ recurring_price | money }} every 30 days. Free shipping, cancel anytime.{% endif %}</span>
   </span>
 </label>
       {% endif %}
-      {% if can_purchase %}<p class="visually-hidden" data-purchase-terms>{% if monthly %}Monthly subscription · Skip, pause or cancel{% else %}One-time purchase · No subscription{% endif %}</p>{% endif %}
-      <div class="protocol-purchase-actions">{{ purchase_button }}</div>
       {% if one_time %}
 <label class="single-order">
   <input class="visually-hidden" type="radio" name="selling_plan" value="" data-cents="{{ chosen_variant.price }}" data-price="{{ chosen_variant.price | money | escape }}"{% unless monthly %} checked{% endunless %}{% unless can_purchase %} disabled{% endunless %}>
-  <span>Buy once for {{ chosen_variant.price | money }}</span>
-  <small>One delivery · Shipping calculated at checkout</small>
+  <span class="subscription-body">
+    <span class="subscription-title"><i class="subscription-dot" aria-hidden="true"></i><strong>Buy once</strong></span>
+    <span class="subscription-price"><b>{{ chosen_variant.price | money }}</b></span>
+    <small class="subscription-terms">One box, no subscription. Shipping added at checkout.</small>
+  </span>
 </label>
-        {% endif %}
+      {% endif %}
+      <span class="visually-hidden" aria-live="polite" data-plan-note data-purchase-terms>{% if monthly %}Monthly subscription · Skip, pause or cancel{% else %}One-time purchase · No subscription{% endif %}</span>
+      <div class="protocol-purchase-actions">{{ purchase_button }}</div>
       </fieldset>
       {% else %}<fieldset class="brw-plans">
         <legend>Choose how to buy</legend>
@@ -127,9 +123,7 @@
       {{ purchase_button }}
       {% endif %}
       {%- if can_purchase and show_founder_note != true -%}<p class="brw-purchase-note">30 daily pouches{% if monthly %}<span data-renewal-note> · Skip, pause or cancel your subscription</span>{% endif %}</p>{%- endif -%}
-      {% if show_founder_note %}<div class="protocol-payments" role="group" aria-label="Payment methods">{% assign payment_order = 'paypal,visa,master,apple_pay,google_pay,american_express' | split: ',' %}{% for type in payment_order %}{% if shop.enabled_payment_types contains type %}{{ type | payment_type_svg_tag }}{% endif %}{% endfor %}</div><div class="purchase-badges"><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v4h4M3.4 8a7 7 0 1 1 .8 6"/></svg>30-day money-back guarantee <small>on your first order</small></span>
-<span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h4m-3 0v6l-5 7a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-7V2M7 12h6"/></svg>Third-party tested</span>
-<span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V3c5-3 9 3 14 0v9c-5 3-9-3-14 0"/></svg>Made in the USA</span></div>{% render 'fw-offer-voice', recording: recording %}{% endif %}
+      {% if show_founder_note %}<p class="subscription-supply pp-supply">30 packets per box · one month</p><ul class="purchase-badges" aria-label="Our promises"><li>30-day money-back guarantee</li><li>Third-party tested</li><li>Made in the USA</li></ul><div class="protocol-payments" role="group" aria-label="Payment methods">{% assign payment_order = 'paypal,visa,master,apple_pay,google_pay,american_express' | split: ',' %}{% for type in payment_order %}{% if shop.enabled_payment_types contains type %}{{ type | payment_type_svg_tag }}{% endif %}{% endfor %}</div>{% render 'fw-buy-videos', section: section %}{% render 'fw-offer-voice', recording: recording %}{% endif %}
     {% endform %}
   {%- endif -%}
 </div>
@@ -148,13 +142,14 @@
     }
     function updateSummary() {
       const selected = options.find(option => option.checked);
-      const total = form.querySelector('[data-button-price]');
-      if (total && selected) {
+      const totals = form.querySelectorAll('[data-button-price],[data-selected-price]');
+      if (totals.length && selected) {
         const quantity = Number(form.elements.quantity.value) || 1;
         const formatter = new Intl.NumberFormat(document.documentElement.lang || 'en', {
           style: 'currency', currency: {{ cart.currency.iso_code | default: shop.currency | json }}
         });
-        total.textContent = ' · ' + (quantity === 1 ? selected.dataset.price : formatter.format(Number(selected.dataset.cents) * quantity / 100));
+        const label = ' · ' + (quantity === 1 ? selected.dataset.price : formatter.format(Number(selected.dataset.cents) * quantity / 100));
+        totals.forEach(total => { total.textContent = label; });
       }
       const terms = form.querySelector('[data-purchase-terms]');
       if (terms && selected) terms.textContent = selected.value ? 'Monthly subscription · Skip, pause or cancel' : 'One-time purchase · No subscription';

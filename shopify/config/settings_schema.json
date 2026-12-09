@@ -11,6 +11,12 @@
     "name": "BULT storefront",
     "settings": [
       {
+        "type": "image_picker",
+        "id": "fw_logo",
+        "label": "Header logo",
+        "info": "Product page logo. Until a file is chosen, the wordmark is used."
+      },
+      {
         "type": "product",
         "id": "fw_protocol_product",
         "label": "Daily Protocol product"

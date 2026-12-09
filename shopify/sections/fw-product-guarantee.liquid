@@ -1,14 +1,22 @@
-<section id="guarantee" class="journey-band journey-dark" aria-labelledby="guarantee-title" data-journey-section="guarantee">
-  <div class="journey-inner">
-    <div class="journey-two guarantee-layout">
-  <div><h2 id="guarantee-title">30 days to try your first box.</h2><p>Your first order comes with a 30-day money-back guarantee. Email <a href="mailto:support@bult.com">support@bult.com</a> with your order number to request a refund.</p><a class="journey-link" href="https://bult.com/policies/refund-policy">Read the refund policy</a></div>
-  <div><h3>Stay in control of delivery</h3><p>Monthly orders ship free. Skip, pause, or cancel through your BULT account. A one-time order ends after the first box.</p><a class="journey-link" href="#buy">See purchase options</a></div>
-</div>
+<section id="guarantee" class="pp-band pp-paper" aria-labelledby="guarantee-title" data-journey-section="guarantee">
+  <div class="pp-wrap pp-guarantee">
+    <svg class="pp-guarantee-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 id="guarantee-title">{{ section.settings.heading | escape }}</h2>
+    <div class="pp-two pp-two-plain">
+      <div><h3>{{ section.settings.refund_title | escape }}</h3>{{ section.settings.refund_text }}<a class="pp-link" href="{{ shop.refund_policy.url | default: 'https://bult.com/policies/refund-policy' }}">Read the refund policy {% render 'fw-arrow' %}</a></div>
+      <div><h3>{{ section.settings.control_title | escape }}</h3><p>{{ section.settings.control_text | escape }}</p><a class="pp-link" href="#buy">See purchase options {% render 'fw-arrow' %}</a></div>
+    </div>
   </div>
 </section>
 {% schema %}
 {
-  "name": "BULT first-order guarantee",
-  "settings": []
+  "name": "Guarantee",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "30 days to try your first box." },
+    { "type": "text", "id": "refund_title", "label": "Refund heading", "default": "Money back on your first order" },
+    { "type": "richtext", "id": "refund_text", "label": "Refund text", "default": "<p>Not for you? Email <a href=\"mailto:support@bult.com\">support@bult.com</a> with your order number within 30 days and we’ll refund it.</p>" },
+    { "type": "text", "id": "control_title", "label": "Control heading", "default": "You stay in control" },
+    { "type": "textarea", "id": "control_text", "label": "Control text", "default": "Monthly orders ship free. Skip, pause or cancel any time from your BULT account. A one-time order ends after the first box." }
+  ]
 }
 {% endschema %}

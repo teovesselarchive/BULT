@@ -1,26 +1,31 @@
-<section id="routine" class="journey-band journey-light" aria-labelledby="routine-title">
-  <div class="journey-inner">
-    <div class="journey-split">
-  <figure class="journey-photo">{% if section.settings.routine_photo != blank %}
-    {{ section.settings.routine_photo | image_url: width: 1100 | image_tag: loading: 'lazy', alt: 'A hand pulls a packet from the BULT dispenser' }}
-    {% else %}<img src="{{ 'fw-protocol-morning.webp' | asset_url }}" alt="A hand pulls a packet from the BULT dispenser" width="800" height="800" loading="lazy" decoding="async">{% endif %}</figure>
-  <div><h2 id="routine-title">A daily routine that travels.</h2>
-  <ol class="journey-steps"><li><strong>Open one pouch.</strong><span>Take the daily serving with a meal and water. Breakfast works if it fits your day.</span></li>
-    <li><strong>Pair it with something you already do.</strong><span>Keep the box where you’ll see it and take it with the same meal.</span></li>
-    <li><strong>Take the days you need.</strong><span>Pack a sealed pouch for each day away.</span></li></ol>
-  </div>
-</div>
+<section id="routine" class="pp-band pp-white" aria-labelledby="routine-title">
+  <div class="pp-wrap">
+    <header class="pp-head pp-head-row"><h2 id="routine-title">{{ section.settings.heading | escape }}</h2><p>{{ section.settings.lede | escape }}</p></header>
+    <ol class="pp-steps">
+      <li><figure class="pp-photo">{% capture src %}{% render 'fw-media-url', image: section.settings.image_1, fallback: 'fw-protocol-contents.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.alt_1 | escape }}" width="800" height="640" loading="lazy" decoding="async"></figure><span>01</span><h3>{{ section.settings.step_1_title | escape }}</h3><p>{{ section.settings.step_1_text | escape }}</p></li>
+      <li><figure class="pp-photo">{% capture src %}{% render 'fw-media-url', image: section.settings.image_2, fallback: 'fw-protocol-morning.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.alt_2 | escape }}" width="800" height="640" loading="lazy" decoding="async"></figure><span>02</span><h3>{{ section.settings.step_2_title | escape }}</h3><p>{{ section.settings.step_2_text | escape }}</p></li>
+      <li><figure class="pp-photo">{% capture src %}{% render 'fw-media-url', image: section.settings.image_3, fallback: 'fw-protocol-gym.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.alt_3 | escape }}" width="800" height="640" loading="lazy" decoding="async"></figure><span>03</span><h3>{{ section.settings.step_3_title | escape }}</h3><p>{{ section.settings.step_3_text | escape }}</p></li>
+    </ol>
   </div>
 </section>
 {% schema %}
 {
-  "name": "BULT daily routine",
+  "name": "How to take it",
   "settings": [
-    {
-      "type": "image_picker",
-      "id": "routine_photo",
-      "label": "Routine photo"
-    }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How to take it." },
+    { "type": "textarea", "id": "lede", "label": "Introduction", "default": "About ten seconds a day. Here’s the whole routine." },
+    { "type": "image_picker", "id": "image_1", "label": "Step 1 photo", "info": "Upload the open-packet photo. Until then, the packet contents image is used." },
+    { "type": "text", "id": "alt_1", "label": "Step 1 alt", "default": "One BULT packet with its capsules and softgels" },
+    { "type": "text", "id": "step_1_title", "label": "Step 1 heading", "default": "Open one packet." },
+    { "type": "textarea", "id": "step_1_text", "label": "Step 1 text", "default": "Everything for the day is already inside: five capsules and two softgels." },
+    { "type": "image_picker", "id": "image_2", "label": "Step 2 photo" },
+    { "type": "text", "id": "alt_2", "label": "Step 2 alt", "default": "A hand pulls a packet from the BULT dispenser" },
+    { "type": "text", "id": "step_2_title", "label": "Step 2 heading", "default": "Take it with a meal." },
+    { "type": "textarea", "id": "step_2_text", "label": "Step 2 text", "default": "Breakfast works for most people. Have it with food and a glass of water." },
+    { "type": "image_picker", "id": "image_3", "label": "Step 3 photo", "info": "Upload the travel or gym-bag photo. Until then, the gym image is used." },
+    { "type": "text", "id": "alt_3", "label": "Step 3 alt", "default": "A BULT packet in a gym bag" },
+    { "type": "text", "id": "step_3_title", "label": "Step 3 heading", "default": "Bring it with you." },
+    { "type": "textarea", "id": "step_3_text", "label": "Step 3 text", "default": "Each packet is sealed, so a few days away just means a few packets in your bag." }
   ]
 }
 {% endschema %}

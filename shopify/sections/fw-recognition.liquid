@@ -1,51 +1,30 @@
-<section id="start-here" class="journey-band journey-dark" aria-labelledby="start-here-title">
-  <div class="journey-inner">
-    <div class="journey-split recognition">
-  <div><h2 id="start-here-title">{{ section.settings.heading | escape }}</h2><p class="journey-lede">{{ section.settings.intro | escape }}</p>
-  <ul class="journey-checks">
-    {% for block in section.blocks %}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{% endfor %}
-  </ul>
-  <a class="journey-link" href="#compare">See what one pouch covers <span aria-hidden="true">↓</span></a></div>
-  <figure class="journey-photo">{% if section.settings.lifestyle != blank %}
-    {{ section.settings.lifestyle | image_url: width: 1100 | image_tag: loading: 'lazy', alt: 'BULT daily packets at the gym' }}
-    {% else %}<img src="{{ 'fw-protocol-gym.webp' | asset_url }}" alt="BULT daily packets at the gym" width="800" height="800" loading="lazy" decoding="async">{% endif %}</figure>
-</div>
+<section id="start-here" class="pp-band pp-white" aria-labelledby="start-here-title">
+  <div class="pp-wrap pp-split">
+    <div class="pp-copy">
+      <h2 id="start-here-title">{{ section.settings.heading | escape }}</h2>
+      <p class="pp-lede">{{ section.settings.lede | escape }}</p>
+      <div class="pp-audience">
+        <div><h3>{{ section.settings.card_1_title | escape }}</h3><p>{{ section.settings.card_1_text | escape }}</p></div>
+        <div><h3>{{ section.settings.card_2_title | escape }}</h3><p>{{ section.settings.card_2_text | escape }}</p></div>
+      </div>
+      <a class="pp-link" href="#compare">{{ section.settings.link_label | escape }} {% render 'fw-arrow', direction: 'down' %}</a>
+    </div>
+    <figure class="pp-photo pp-photo-tall">{% capture src %}{% render 'fw-media-url', image: section.settings.image, fallback: 'fw-protocol-gym.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.image_alt | escape }}" width="800" height="1000" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 {% schema %}
 {
-  "name": "BULT recognition",
+  "name": "Start here",
   "settings": [
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "One less thing to think about."
-    },
-    {
-      "type": "textarea",
-      "id": "intro",
-      "label": "Intro",
-      "default": "Some days it’s hard to find your rhythm. BULT puts your daily supplements into one pouch you can keep up with."
-    },
-    {
-      "type": "image_picker",
-      "id": "lifestyle",
-      "label": "Lifestyle photo"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "line",
-      "name": "Recognition line",
-      "settings": [
-        {
-          "type": "text",
-          "id": "text",
-          "label": "Text"
-        }
-      ]
-    }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Back to feeling like yourself." },
+    { "type": "textarea", "id": "lede", "label": "Introduction", "default": "You don’t need a cabinet full of bottles. You need the basics covered every day, without having to think about it." },
+    { "type": "text", "id": "card_1_title", "label": "First card heading", "default": "If you used to have more in the tank" },
+    { "type": "textarea", "id": "card_1_text", "label": "First card text", "default": "Work, family, less sleep. BULT won’t turn back the clock, but it gives your daily routine a solid base to build on.*" },
+    { "type": "text", "id": "card_2_title", "label": "Second card heading", "default": "If you’re just getting started" },
+    { "type": "textarea", "id": "card_2_text", "label": "Second card text", "default": "No research rabbit holes and no stack to build. One packet with breakfast and you’re done for the day." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "See what one packet replaces" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "image_alt", "label": "Photo alt", "default": "BULT daily packets at the gym" }
   ]
 }
 {% endschema %}

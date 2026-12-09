@@ -1,119 +1,49 @@
-<section id="reviews" class="journey-band journey-light" aria-labelledby="reviews-title" data-journey-section="reviews">
-  <div class="journey-inner">
-    <h2 id="reviews-title">What men are saying.</h2><p class="journey-lede">Hear how people fit BULT into their routines.</p>
-  {% assign testimonials = product.metafields.custom.testimonials.value %}
-  {% capture verified_quotes %}
-    {% for review in testimonials %}
-      {% if review.verified.value and review.publish_consent.value and review.quote.value != blank %}
-        <article class="journey-quote">
-          <p class="journey-verified">Verified buyer</p>
-          <blockquote>{{ review.quote.value | escape }}</blockquote>
-          <p><strong>{{ review.name.value | escape }}</strong>{% if review.age.value != blank %} · {{ review.age.value }}{% endif %}{% if review.context.value != blank %}<br>{{ review.context.value | escape }}{% endif %}</p>
-        </article>
-      {% endif %}
-    {% endfor %}
-  {% endcapture %}
-  {% if verified_quotes != blank %}<div class="journey-quote-grid">{{ verified_quotes }}</div>{% endif %}
-  {% for block in section.blocks %}
-    {% if block.type == '@app' %}
-      <details class="journey-review-widget"><summary>Read customer reviews</summary>{% render block %}</details>
-    {% endif %}
-  {% endfor %}
-  {% render 'fw-buy-videos', section: section %}
-  {% render 'fw-clinician-reviews' %}
-
+<section id="reviews" class="pp-band pp-white" aria-labelledby="reviews-title" data-journey-section="reviews">
+  <div class="pp-wrap">
+    <section class="clinical" id="clinicians" aria-labelledby="clinical-title">
+      <header class="clinical-head pp-head pp-head-row"><div><h2 id="reviews-title">{{ section.settings.heading | escape }}</h2><p id="clinical-title" class="pp-sub">{{ section.settings.subheading | escape }}</p></div>
+        <div class="pp-frontrow"><iframe id="iframe-frontrow-quant" class="iframe-frontrow" src="https://app.thefrontrowhealth.com/api/widgets?presentation_type=quant&amp;product_id=6833" title="FrontrowMD Clinicians’ Choice badge" loading="lazy"></iframe>
+<script defer src="https://app.thefrontrowhealth.com/api/widgets/script?presentation_type=quant&amp;product_id=6833"></script></div></header>
+      <div class="clinical-track" aria-label="Clinician reviews">
+        {% for block in section.blocks %}
+          {% if block.type == 'clinician' %}
+            <article class="pp-clin" {{ block.shopify_attributes }}><blockquote>{{ block.settings.quote | escape }}</blockquote><footer class="clinician-id">
+              {% if block.settings.photo != blank %}
+                {{ block.settings.photo | image_url: width: 96 | image_tag: alt: block.settings.name, loading: 'lazy', width: 48, height: 48 }}
+              {% elsif block.settings.photo_url != blank %}
+                <img src="{{ block.settings.photo_url | escape }}" alt="Photo of {{ block.settings.name | escape }}" loading="lazy" width="48" height="48">
+              {% endif %}
+              <div><strong>{{ block.settings.name | escape }}</strong><small>{{ block.settings.credential | escape }}</small></div>
+            </footer></article>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="review-controls" hidden><button type="button" data-step="-1" aria-label="Previous clinician review">‹</button><span data-review-position></span><button type="button" data-step="1" aria-label="Next clinician review">›</button></div>
+      <p class="clinical-disclosure">{{ section.settings.disclosure | escape }}</p>
+    </section>
+    <div id="customer-reviews" class="pp-review-slot" data-review-app>{% for block in section.blocks %}{% if block.type == '@app' %}{% render block %}{% endif %}{% endfor %}</div>
   </div>
 </section>
 {% schema %}
 {
-  "name": "BULT reviews and creator stories",
-  "settings": [],
+  "name": "Clinician reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What clinicians say." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Clinician reviews, collected independently by FrontrowMD." },
+    { "type": "text", "id": "disclosure", "label": "Disclosure", "default": "Clinicians may receive samples. They are not paid to review." }
+  ],
   "blocks": [
+    { "type": "@app" },
     {
-      "type": "creator",
-      "name": "Creator video",
+      "type": "clinician",
+      "name": "Clinician review",
       "settings": [
-        {
-          "type": "video",
-          "id": "video",
-          "label": "Upload or select a video"
-        },
-        {
-          "type": "select",
-          "id": "clip",
-          "label": "Bundled video",
-          "default": "none",
-          "options": [
-            {
-              "value": "none",
-              "label": "None"
-            },
-            {
-              "value": "creator-2",
-              "label": "Ulisses P."
-            },
-            {
-              "value": "creator-1",
-              "label": "John V."
-            },
-            {
-              "value": "pierson-h",
-              "label": "Pierson H."
-            },
-            {
-              "value": "creator-3",
-              "label": "Brandon H."
-            },
-            {
-              "value": "mike-d",
-              "label": "Mike D."
-            },
-            {
-              "value": "creator-4",
-              "label": "Jim M."
-            },
-            {
-              "value": "feliche-r",
-              "label": "Feliche R."
-            },
-            {
-              "value": "jordan-b",
-              "label": "Jordan B."
-            },
-            {
-              "value": "justin-b",
-              "label": "Justin B."
-            },
-            {
-              "value": "roudolph-c",
-              "label": "Roudolph C."
-            },
-            {
-              "value": "jeremy-b",
-              "label": "Jeremy B."
-            }
-          ]
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Title",
-          "default": "Creator video"
-        },
-        {
-          "type": "text",
-          "id": "credit",
-          "label": "Creator credit and disclosure"
-        },
-        {
-          "type": "textarea",
-          "id": "transcript",
-          "label": "Transcript"
-        }
+        { "type": "textarea", "id": "quote", "label": "Quote" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "credential", "label": "Credential" },
+        { "type": "image_picker", "id": "photo", "label": "Photo" },
+        { "type": "text", "id": "photo_url", "label": "Photo URL", "info": "Used when no photo is uploaded." }
       ]
-    },
-    {
-      "type": "@app"
     }
   ]
 }

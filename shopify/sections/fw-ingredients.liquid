@@ -1,23 +1,18 @@
-<section id="ingredients" class="packet-formulas journey-band journey-dark" data-journey-section="ingredients" aria-labelledby="packet-formula-title">
-  <header class="formula-intro"><h2 id="packet-formula-title">Three formulas. Every dose on the label.</h2><p>See what each part of your daily pouch contains.</p></header>
-  <div class="formula-tiles">
-  <article class="formula-tile">
-    <img src="{{ 'fw-protocol-magnesium.webp' | asset_url }}" alt="Magnesium powder" width="600" height="360" loading="lazy">
-    <div class="formula-tile-copy"><header><h3>Core</h3><span>2 capsules</span></header>
-    <h4>Vitamins &amp; minerals</h4><p>Magnesium, zinc, and B vitamins form the daily micronutrient base.</p></div>
-  </article>
-  <article class="formula-tile">
-    <img src="{{ 'fw-protocol-ashwagandha.webp' | asset_url }}" alt="Ashwagandha root" width="600" height="360" loading="lazy">
-    <div class="formula-tile-copy"><header><h3>Vitality</h3><span>3 capsules</span></header>
-    <h4>Botanicals &amp; amino acids</h4><p>400 mg of ashwagandha root extract alongside maca and L-citrulline malate.</p></div>
-  </article>
-  <article class="formula-tile">
-    <img src="{{ 'fw-protocol-oil.webp' | asset_url }}" alt="Golden omega-3 oil" width="600" height="360" loading="lazy">
-    <div class="formula-tile-copy"><header><h3>Omega</h3><span>2 softgels</span></header>
-    <h4>Omega-3 fatty acids</h4><p>370 mg of EPA and 150 mg of DHA in two softgels.</p></div>
-  </article>
-  </div>
-  <details class="packet-full"><summary>Full ingredient list</summary>{% assign ingredients = product.metafields.custom.ingredients.value %}
+<section id="ingredients" class="packet-formulas pp-band pp-night" data-journey-section="ingredients" aria-labelledby="packet-formula-title">
+  <div class="pp-wrap">
+    <header class="formula-intro pp-head pp-head-row"><h2 id="packet-formula-title">{{ section.settings.heading | escape }}</h2><p>{{ section.settings.lede | escape }}</p></header>
+    <div class="formula-tiles">
+      <article class="formula-tile">{% capture src %}{% render 'fw-media-url', image: section.settings.core_image, fallback: 'fw-protocol-magnesium.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.core_alt | escape }}" width="600" height="750" loading="lazy">
+        <div class="formula-tile-copy"><header><h3>Core</h3><span>2 capsules</span></header><h4>Vitamins &amp; minerals</h4><p>{{ section.settings.core_text | escape }}</p>
+        <dl><div><dt>Vitamin D3</dt><dd>50 mcg</dd></div><div><dt>Zinc</dt><dd>30 mg</dd></div><div><dt>Magnesium</dt><dd>60 mg</dd></div></dl></div></article>
+      <article class="formula-tile">{% capture src %}{% render 'fw-media-url', image: section.settings.vitality_image, fallback: 'fw-protocol-ashwagandha.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.vitality_alt | escape }}" width="600" height="750" loading="lazy">
+        <div class="formula-tile-copy"><header><h3>Vitality</h3><span>3 capsules</span></header><h4>Botanicals &amp; amino acids</h4><p>{{ section.settings.vitality_text | escape }}</p>
+        <dl><div><dt>L-Citrulline malate</dt><dd>1 g</dd></div><div><dt>Ashwagandha</dt><dd>400 mg</dd></div><div><dt>Maca root</dt><dd>150 mg</dd></div></dl></div></article>
+      <article class="formula-tile">{% capture src %}{% render 'fw-media-url', image: section.settings.omega_image, fallback: 'fw-protocol-oil.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.omega_alt | escape }}" width="600" height="750" loading="lazy">
+        <div class="formula-tile-copy"><header><h3>Omega</h3><span>2 softgels</span></header><h4>Omega-3 fatty acids</h4><p>{{ section.settings.omega_text | escape }}</p>
+        <dl><div><dt>EPA</dt><dd>370 mg</dd></div><div><dt>DHA</dt><dd>150 mg</dd></div><div><dt>Fish oil</dt><dd>750 mg</dd></div></dl></div></article>
+    </div>
+    <details class="packet-full"><summary><span>Full ingredient list</span><i aria-hidden="true"></i></summary><div class="pp-facts">{% assign ingredients = product.metafields.custom.ingredients.value %}
   {% if ingredients != blank %}
     {% assign formula_names = 'Core,Vitality,Omega' | split: ',' %}
     {% for formula in formula_names %}
@@ -36,8 +31,7 @@
         {% else %}<p>Other ingredients Gelatin (Capsule), Rice Flour, Magnesium Stearate.</p>{% endif %}
       </div>
     {% endfor %}
-    <p class="journey-fineprint">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
-  {% else %}
+      {% else %}
     <div id="facts-core"><h4>Core · 2 capsules per pouch</h4><ul><li><span>Vitamin A (as Beta Carotene)</span><b>900 mcg</b></li>
 <li><span>Vitamin C (as Ascorbic Acid)</span><b>150 mg</b></li>
 <li><span>Vitamin D (as Cholecalciferol)</span><b>50 mcg</b></li>
@@ -68,15 +62,29 @@
 <li><span>DHA (Docosahexaenoic Acid)</span><b>150 mg</b></li>
 <li><span>Sunflower Lecithin</span><b>1200 mg</b></li></ul><p>Other ingredients Gelatin, Glycerin. Contains fish (anchovy).</p></div>
   {% endif %}
-  </details>
-  <div class="ingredient-resources">
-    <p><strong>Why three formulas?</strong> A daily pouch combines a micronutrient blend, a botanical and amino-acid formula, and omega-3 softgels, each with its own serving.</p>
-    <p><a href="https://bult.com/pages/the-science">Explore the ingredient research</a><br><small>The published studies cover ingredients. BULT’s finished formula has not been tested in a clinical trial.</small></p>
+  </div></details>
+    <div class="ingredient-resources">
+      <p><strong>Why three formulas?</strong> Each one keeps its own serving, so nothing gets watered down to fit in one pill.</p>
+      <p><a href="https://bult.com/pages/the-science">Explore the ingredient research {% render 'fw-arrow' %}</a><small>Published studies cover the ingredients. BULT’s finished formula has not been tested in a clinical trial.</small></p>
+    </div>
   </div>
 </section>
+
 {% schema %}
 {
   "name": "Ingredients and servings",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Three formulas. Every dose on the label." },
+    { "type": "textarea", "id": "lede", "label": "Introduction", "default": "Here’s what goes into each packet, and how much of it." },
+    { "type": "image_picker", "id": "core_image", "label": "Core photo" },
+    { "type": "text", "id": "core_alt", "label": "Core photo alt", "default": "Magnesium powder" },
+    { "type": "textarea", "id": "core_text", "label": "Core text", "default": "The daily micronutrient base: B vitamins in active forms, vitamin D3 and K2, zinc and magnesium." },
+    { "type": "image_picker", "id": "vitality_image", "label": "Vitality photo" },
+    { "type": "text", "id": "vitality_alt", "label": "Vitality photo alt", "default": "Ashwagandha root" },
+    { "type": "textarea", "id": "vitality_text", "label": "Vitality text", "default": "Ashwagandha root extract alongside maca, ginseng and L-citrulline malate." },
+    { "type": "image_picker", "id": "omega_image", "label": "Omega photo" },
+    { "type": "text", "id": "omega_alt", "label": "Omega photo alt", "default": "Golden omega-3 oil" },
+    { "type": "textarea", "id": "omega_text", "label": "Omega text", "default": "Fish oil from anchovy, with EPA and DHA in every serving." }
+  ]
 }
 {% endschema %}

@@ -1,15 +1,27 @@
-<section id="ready" class="journey-band journey-dark" aria-labelledby="ready-title">
-  <div class="journey-inner">
-    <div class="journey-closing">
-  <div><h2 id="ready-title">Ready to simplify?</h2><p class="journey-lede">30 daily packets. Three formulas in each.</p></div>
-  <div class="journey-final-action"><a class="action" href="#buy" data-journey-add><span data-journey-label>Choose your order</span> <span data-journey-price></span></a><p data-journey-selection hidden></p></div>
-</div>
-<p class="journey-fineprint">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+<section id="ready" class="pp-band pp-night" aria-labelledby="ready-title">
+  <div class="pp-wrap">
+    <div class="journey-closing pp-split">
+      <div class="pp-copy">
+        <h2 id="ready-title">{{ section.settings.heading | escape }}</h2>
+        {% capture intro %}{% render 'fw-plan-figure', item: product, figure: 'intro', monthly_plan: '2306146460' %}{% endcapture %}
+        <p class="pp-lede">{{ section.settings.lede | replace: '[intro]', intro | strip }}</p>
+        <div class="journey-final-action"><a class="action" href="#buy" data-journey-add><span data-journey-label>Choose your order</span> <span data-journey-price></span></a><p data-journey-selection hidden></p></div>
+        <p class="pp-ready-sub">{{ section.settings.subline | escape }}</p>
+      </div>
+      <figure class="pp-photo">{% capture src %}{% render 'fw-media-url', image: section.settings.image, fallback: 'fw-protocol-front.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.image_alt | escape }}" width="840" height="840" loading="lazy" decoding="async"></figure>
+    </div>
+    <p class="journey-fineprint">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
   </div>
 </section>
 {% schema %}
 {
-  "name": "BULT closing purchase",
-  "settings": []
+  "name": "Closing purchase",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Ready to simplify your mornings?" },
+    { "type": "textarea", "id": "lede", "label": "Introduction", "default": "30 packets. Three formulas in each. [intro] for your first box on a subscription.", "info": "[intro] is replaced with the selling plan’s first-order price." },
+    { "type": "text", "id": "subline", "label": "Subline", "default": "30-day money-back guarantee · Free shipping on subscriptions" },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Upload a closing photo. Until then, the hero product image is used." },
+    { "type": "text", "id": "image_alt", "label": "Photo alt", "default": "BULT Men’s Daily Protocol" }
+  ]
 }
 {% endschema %}

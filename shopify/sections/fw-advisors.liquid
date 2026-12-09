@@ -1,67 +1,46 @@
-<section id="advisors" class="journey-band journey-dark" aria-labelledby="advisors-title">
-  <div class="journey-inner">
-    <h2 id="advisors-title">See how each batch is checked.</h2>
-<div class="journey-two"><article class="journey-panel"><h3>Third-party batch testing</h3><p>BULT is manufactured and packed in a U.S. cGMP facility. An independent lab tests each batch for identity, potency, and contaminants.</p>
-  {% assign coa_file = product.metafields.custom.coa_file.value %}
-  {% assign coa_link = coa_file.url | default: section.settings.certificate_url %}
-  {% if coa_link != blank %}<a class="journey-link" href="{{ coa_link | escape }}">Download the batch certificate</a>{% else %}<a class="journey-link" href="mailto:support@bult.com?subject=Batch%20certificate">Request your batch certificate</a>{% endif %}</article><article class="journey-panel"><h3>Who reviewed the formula?</h3>
-  <ul class="journey-advisors">
-    {% for block in section.blocks %}
-      {% assign advisor = block.settings %}
-      {% if block.type == 'advisor' %}
-        <li {{ block.shopify_attributes }}>
-          {% if advisor.approved and advisor.portrait != blank %}{{ advisor.portrait | image_url: width: 144 | image_tag: loading: 'lazy', alt: advisor.name }}{% endif %}
-          <div><strong>{{ advisor.name | escape }}</strong><span>{{ advisor.role | escape }}</span>
-          {% if advisor.approved and advisor.quote != blank %}<details><summary>Read advisor statement</summary><blockquote>{{ advisor.quote | escape }}</blockquote></details>{% endif %}</div>
-        </li>
-      {% endif %}
-    {% endfor %}
-  </ul>
-  <p>Ingredient research and formulation review are separate from a clinical trial. BULT's finished product has not been tested in a clinical trial.</p>
-</article></div>
+<section id="advisors" class="pp-band pp-paper" aria-labelledby="advisors-title">
+  <div class="pp-wrap pp-split pp-split-top">
+    <div class="pp-copy">
+      <h2 id="advisors-title">{{ section.settings.heading | escape }}</h2>
+      <p class="pp-lede">{{ section.settings.lede | escape }}</p>
+      <a class="pp-link" href="mailto:support@bult.com?subject=Batch%20certificate">Request your batch certificate {% render 'fw-arrow' %}</a>
+    </div>
+    <div class="pp-advisors">
+      <h3>Who reviewed the formula</h3>
+      <ul class="journey-advisors">
+        {% for block in section.blocks %}
+          {% if block.type == 'advisor' %}
+            <li {{ block.shopify_attributes }}>
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 240 | image_tag: alt: block.settings.name, loading: 'lazy', width: 120, height: 120 }}
+              {% else %}
+                <span class="pp-advisor-fallback" aria-hidden="true">{{ block.settings.name | slice: 0 }}</span>
+              {% endif %}
+              <div><strong>{{ block.settings.name | escape }}</strong><span>{{ block.settings.role | escape }}</span></div>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      <p class="pp-note">{{ section.settings.note | escape }}</p>
+    </div>
   </div>
 </section>
 {% schema %}
 {
-  "name": "BULT testing and advisors",
+  "name": "Testing and advisors",
   "settings": [
-    {
-      "type": "url",
-      "id": "certificate_url",
-      "label": "Batch certificate link"
-    }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made in the USA. Tested every batch." },
+    { "type": "textarea", "id": "lede", "label": "Introduction", "default": "BULT is manufactured and packed in a U.S. cGMP facility. An independent lab tests each batch for identity, potency and contaminants." },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "Ingredient research and formulation review are separate from a clinical trial. BULT’s finished product has not been tested in a clinical trial." }
   ],
   "blocks": [
     {
       "type": "advisor",
-      "name": "Advisor profile",
+      "name": "Advisor",
       "settings": [
-        {
-          "type": "text",
-          "id": "name",
-          "label": "Name and credentials"
-        },
-        {
-          "type": "text",
-          "id": "role",
-          "label": "Role"
-        },
-        {
-          "type": "image_picker",
-          "id": "portrait",
-          "label": "Approved portrait"
-        },
-        {
-          "type": "textarea",
-          "id": "quote",
-          "label": "Approved quote"
-        },
-        {
-          "type": "checkbox",
-          "id": "approved",
-          "label": "Permission confirmed for portrait and quote",
-          "default": false
-        }
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "role", "label": "Role" },
+        { "type": "image_picker", "id": "image", "label": "Portrait", "info": "Upload a portrait. Until then, an initial is shown." }
       ]
     }
   ]

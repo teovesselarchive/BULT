@@ -1,36 +1,32 @@
-<section id="expectations" class="journey-band journey-dark" aria-labelledby="expectations-title" data-journey-section="expectations">
-  <div class="journey-inner">
-    <h2 id="expectations-title">What to expect in your first month.</h2><p class="journey-lede">Give yourself time to see how the routine fits.</p>
-<ol class="journey-timeline">
-{% for block in section.blocks %}<li {{ block.shopify_attributes }}><span>{{ block.settings.period | escape }}</span><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></li>{% endfor %}
-</ol>
-<a class="journey-link" href="#guarantee">See the first-order guarantee</a>
+<section id="expectations" class="pp-band pp-paper" aria-labelledby="expectations-title" data-journey-section="expectations">
+  <div class="pp-wrap pp-split pp-split-top">
+    <div class="pp-copy pp-sticky">
+      <h2 id="expectations-title">{{ section.settings.heading | escape }}</h2>
+      <p class="pp-lede">{{ section.settings.lede | escape }}</p>
+      <a class="pp-link" href="#guarantee">{{ section.settings.link_label | escape }} {% render 'fw-arrow' %}</a>
+    </div>
+    <ol class="pp-tips">
+      {% for block in section.blocks %}
+        <li {{ block.shopify_attributes }}><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div></li>
+      {% endfor %}
+    </ol>
   </div>
 </section>
 {% schema %}
 {
-  "name": "BULT first-month timeline",
-  "settings": [],
+  "name": "First month",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How to make your first month count." },
+    { "type": "textarea", "id": "lede", "label": "Introduction", "default": "BULT is the easy part. These habits help it stick." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Your first box is covered for 30 days" }
+  ],
   "blocks": [
     {
-      "type": "step",
-      "name": "Timeline step",
+      "type": "tip",
+      "name": "Tip",
       "settings": [
-        {
-          "type": "text",
-          "id": "period",
-          "label": "Period"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Heading"
-        },
-        {
-          "type": "text",
-          "id": "text",
-          "label": "Description"
-        }
+        { "type": "text", "id": "title", "label": "Heading" },
+        { "type": "textarea", "id": "text", "label": "Text" }
       ]
     }
   ]
