@@ -1269,3 +1269,60 @@ label:has(input:disabled) .plan-mark {opacity:.55}
   .packet-section-nav a {font-size:.78rem}
   .packet-section-nav a:nth-child(n+3) {display:none}
 }
+
+/* Packet overview and daily routine */
+.packet-formulas {
+  padding:clamp(2.5rem,5vw,5.2rem) var(--margin);
+  color:#282119;
+  background:#fffdf9;
+  scroll-margin-top:5rem;
+}
+.formula-intro {display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:1.6rem}
+.formula-intro h2,.packet-life h2 {font:730 clamp(2rem,3.7vw,3.7rem)/1.04 var(--display);letter-spacing:-.055em;margin:0;text-wrap:balance}
+.formula-intro p,.routine-lede {max-width:39ch;margin:0;font-size:1rem;line-height:1.52}
+.formula-tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,1.5vw,1.5rem)}
+.formula-tile {display:flex;flex-direction:column;background:#f5f1ea;border-radius:.65rem;overflow:hidden}
+.formula-tile>img {width:100%;aspect-ratio:2.25;object-fit:cover;height:auto}
+.formula-tile-copy {padding:clamp(1rem,1.9vw,1.65rem)}
+.formula-tile header {position:static;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .8rem;background:transparent}
+.formula-tile h3 {margin:0;font:700 clamp(1.45rem,2.3vw,2.2rem)/1.1 var(--display);letter-spacing:-.045em}
+.formula-tile header span {font-size:.78rem;font-weight:650;color:#6b4633}
+.formula-tile h4 {margin:1rem 0 .25rem;font-size:1.01rem;letter-spacing:-.012em}
+.formula-tile p,.batch-proof p {margin:0;color:#554a40;font-size:.91rem;line-height:1.5}
+.packet-formulas .packet-full {margin:1.35rem 0 0;border-block:1px solid #cec5b7}
+.packet-formulas .packet-full>div {max-width:60rem;margin:1.5rem auto}
+.batch-proof {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0 0}
+.batch-proof h3 {margin:0 0 .2rem;font-size:1.02rem}
+.batch-proof a {color:#714329;font-size:.88rem;font-weight:650;text-underline-offset:.2em}
+.packet-life {background:#3c261e;color:#fffaf4}
+.packet-life .routine-body {grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+.packet-life .routine-body>img {aspect-ratio:1.22;height:auto}
+.packet-life .routine-lede {margin:.85rem 0 1rem;color:#efdfd0}
+.packet-life .routine-body ol {margin:0;padding:0;border:0}
+.packet-life .routine-body li {border-top:1px solid #765644;padding:.5rem 0}
+.packet-life .routine-body li::before {display:none}
+.packet-life .routine-body button {width:100%;justify-content:space-between;min-height:2.4rem;color:#fffaf4}
+.packet-life .routine-body button::after {content:'→';color:#d8b298}
+.packet-life .routine-body button[aria-pressed="true"]::after {color:#fff;transform:translateX(.16rem)}
+.packet-life .routine-body li p {color:#e8d9cc;margin:0 0 .4rem}
+@media(max-width:740px){
+  .formula-intro,.batch-proof {display:grid;gap:.6rem}
+  .formula-tiles,.packet-life .routine-body {grid-template-columns:1fr}
+  .formula-tile {display:grid;grid-template-columns:clamp(5rem,25vw,10rem) 1fr}
+  .formula-tile>img {height:100%;min-height:7.5rem;aspect-ratio:auto}
+  .formula-tile-copy {padding:.85rem}
+  .formula-tile h4 {margin:.55rem 0 .15rem}
+  .packet-life .routine-body>img {aspect-ratio:1.65}
+}
+@media(prefers-reduced-motion:no-preference){
+  .clinical[data-rotation-ready] .clinical-track article {
+    opacity:0;transform:translateY(-5px);pointer-events:none;
+    transition:opacity .25s ease,transform .32s ease,visibility 0s linear .32s;
+  }
+  .clinical[data-rotation-ready] .clinical-track article[data-active] {
+    opacity:1;transform:translateY(0);pointer-events:auto;z-index:1;
+    transition-delay:0s;
+    animation:clinical-review-arrive .4s ease-out;
+  }
+  @keyframes clinical-review-arrive {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}

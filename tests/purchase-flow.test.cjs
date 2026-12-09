@@ -9,9 +9,10 @@ const ingredients = read('shopify/sections/fw-ingredients.liquid');
 const drawer = read('shopify/sections/fw-cart-drawer.liquid');
 const store = read('shopify/assets/fw-store.js');
 
-test('Six illustrated ingredients lead to one complete three-formula list', () => {
+test('Three illustrated formulas precede a collapsed ingredient list', () => {
   for (const source of [page, ingredients]) {
-    assert.equal((source.match(/type="button" data-feature /g) || []).length, 6);
+    assert.equal((source.match(/class="formula-tile"/g) || []).length, 3);
+    assert.ok(source.includes('<details class="packet-full"><summary>Full ingredient list</summary>'));
     const list=source.split('Full ingredient list</summary>')[1].split('</details>')[0];
     for (const name of ['core','vitality','omega']) assert.ok(list.includes('id="facts-'+name+'"'));
     assert.match(list,/Other ingredients/);
@@ -76,10 +77,10 @@ test('The product preview adds one box at the selected plan price', () => {
   }
 });
 
-test('Both product buy boxes lead with Buy Once and show an estimated delivery time', () => {
+test('Both product buy boxes lead with the monthly subscription and show an estimated delivery time', () => {
   for (const source of [page, read('shopify/snippets/fw-buy.liquid')]) {
     const options = source.split('<fieldset class="order-options">')[1].split('</fieldset>')[0];
-    assert.match(options, /checked[\s\S]*Buy Once[\s\S]*Subscribe Monthly/);
+    assert.match(options, /checked[\s\S]*Subscribe Monthly[\s\S]*Buy Once/);
     assert.match(source,/Est. delivery in 3–5 business days/);
     assert.doesNotMatch(source, /Change quantity|class="arrival-ticket"|class="pack-ship"/);
   }
@@ -115,7 +116,7 @@ test('Trust badges are static and the advisor profiles are immediately visible',
 
 test('The daily routine shows packet counts and omits the competing bottle basket', () => {
   for (const source of [page,read('shopify/sections/fw-comparison.liquid')]) {
-    assert.match(source,/30<\/dt><dd>Daily packets per box/);
+    assert.match(source,/30 individually sealed servings/);
     assert.equal((source.match(/type="button" data-routine-image=/g)||[]).length,3);
     assert.doesNotMatch(source,/NOW Foods|cost-price/);
   }
@@ -128,7 +129,7 @@ test('The English product page has working section links and a native purchase f
   const form = page.split('<form data-preview-form')[1].split('</form>')[0];
   assert.match(form, /method="post" action="https:\/\/bult\.com\/cart\/add"/);
   assert.match(form, /name="id" value="45449265348764"/);
-  assert.match(form, /name="selling_plan" value="" checked/);
-  assert.match(form, /name="selling_plan" value="2306146460"/);
+  assert.match(form, /name="selling_plan" value="">/);
+  assert.match(form, /name="selling_plan" value="2306146460" checked/);
   assert.match(form, /name="return_to" value="\/cart"/);
 });

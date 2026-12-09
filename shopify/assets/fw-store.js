@@ -560,21 +560,6 @@ document.addEventListener('shopify:section:load', event => {
 });
 
 document.addEventListener('click', event => {
-  const feature = event.target.closest('[data-feature]');
-  if (feature) {
-    const section = feature.closest('.packet-ingredients');
-    const caption = section.querySelector('.feature-caption');
-    const photo = section.querySelector('.feature-image img');
-    const name = feature.querySelector('b').textContent;
-    photo.src = feature.querySelector('img').src;
-    photo.alt = 'Ingredient illustration: ' + name;
-    caption.querySelector('[data-name]').textContent = name;
-    caption.querySelector('[data-dose]').textContent = feature.querySelector('small').textContent;
-    for (const field of ['form', 'role', 'copy']) {
-      caption.querySelector('[data-' + field + ']').textContent = feature.dataset[field];
-    }
-    section.querySelectorAll('[data-feature]').forEach(button => button.setAttribute('aria-pressed', String(button === feature)));
-  }
   const step = event.target.closest('[data-routine-image]');
   if (step) {
     const section = step.closest('.protocol-routine');
