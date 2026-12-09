@@ -25,6 +25,7 @@
   {% assign poster = stream | append: '/thumbnails/thumbnail.jpg?height=960' %}
 {% endif %}
 {% if url != blank %}
+{% if clip == 'mike-d' %}<!-- COMPLIANCE FLAG: the Mike D. poster carries on-screen text about pounds lost. Swap the thumbnail or drop this clip: no weight-loss claims on the page. -->{% endif %}
 <article {{ block.shopify_attributes }}>
   <button type="button" class="community-clip" data-film="{{ url | escape }}"{% if stream != blank %} data-stream="{{ stream }}/iframe"{% endif %} data-title="{{ title | escape }}" aria-label="Watch {{ title | escape }} with sound">
     {% if stream != blank %}<video data-community-preview data-preview-hls="{{ stream }}/manifest/video.m3u8" muted loop playsinline preload="none" poster="{{ poster | escape }}" aria-hidden="true"></video>{% else %}<video data-community-preview muted loop playsinline preload="none" poster="{{ poster | escape }}" aria-hidden="true"></video>{% endif %}

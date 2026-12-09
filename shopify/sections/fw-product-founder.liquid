@@ -1,17 +1,24 @@
-<section id="founder" class="journey-band journey-light" aria-labelledby="founder-title">
-  <div class="journey-inner">
-    <div class="journey-split founder-story">
-  <figure class="journey-photo"><img src="{{ 'fw-protocol-system.webp' | asset_url }}" alt="BULT dispenser and daily packet" width="794" height="840" loading="lazy" decoding="async"></figure>
-  <div><h2 id="founder-title">Why Alex built BULT.</h2>
-  <p>Alex Bult was taking several supplements and still second-guessing what he needed. He wanted one routine with clearly labeled doses. That became Men’s Daily Protocol, with three formulas already portioned into one daily pouch.</p>
-  <a class="journey-link" href="#founder-note">Listen to Alex’s founder note</a>
-  </div>
-</div>
+<section id="founder" class="pp-band pp-white" aria-labelledby="founder-title">
+  <div class="pp-wrap pp-split pp-founder">
+    <figure class="pp-photo">{% capture src %}{% render 'fw-media-url', image: section.settings.image, fallback: 'fw-protocol-system.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.image_alt | escape }}" width="794" height="840" loading="lazy" decoding="async"></figure>
+    <div class="pp-copy">
+      <h2 id="founder-title" class="visually-hidden">Why Alex built BULT.</h2>
+      <blockquote class="pp-quote">{{ section.settings.quote | escape }}</blockquote>
+      <p class="pp-cite">{{ section.settings.cite | escape }}</p>
+      <p>{{ section.settings.body | escape }}</p>
+      <a class="pp-link" href="#founder-note">Listen to Alex’s note {% render 'fw-arrow' %}</a>
+    </div>
   </div>
 </section>
 {% schema %}
 {
-  "name": "BULT founder story",
-  "settings": []
+  "name": "Founder",
+  "settings": [
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "“I didn’t need more supplements. I needed a system.”" },
+    { "type": "text", "id": "cite", "label": "Citation", "default": "Alex Bult, founder" },
+    { "type": "textarea", "id": "body", "label": "Story", "default": "Alex was taking a handful of supplements and still second-guessing what he actually needed. He wanted one routine with clearly labeled doses. That became Men’s Daily Protocol: three formulas, already portioned into one packet a day." },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Upload a founder photo. Until then, the protocol system image is used." },
+    { "type": "text", "id": "image_alt", "label": "Photo alt", "default": "Alex Bult, founder of BULT" }
+  ]
 }
 {% endschema %}

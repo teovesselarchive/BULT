@@ -1,23 +1,40 @@
-<section id="compare" class="journey-band journey-light" aria-labelledby="compare-title" data-journey-section="simplicity">
-  <div class="journey-inner">
-    <h2 id="compare-title">Seven pills. One pouch.</h2><p class="journey-lede">A multivitamin, a vitality formula, and omega-3s in a single daily serving.</p>
-<div class="journey-before-after">
-  <article class="cabinet-card"><h3>Separate bottles</h3><ul class="cabinet-labels" aria-label="Common supplements bought separately"><li>Multivitamin</li><li>Magnesium</li><li>Fish oil</li><li>Ashwagandha</li></ul><p>Keep track of several labels, servings, and refills.</p></article>
-  <article class="pouch-card"><div><h3>One BULT pouch</h3><p>Two Core capsules, three Vitality capsules, and two Omega softgels. Each formula has a defined serving.</p></div>{% if section.settings.packet_photo != blank %}
-    {{ section.settings.packet_photo | image_url: width: 1100 | image_tag: loading: 'lazy', alt: 'The BULT daily packet with its capsules and softgels' }}
-    {% else %}<img src="{{ 'fw-protocol-contents.webp' | asset_url }}" alt="The BULT daily packet with its capsules and softgels" width="800" height="800" loading="lazy" decoding="async">{% endif %}</article>
-</div>
-<a class="journey-link" href="#alternatives">Compare daily routines <span aria-hidden="true">↓</span></a>
+<section id="compare" class="pp-band pp-paper" aria-labelledby="compare-title" data-journey-section="simplicity">
+  <div class="pp-wrap">
+    <header class="pp-head pp-center"><h2 id="compare-title">{{ section.settings.heading | escape }}</h2><p class="pp-lede">{{ section.settings.lede | escape }}</p></header>
+    <div class="pp-vs">
+      <article class="pp-vs-card cabinet-card"><h3>{{ section.settings.shelf_title | escape }}</h3>
+        <ul class="cabinet-labels" aria-label="Common supplements bought separately">
+          {% for block in section.blocks %}
+            <li {{ block.shopify_attributes }}><span>{{ block.settings.name | escape }}</span><small>{{ block.settings.note | escape }}</small></li>
+          {% endfor %}
+        </ul>
+        <p>{{ section.settings.shelf_text | escape }}</p></article>
+      <article class="pp-vs-card pouch-card"><div><h3>{{ section.settings.pouch_title | escape }}</h3><p>{{ section.settings.pouch_text | escape }}</p><a class="pp-link pp-link-light" href="#alternatives">{{ section.settings.link_label | escape }} {% render 'fw-arrow', direction: 'down' %}</a></div>{% capture src %}{% render 'fw-media-url', image: section.settings.image, fallback: 'fw-protocol-contents.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.image_alt | escape }}" width="800" height="800" loading="lazy" decoding="async"></article>
+    </div>
   </div>
 </section>
 {% schema %}
 {
-  "name": "BULT one-pouch overview",
+  "name": "One packet comparison",
   "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Seven pills. One packet." },
+    { "type": "textarea", "id": "lede", "label": "Introduction", "default": "A multivitamin, a vitality formula and omega-3s in a single daily serving." },
+    { "type": "text", "id": "shelf_title", "label": "Shelf heading", "default": "The usual shelf" },
+    { "type": "textarea", "id": "shelf_text", "label": "Shelf text", "default": "Four labels to read, four servings to count, four things running out on different days." },
+    { "type": "text", "id": "pouch_title", "label": "Packet heading", "default": "One BULT packet" },
+    { "type": "textarea", "id": "pouch_text", "label": "Packet text", "default": "Two Core capsules, three Vitality capsules and two Omega softgels. Each formula has its own defined serving, sealed together for the day." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Compare daily routines" },
+    { "type": "image_picker", "id": "image", "label": "Packet photo" },
+    { "type": "text", "id": "image_alt", "label": "Packet photo alt", "default": "The BULT daily packet with its capsules and softgels" }
+  ],
+  "blocks": [
     {
-      "type": "image_picker",
-      "id": "packet_photo",
-      "label": "Packet image"
+      "type": "bottle",
+      "name": "Separate product",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Multivitamin" },
+        { "type": "text", "id": "note", "label": "Note", "default": "Refill in 30 days" }
+      ]
     }
   ]
 }

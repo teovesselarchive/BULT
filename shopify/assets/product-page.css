@@ -183,7 +183,7 @@
 .pp .purchase-badges li{display:flex;align-items:center;gap:8px}
 .pp .purchase-badges li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--copper)}
 .pp .protocol-payments{display:flex;justify-content:center;gap:6px;margin-top:16px;opacity:.85}
-.pp .protocol-payments img{height:22px;width:auto;border-radius:4px}
+.pp .protocol-payments img,.pp .protocol-payments svg{height:22px;width:auto;border-radius:4px}
 
 @media (max-width:420px){.pp .subscription-band{display:none}}
 .pp .subscription-title strong{white-space:nowrap}
@@ -315,7 +315,8 @@
 .pp .journey-advisors{list-style:none;padding:0;margin:16px 0 0}
 .pp .journey-advisors li{display:flex;align-items:center;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
 .pp .journey-advisors li:last-child{border-bottom:1px solid var(--line)}
-.pp .journey-advisors img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#e4e6e8;flex:none}
+.pp .journey-advisors img,.pp .pp-advisor-fallback{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#e4e6e8;flex:none}
+.pp .pp-advisor-fallback{display:grid;place-items:center;font-weight:500;object-fit:unset}
 .pp .journey-advisors strong{display:block;font-size:17px;font-weight:500}
 .pp .journey-advisors span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
 

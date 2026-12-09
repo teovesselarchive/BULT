@@ -1,30 +1,41 @@
-<section id="alternatives" class="journey-band journey-light" aria-labelledby="alternatives-title">
-  <div class="journey-inner">
-    <h2 id="alternatives-title">How does BULT compare?</h2><p class="journey-lede">Start with what you actually want in your routine. Then compare the serving, the label, and the refills.</p>
-    <label class="journey-compare-picker">Compare with <select data-comparison-choice><option value="multi">Basic multivitamin</option><option value="diy">Separate bottles</option></select></label><div class="journey-table-wrap">
-  <table class="journey-table"><caption class="visually-hidden">Compare BULT, a basic multivitamin, and a routine with separate bottles</caption>
-    <thead><tr><th scope="col">Compare</th><th scope="col">BULT</th><th scope="col" data-comparison-option="multi">Basic multi</th><th scope="col" data-comparison-option="diy">Separate bottles</th></tr></thead>
-    <tbody>{% assign compare_rows = product.metafields.custom.comparison_rows.value %}
-{% if compare_rows != blank %}
-  {% for row in compare_rows %}
-    <tr><th scope="row">{{ row.label.value | escape }}</th><td>{{ row.bult.value | escape }}</td><td data-comparison-option="multi">{{ row.multivitamin.value | escape }}</td><td data-comparison-option="diy">{{ row.separate_bottles.value | escape }}</td></tr>
-  {% endfor %}
-{% else %}
-  <tr><th scope="row">Daily format</th><td>One pre-portioned pouch</td><td data-comparison-option="multi">Vitamin and mineral serving</td><td data-comparison-option="diy">Separate servings</td></tr>
-<tr><th scope="row">What you get</th><td>Core, Vitality, and Omega</td><td data-comparison-option="multi">Primarily vitamins and minerals</td><td data-comparison-option="diy">Depends on what you choose</td></tr>
-<tr><th scope="row">Pills per day</th><td>5 capsules and 2 softgels</td><td data-comparison-option="multi">Check the product label</td><td data-comparison-option="diy">Depends on the products and doses</td></tr>
-<tr><th scope="row">Dose information</th><td>Full label for all three formulas</td><td data-comparison-option="multi">Check the product label</td><td data-comparison-option="diy">Read and compare multiple labels</td></tr>
-<tr><th scope="row">Refills</th><td>One box for all three formulas</td><td data-comparison-option="multi">One product to refill</td><td data-comparison-option="diy">Each product runs out on its own schedule</td></tr>
-{% endif %}</tbody>
-  </table>
-</div>
-    <p class="journey-table-note">If you only want a daily multivitamin, a basic multi may be enough. BULT includes a separate botanical formula and omega-3s in the same pouch.</p>
-    <a class="journey-link" href="#questions">Already taking a multivitamin?</a>
+<section id="alternatives" class="pp-band pp-white" aria-labelledby="alternatives-title">
+  <div class="pp-wrap pp-narrow">
+    <header class="pp-head pp-center"><h2 id="alternatives-title">{{ section.settings.heading | escape }}</h2><p class="pp-lede">{{ section.settings.lede | escape }}</p></header>
+    <label class="journey-compare-picker">Compare BULT with <select data-comparison-choice><option value="multi">Basic multivitamin</option><option value="diy">Separate bottles</option></select></label>
+    <div class="journey-table-wrap">
+      <table class="journey-table"><caption class="visually-hidden">Compare BULT, a basic multivitamin, and a routine with separate bottles</caption>
+        <thead><tr><th scope="col"><span class="visually-hidden">Compare</span></th><th scope="col" class="pp-us">BULT</th><th scope="col" data-comparison-option="multi">Basic multi</th><th scope="col" data-comparison-option="diy">Separate bottles</th></tr></thead>
+        <tbody>
+          {% for block in section.blocks %}
+            {% if block.type == 'row' %}
+              <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.label | escape }}</th><td class="pp-us">{{ block.settings.bult | escape }}</td><td data-comparison-option="multi">{{ block.settings.multi | escape }}</td><td data-comparison-option="diy">{{ block.settings.diy | escape }}</td></tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="journey-table-note">{{ section.settings.note | escape }}</p>
   </div>
 </section>
 {% schema %}
 {
-  "name": "BULT routine comparison",
-  "settings": []
+  "name": "Comparison table",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How does BULT compare?" },
+    { "type": "textarea", "id": "lede", "label": "Introduction", "default": "Start with what you want from your routine. Then compare the serving, the label and the refills." },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "If you only want a daily multivitamin, a basic multi may be enough. BULT adds a botanical formula and omega-3s in the same packet." }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "bult", "label": "BULT" },
+        { "type": "text", "id": "multi", "label": "Basic multivitamin" },
+        { "type": "text", "id": "diy", "label": "Separate bottles" }
+      ]
+    }
+  ]
 }
 {% endschema %}

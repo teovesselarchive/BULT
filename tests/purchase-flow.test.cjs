@@ -80,9 +80,14 @@ test('The product preview adds one box at the selected plan price', () => {
 test('Both product buy boxes lead with the monthly subscription and show an estimated delivery time', () => {
   const liquid = read('shopify/snippets/fw-buy.liquid');
   const liquidOptions = liquid.split('<fieldset class="protocol-offer">')[1].split('</fieldset>')[0];
-  assert.match(liquidOptions, /checked[\s\S]*Subscribe Monthly[\s\S]*protocol-purchase-actions[\s\S]*Buy once for/);
-  assert.match(liquid, /Est. delivery in 3–5 business days/);
-  assert.match(liquid, /Save [^<]+ on your first box<\/strong><span>Subscription discount auto-applied/);
+  assert.match(liquidOptions, /value="\{\{ monthly\.selling_plan\.id \}\}"[\s\S]*checked[\s\S]*Subscribe monthly[\s\S]*Buy once[\s\S]*protocol-purchase-actions/);
+  assert.match(liquidOptions, /monthly\.price \| money/);
+  assert.match(liquidOptions, /recurring_price \| money/);
+  assert.match(liquidOptions, /chosen_variant\.price \| money/);
+  assert.match(liquid, /Arrives in 3–5 business days/);
+  assert.match(liquid, /name="selling_plan" value=""/);
+  assert.match(liquid, /formData\.delete\('selling_plan'\)/);
+  assert.match(liquid, /2306146460/);
   assert.match(liquidOptions, /data-sticky-terms/);
 
   const options = page.split('<fieldset class="protocol-offer">')[1].split('</fieldset>')[0];
@@ -104,8 +109,10 @@ test('The product media uses a real recording, named creator videos, and the sto
   assert.ok(page.includes('presentation_type=quant&amp;product_id=6833'));
   assert.doesNotMatch(page, /More clinician evaluations|Read the full reviews|clinical-library/);
   for (const tpl of ['product','product.protocol','product.fieldwork']) {
-    const section = JSON.parse(read('shopify/templates/'+tpl+'.json')).sections.reviews;
-    for (const id of section.block_order) {
+    const section = JSON.parse(read('shopify/templates/'+tpl+'.json')).sections.protocol;
+    const clips = section.block_order.filter(id => section.blocks[id].type === 'creator');
+    assert.equal(clips.length, 11);
+    for (const id of clips) {
       const clip = section.blocks[id].settings;
       assert.ok(clip.credit && readFileSync(join(__dirname,'../shopify/assets/fw-'+clip.clip+'.mp4')).length > 0);
     }

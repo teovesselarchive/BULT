@@ -1,0 +1,8 @@
+{%- comment -%}
+  URL for an image_picker, or a theme asset filename in `fallback`.
+{%- endcomment -%}
+{%- if image != blank -%}
+{{- image | image_url: width: 1600 -}}
+{%- elsif fallback != blank -%}
+{{- fallback | asset_url -}}
+{%- endif -%}

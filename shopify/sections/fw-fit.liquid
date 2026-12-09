@@ -1,15 +1,38 @@
-<section id="fit" class="journey-band journey-dark" aria-labelledby="fit-title">
-  <div class="journey-inner">
-    <h2 id="fit-title">Is BULT right for you?</h2>
-<div class="journey-two">
-  <article class="journey-panel"><h3>Who it’s for</h3><ul class="journey-checks"><li>Men 18 and older who want one daily serving.</li><li>Anyone looking to combine a multivitamin, a vitality formula, and omega-3s in one routine.</li><li>People who want to see exactly what they’re taking.</li></ul></article>
-  <article class="journey-panel"><details><summary>When to check with your doctor</summary><p>If you take prescription medication, including blood thinners, or have a medical condition, ask your clinician to review the full label before you start. Omega contains fish (anchovy). If you have a fish allergy, check with your clinician before taking it.</p><a class="journey-link" href="#facts-omega">See the Omega ingredient list</a></details></article>
-</div>
+<section id="fit" class="pp-band pp-paper" aria-labelledby="fit-title">
+  <div class="pp-wrap">
+    <header class="pp-head pp-center"><h2 id="fit-title">{{ section.settings.heading | escape }}</h2></header>
+    <div class="pp-two">
+      <article class="pp-panel"><h3>{{ section.settings.for_title | escape }}</h3><ul class="pp-list">{% for block in section.blocks %}{% if block.type == 'point' and block.settings.side == 'for' %}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{% endif %}{% endfor %}</ul></article>
+      <article class="pp-panel"><h3>{{ section.settings.check_title | escape }}</h3><ul class="pp-list">{% for block in section.blocks %}{% if block.type == 'point' and block.settings.side == 'check' %}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{% endif %}{% endfor %}</ul><a class="pp-link" href="#facts-omega">See the Omega ingredient list {% render 'fw-arrow' %}</a></article>
+    </div>
   </div>
 </section>
 {% schema %}
 {
-  "name": "BULT fit and safety",
-  "settings": []
+  "name": "Who it’s for",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Is BULT right for you?" },
+    { "type": "text", "id": "for_title", "label": "Fit heading", "default": "It’s a good fit if you" },
+    { "type": "text", "id": "check_title", "label": "Check heading", "default": "Check with your doctor first if you" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "select",
+          "id": "side",
+          "label": "Column",
+          "default": "for",
+          "options": [
+            { "value": "for", "label": "Good fit" },
+            { "value": "check", "label": "Check with a doctor" }
+          ]
+        },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ]
 }
 {% endschema %}

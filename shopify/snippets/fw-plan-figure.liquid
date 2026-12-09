@@ -1,0 +1,48 @@
+{%- comment -%}
+  Prints one selling-plan figure for the Daily Protocol variant.
+  figure: intro | once | renew | save | per_day
+  monthly_plan defaults to 2306146460.
+{%- endcomment -%}
+{%- liquid
+  assign chosen = item.selected_or_first_available_variant
+  assign monthly_id = monthly_plan | default: '2306146460' | append: '' | strip
+  assign monthly = nil
+  if chosen
+    for allocation in chosen.selling_plan_allocations
+      assign allocation_id = allocation.selling_plan.id | append: ''
+      if allocation_id == monthly_id
+        assign monthly = allocation
+        break
+      endif
+    endfor
+  endif
+  assign intro = chosen.price
+  assign renew = chosen.price
+  assign once = chosen.price
+  if monthly
+    assign intro = monthly.price
+    assign renew = monthly.price
+    assign plan_adjustments = monthly.selling_plan.price_adjustments
+    assign price_adjustments = monthly.price_adjustments
+    assign first_adjustment = plan_adjustments | first
+    if price_adjustments.size > 1
+      assign renew = price_adjustments.last.price
+    elsif price_adjustments.size == 1
+      if first_adjustment.order_count
+        assign renew = chosen.price
+      endif
+    endif
+  endif
+  case figure
+    when 'intro'
+      echo intro | money
+    when 'once'
+      echo once | money
+    when 'renew'
+      echo renew | money
+    when 'save'
+      echo once | minus: intro | money
+    when 'per_day'
+      echo renew | divided_by: 30.0 | round | money
+  endcase
+-%}
