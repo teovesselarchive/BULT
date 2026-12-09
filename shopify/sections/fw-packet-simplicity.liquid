@@ -1,0 +1,24 @@
+<section id="compare" class="journey-band journey-light" aria-labelledby="compare-title" data-journey-section="simplicity">
+  <div class="journey-inner">
+    <h2 id="compare-title">Seven pills. One pouch.</h2><p class="journey-lede">A multivitamin, a vitality formula, and omega-3s in a single daily serving.</p>
+<div class="journey-before-after">
+  <article class="cabinet-card"><h3>Separate bottles</h3><ul class="cabinet-labels" aria-label="Common supplements bought separately"><li>Multivitamin</li><li>Magnesium</li><li>Fish oil</li><li>Ashwagandha</li></ul><p>Keep track of several labels, servings, and refills.</p></article>
+  <article class="pouch-card"><div><h3>One BULT pouch</h3><p>Two Core capsules, three Vitality capsules, and two Omega softgels. Each formula has a defined serving.</p></div>{% if section.settings.packet_photo != blank %}
+    {{ section.settings.packet_photo | image_url: width: 1100 | image_tag: loading: 'lazy', alt: 'The BULT daily packet with its capsules and softgels' }}
+    {% else %}<img src="{{ 'fw-protocol-contents.webp' | asset_url }}" alt="The BULT daily packet with its capsules and softgels" width="800" height="800" loading="lazy" decoding="async">{% endif %}</article>
+</div>
+<a class="journey-link" href="#alternatives">Compare daily routines <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "BULT one-pouch overview",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "packet_photo",
+      "label": "Packet image"
+    }
+  ]
+}
+{% endschema %}

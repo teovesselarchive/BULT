@@ -1,0 +1,38 @@
+<section id="expectations" class="journey-band journey-dark" aria-labelledby="expectations-title" data-journey-section="expectations">
+  <div class="journey-inner">
+    <h2 id="expectations-title">What to expect in your first month.</h2><p class="journey-lede">Give yourself time to see how the routine fits.</p>
+<ol class="journey-timeline">
+{% for block in section.blocks %}<li {{ block.shopify_attributes }}><span>{{ block.settings.period | escape }}</span><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></li>{% endfor %}
+</ol>
+<a class="journey-link" href="#guarantee">See the first-order guarantee</a>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "BULT first-month timeline",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Timeline step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "period",
+          "label": "Period"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Description"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

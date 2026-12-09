@@ -9,9 +9,10 @@ const ingredients = read('shopify/sections/fw-ingredients.liquid');
 const drawer = read('shopify/sections/fw-cart-drawer.liquid');
 const store = read('shopify/assets/fw-store.js');
 
-test('Six illustrated ingredients lead to one complete three-formula list', () => {
+test('Three illustrated formulas precede a collapsed ingredient list', () => {
   for (const source of [page, ingredients]) {
-    assert.equal((source.match(/type="button" data-feature /g) || []).length, 6);
+    assert.equal((source.match(/class="formula-tile"/g) || []).length, 3);
+    assert.ok(source.includes('<details class="packet-full"><summary>Full ingredient list</summary>'));
     const list=source.split('Full ingredient list</summary>')[1].split('</details>')[0];
     for (const name of ['core','vitality','omega']) assert.ok(list.includes('id="facts-'+name+'"'));
     assert.match(list,/Other ingredients/);
@@ -76,11 +77,13 @@ test('The product preview adds one box at the selected plan price', () => {
   }
 });
 
-test('Both product buy boxes lead with Buy Once and show an estimated delivery time', () => {
+test('Both product buy boxes lead with the monthly subscription and show an estimated delivery time', () => {
   for (const source of [page, read('shopify/snippets/fw-buy.liquid')]) {
-    const options = source.split('<fieldset class="order-options">')[1].split('</fieldset>')[0];
-    assert.match(options, /checked[\s\S]*Buy Once[\s\S]*Subscribe Monthly/);
+    const options = source.split('<fieldset class="protocol-offer">')[1].split('</fieldset>')[0];
+    assert.match(options, /checked[\s\S]*Subscribe Monthly[\s\S]*protocol-purchase-actions[\s\S]*Buy once for/);
     assert.match(source,/Est. delivery in 3–5 business days/);
+    assert.match(source,/Save [^<]+ on your first box<\/strong><span>Subscription discount auto-applied/);
+    assert.match(options, /data-sticky-terms/);
     assert.doesNotMatch(source, /Change quantity|class="arrival-ticket"|class="pack-ship"/);
   }
   assert.doesNotMatch(drawer + read('preview/cart.js'), /Inside the box|Estimated delivery|Continue to BULT.com/);
@@ -93,7 +96,7 @@ test('The product media uses a real recording, named creator videos, and the sto
   assert.ok(page.includes('presentation_type=quant&amp;product_id=6833'));
   assert.doesNotMatch(page, /More clinician evaluations|Read the full reviews|clinical-library/);
   for (const tpl of ['product','product.protocol','product.fieldwork']) {
-    const section = JSON.parse(read('shopify/templates/'+tpl+'.json')).sections.protocol;
+    const section = JSON.parse(read('shopify/templates/'+tpl+'.json')).sections.reviews;
     for (const id of section.block_order) {
       const clip = section.blocks[id].settings;
       assert.ok(clip.credit && readFileSync(join(__dirname,'../shopify/assets/fw-'+clip.clip+'.mp4')).length > 0);
@@ -101,24 +104,29 @@ test('The product media uses a real recording, named creator videos, and the sto
   }
 });
 
-test('Trust badges are static and the advisor profiles are immediately visible', () => {
+test('Trust badges are static and advisor quotes require confirmed permission', () => {
   for (const source of [page, read('shopify/snippets/fw-buy.liquid')]) {
     const badges = source.split('class="purchase-badges">')[1].split('</div>')[0];
     assert.doesNotMatch(badges, /details|button|summary/);
     for (const label of ['30-day money-back guarantee','Third-party tested','Made in the USA']) assert.ok(badges.includes(label));
   }
   for (const source of [page, read('shopify/sections/fw-advisors.liquid')]) {
-    assert.ok(source.includes('Who shaped the formula?'));
-    assert.doesNotMatch(source, /Meet the medical and nutrition advisors/);
+    assert.ok(source.includes('Who reviewed the formula?'));
+    assert.doesNotMatch(source, /VA Medical Center|At baseline/);
   }
 });
 
-test('The daily routine shows packet counts and omits the competing bottle basket', () => {
-  for (const source of [page,read('shopify/sections/fw-comparison.liquid')]) {
-    assert.match(source,/30<\/dt><dd>Daily packets per box/);
-    assert.equal((source.match(/type="button" data-routine-image=/g)||[]).length,3);
-    assert.doesNotMatch(source,/NOW Foods|cost-price/);
+test('The product journey presents all thirteen sections in order', () => {
+  const sections = ['start-here', 'compare', 'ingredients', 'routine', 'expectations', 'reviews',
+    'advisors', 'alternatives', 'fit', 'founder', 'guarantee', 'questions', 'ready'];
+  assert.deepEqual([...page.matchAll(/<section id="([^"]+)" class="[^"]*journey-band/g)].map(match => match[1]), sections);
+  const order = ['protocol', 'recognition', 'simplicity', 'ingredients', 'routine', 'timeline',
+    'reviews', 'advisors', 'alternatives', 'fit', 'founder', 'guarantee', 'details', 'closing'];
+  for (const tpl of ['product', 'product.protocol', 'product.fieldwork']) {
+    assert.deepEqual(JSON.parse(read('shopify/templates/'+tpl+'.json')).order, order);
   }
+  assert.doesNotMatch(page, /Ethan R\.|Chris T\.|5\.0\/5 from/);
+  assert.match(page, /data-journey-add/);
 });
 
 test('The English product page has working section links and a native purchase fallback', () => {
@@ -128,7 +136,7 @@ test('The English product page has working section links and a native purchase f
   const form = page.split('<form data-preview-form')[1].split('</form>')[0];
   assert.match(form, /method="post" action="https:\/\/bult\.com\/cart\/add"/);
   assert.match(form, /name="id" value="45449265348764"/);
-  assert.match(form, /name="selling_plan" value="" checked/);
-  assert.match(form, /name="selling_plan" value="2306146460"/);
+  assert.match(form, /name="selling_plan" value="">/);
+  assert.match(form, /name="selling_plan" value="2306146460" checked/);
   assert.match(form, /name="return_to" value="\/cart"/);
 });

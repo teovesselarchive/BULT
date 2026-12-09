@@ -3,6 +3,86 @@
   "sections": {
     "protocol": {
       "type": "fw-protocol",
+      "settings": {}
+    },
+    "recognition": {
+      "type": "fw-recognition",
+      "settings": {},
+      "blocks": {
+        "line_1": {
+          "type": "line",
+          "settings": {
+            "text": "A routine you keep restarting"
+          }
+        },
+        "line_2": {
+          "type": "line",
+          "settings": {
+            "text": "A shelf full of half-used bottles"
+          }
+        },
+        "line_3": {
+          "type": "line",
+          "settings": {
+            "text": "One more decision on a busy morning"
+          }
+        }
+      },
+      "block_order": [
+        "line_1",
+        "line_2",
+        "line_3"
+      ]
+    },
+    "simplicity": {
+      "type": "fw-packet-simplicity",
+      "settings": {}
+    },
+    "ingredients": {
+      "type": "fw-ingredients",
+      "settings": {}
+    },
+    "routine": {
+      "type": "fw-comparison",
+      "settings": {}
+    },
+    "timeline": {
+      "type": "fw-timeline",
+      "settings": {},
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "period": "Week 1",
+            "title": "Build the habit",
+            "text": "Pick a meal you eat most days and keep the box in sight."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "period": "Weeks 2–4",
+            "title": "Notice your own baseline",
+            "text": "Pay attention to how you feel alongside your usual sleep, meals, and training. Experiences vary."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "period": "After a month",
+            "title": "Decide what earns a place",
+            "text": "Check whether the routine fits your day and whether you want to keep it going."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
+    },
+    "reviews": {
+      "type": "fw-reviews",
       "settings": {},
       "blocks": {
         "ulisses_p": {
@@ -108,22 +188,6 @@
         "jeremy_b"
       ]
     },
-    "comparison": {
-      "type": "fw-comparison",
-      "settings": {}
-    },
-    "ingredients": {
-      "type": "fw-ingredients",
-      "settings": {}
-    },
-    "details": {
-      "type": "fw-details",
-      "settings": {}
-    },
-    "reviews": {
-      "type": "fw-reviews",
-      "settings": {}
-    },
     "advisors": {
       "type": "fw-advisors",
       "settings": {},
@@ -132,20 +196,14 @@
           "type": "advisor",
           "settings": {
             "name": "Dr. William Brant, MD",
-            "role": "Medical advisor",
-            "bio": "Chief of Urology, VA Medical Center. Fellowship-trained in sexual medicine (UCSF).",
-            "quote": "I stand behind BULT's daily protocol because it brings clinical rigor to a simple daily routine. The dosing is appropriate, the forms are bioavailable, and it avoids the clutter and guesswork I see in most supplement routines.",
-            "original_photo": "https://bult.com/cdn/shop/files/Brant-William-O.MD_-e1540475889797.jpg?v=1774379854&width=320"
+            "role": "Medical advisor"
           }
         },
         "white": {
           "type": "advisor",
           "settings": {
-            "name": "Jim White, RDN, ACSM-EP",
-            "role": "Nutrition advisor",
-            "bio": "Registered Dietitian. 25+ years in nutrition and performance.",
-            "quote": "I trust BULT's daily protocol because it aligns with how I coach men in real life. It keeps things simple, covers the essentials, and supports consistent energy and resilience without relying on quick fixes.",
-            "original_photo": "https://bult.com/cdn/shop/files/jim-white-coach.jpg?v=1774379854&width=320"
+            "name": "Jim White, RDN",
+            "role": "Nutrition advisor"
           }
         }
       },
@@ -153,14 +211,46 @@
         "brant",
         "white"
       ]
+    },
+    "alternatives": {
+      "type": "fw-alternatives",
+      "settings": {}
+    },
+    "fit": {
+      "type": "fw-fit",
+      "settings": {}
+    },
+    "founder": {
+      "type": "fw-product-founder",
+      "settings": {}
+    },
+    "guarantee": {
+      "type": "fw-product-guarantee",
+      "settings": {}
+    },
+    "details": {
+      "type": "fw-details",
+      "settings": {}
+    },
+    "closing": {
+      "type": "fw-closing-cta",
+      "settings": {}
     }
   },
   "order": [
     "protocol",
+    "recognition",
+    "simplicity",
     "ingredients",
-    "comparison",
+    "routine",
+    "timeline",
+    "reviews",
     "advisors",
+    "alternatives",
+    "fit",
+    "founder",
+    "guarantee",
     "details",
-    "reviews"
+    "closing"
   ]
 }

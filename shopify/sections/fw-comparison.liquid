@@ -1,9 +1,26 @@
-<section id="compare" class="protocol-routine"><div class="routine-title"><h2>One daily protocol.<br><em>Zero supplement clutter.</em></h2><p>Three formulas work together to support hormone balance, energy, focus, sexual health, and recovery.*</p></div><div class="routine-body"><ol><li><button type="button" data-routine-image="{{ 'fw-protocol-morning.webp' | asset_url }}" data-alt="A hand takes one BULT packet from the dispenser" aria-pressed="true"><span>Day one</span><b>Open a packet with breakfast</b></button><p>Take the five capsules and two softgels with a meal and water. The serving is already sorted.</p></li><li><button type="button" data-routine-image="{{ 'fw-protocol-gym.webp' | asset_url }}" data-alt="A man taking BULT to the gym" aria-pressed="false"><span>On the go</span><b>Bring just the days you need</b></button><p>Pack one sealed packet for each day away. Leave the dispenser at home.</p></li><li><button type="button" data-routine-image="{{ 'fw-protocol-kitchen.webp' | asset_url }}" data-alt="A morning routine with the BULT box in the kitchen" aria-pressed="false"><span>Every month</span><b>Refill one box</b></button><p>Each box holds 30 packets. With a subscription, one refill covers all three formulas.</p></li></ol><img data-routine-photo src="{{ 'fw-protocol-morning.webp' | asset_url }}" alt="A hand takes one BULT packet from the dispenser" loading="lazy"></div></section>
-<section class="protocol-numbers"><img src="{{ 'fw-protocol-system.webp' | asset_url }}" alt="BULT dispenser, daily packet, capsules, and softgels" loading="lazy"><div><p>By the numbers</p><h2>A month of packets.<br>One daily decision.</h2><dl><div><dt>3</dt><dd>Complementary formulas</dd></div><div><dt>7</dt><dd>Five capsules and two softgels per packet</dd></div><div><dt>30</dt><dd>Daily packets per box</dd></div><div><dt>0%</dt><dd>Overlap in active ingredients</dd></div></dl><a href="#ingredients">Explore the formulas →</a></div></section>
-<section class="nutrient-context"><div><h2>Where diet can fall short</h2><p>Among U.S. men ages 31–50, these shares fell below the estimated average requirement from food and drinks alone.</p></div><dl><div><dt>95%</dt><dd>Vitamin D</dd></div><div><dt>55%</dt><dd>Magnesium</dd></div></dl><p class="context-source">Dietary intake estimates exclude supplements. Vitamin D intake also excludes sunlight. <a href="https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/usual/Usual_Intake_gender_WWEIA_2015_2018.pdf">USDA, NHANES 2015–2018, tables A31 and A36</a>.</p></section>
+<section id="routine" class="journey-band journey-light" aria-labelledby="routine-title">
+  <div class="journey-inner">
+    <div class="journey-split">
+  <figure class="journey-photo">{% if section.settings.routine_photo != blank %}
+    {{ section.settings.routine_photo | image_url: width: 1100 | image_tag: loading: 'lazy', alt: 'A hand pulls a packet from the BULT dispenser' }}
+    {% else %}<img src="{{ 'fw-protocol-morning.webp' | asset_url }}" alt="A hand pulls a packet from the BULT dispenser" width="800" height="800" loading="lazy" decoding="async">{% endif %}</figure>
+  <div><h2 id="routine-title">A daily routine that travels.</h2>
+  <ol class="journey-steps"><li><strong>Open one pouch.</strong><span>Take the daily serving with a meal and water. Breakfast works if it fits your day.</span></li>
+    <li><strong>Pair it with something you already do.</strong><span>Keep the box where you’ll see it and take it with the same meal.</span></li>
+    <li><strong>Take the days you need.</strong><span>Pack a sealed pouch for each day away.</span></li></ol>
+  </div>
+</div>
+  </div>
+</section>
 {% schema %}
 {
-  "name": "Daily packet routine",
-  "settings": []
+  "name": "BULT daily routine",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "routine_photo",
+      "label": "Routine photo"
+    }
+  ]
 }
 {% endschema %}

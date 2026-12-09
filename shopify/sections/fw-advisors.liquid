@@ -1,43 +1,45 @@
-<section class="practitioners" id="advisors"><div class="practitioner-head"><h2>Who shaped the formula?</h2><p>A urologist and a registered dietitian helped develop Men’s Daily Protocol.</p></div><div class="practitioner-grid">{% for block in section.blocks %}{% if block.type == 'advisor' %}
-  {% assign profile = block.settings %}
-  <article class="practitioner" {{ block.shopify_attributes }}>
-    <div class="practitioner-id">
-      {% if profile.portrait != blank %}{{ profile.portrait | image_url: width: 320 | image_tag: loading: 'lazy', alt: profile.name }}
-      {% elsif profile.original_photo != blank %}<img src="{{ profile.original_photo | escape }}" width="112" height="112" alt="{{ profile.name | escape }}" loading="lazy">{% endif %}
-      <div><p>{{ profile.role | escape }}</p><h3>{{ profile.name | escape }}</h3></div>
-    </div><p class="credentials">{{ profile.bio | escape }}</p><blockquote>“{{ profile.quote | escape }}”</blockquote>
-  </article>
-{% endif %}{% endfor %}</div></section>
-{% for block in section.blocks %}
-  {% assign study = block.settings %}
-  {% if study.outcome != blank and study.before != blank and study.after != blank and study.period != blank and study.cohort != blank and study.source != blank %}
-    <section class="pouch-reviews" {{ block.shopify_attributes }}>
-      <h2>{{ study.outcome | escape }}</h2><div class="review-quotes">
-        <figure><figcaption>At baseline</figcaption><blockquote>{{ study.before | escape }}</blockquote></figure>
-        <figure><figcaption>After {{ study.period | escape }}</figcaption><blockquote>{{ study.after | escape }}</blockquote></figure>
-      </div><p>{{ study.cohort | escape }} · <a href="{{ study.source | escape }}">Read the study</a></p>
-    </section>
-  {% endif %}
-{% endfor %}
-
+<section id="advisors" class="journey-band journey-dark" aria-labelledby="advisors-title">
+  <div class="journey-inner">
+    <h2 id="advisors-title">See how each batch is checked.</h2>
+<div class="journey-two"><article class="journey-panel"><h3>Third-party batch testing</h3><p>BULT is manufactured and packed in a U.S. cGMP facility. An independent lab tests each batch for identity, potency, and contaminants.</p>
+  {% assign coa_file = product.metafields.custom.coa_file.value %}
+  {% assign coa_link = coa_file.url | default: section.settings.certificate_url %}
+  {% if coa_link != blank %}<a class="journey-link" href="{{ coa_link | escape }}">Download the batch certificate</a>{% else %}<a class="journey-link" href="mailto:support@bult.com?subject=Batch%20certificate">Request your batch certificate</a>{% endif %}</article><article class="journey-panel"><h3>Who reviewed the formula?</h3>
+  <ul class="journey-advisors">
+    {% for block in section.blocks %}
+      {% assign advisor = block.settings %}
+      {% if block.type == 'advisor' %}
+        <li {{ block.shopify_attributes }}>
+          {% if advisor.approved and advisor.portrait != blank %}{{ advisor.portrait | image_url: width: 144 | image_tag: loading: 'lazy', alt: advisor.name }}{% endif %}
+          <div><strong>{{ advisor.name | escape }}</strong><span>{{ advisor.role | escape }}</span>
+          {% if advisor.approved and advisor.quote != blank %}<details><summary>Read advisor statement</summary><blockquote>{{ advisor.quote | escape }}</blockquote></details>{% endif %}</div>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  <p>Ingredient research and formulation review are separate from a clinical trial. BULT's finished product has not been tested in a clinical trial.</p>
+</article></div>
+  </div>
+</section>
 {% schema %}
 {
-  "name": "BULT advisors and results",
-  "settings": [],
+  "name": "BULT testing and advisors",
+  "settings": [
+    {
+      "type": "url",
+      "id": "certificate_url",
+      "label": "Batch certificate link"
+    }
+  ],
   "blocks": [
     {
       "type": "advisor",
       "name": "Advisor profile",
       "settings": [
         {
-          "type": "image_picker",
-          "id": "portrait",
-          "label": "Portrait"
-        },
-        {
-          "type": "url",
-          "id": "original_photo",
-          "label": "Original portrait URL"
+          "type": "text",
+          "id": "name",
+          "label": "Name and credentials"
         },
         {
           "type": "text",
@@ -45,55 +47,20 @@
           "label": "Role"
         },
         {
-          "type": "text",
-          "id": "name",
-          "label": "Name and credentials"
-        },
-        {
-          "type": "textarea",
-          "id": "bio",
-          "label": "Background"
+          "type": "image_picker",
+          "id": "portrait",
+          "label": "Approved portrait"
         },
         {
           "type": "textarea",
           "id": "quote",
           "label": "Approved quote"
-        }
-      ]
-    },
-    {
-      "type": "results",
-      "name": "Product study results",
-      "settings": [
-        {
-          "type": "text",
-          "id": "outcome",
-          "label": "Measured outcome"
         },
         {
-          "type": "text",
-          "id": "before",
-          "label": "Baseline value and units"
-        },
-        {
-          "type": "text",
-          "id": "after",
-          "label": "Follow-up value and units"
-        },
-        {
-          "type": "text",
-          "id": "period",
-          "label": "Time between measurements"
-        },
-        {
-          "type": "text",
-          "id": "cohort",
-          "label": "Study population and sample size"
-        },
-        {
-          "type": "url",
-          "id": "source",
-          "label": "Source for these product results"
+          "type": "checkbox",
+          "id": "approved",
+          "label": "Permission confirmed for portrait and quote",
+          "default": false
         }
       ]
     }
