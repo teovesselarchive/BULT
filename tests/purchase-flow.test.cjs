@@ -148,7 +148,8 @@ test('The product journey presents all thirteen sections in order', () => {
 test('The English product page has working section links and a native purchase fallback', () => {
   assert.match(page, /<html lang="en">/);
   assert.match(page, /fw-store\.css\?[^"]+"[^]*product-page\.css/);
-  assert.doesNotMatch(page, /fw-wordmark\.webp|class="product-wordmark"|preview-ribbon|bult\.com\/cdn/);
+  assert.match(page, /fw-wordmark\.webp/);
+  assert.doesNotMatch(page, /class="product-wordmark"|preview-ribbon|bult\.com\/cdn|fw-bult-logo\.png|fw-protocol-open\.webp|fw-protocol-gym-2\.webp|fw-protocol-closing\.webp|fw-advisor-brant\.jpg|fw-advisor-white\.jpg/);
   for (const link of page.matchAll(/href="#([^"]+)"/g)) assert.ok(page.includes('id="'+link[1]+'"'), link[1]);
   const form = page.split('<form data-preview-form')[1].split('</form>')[0];
   assert.match(form, /method="post" action="https:\/\/bult\.com\/cart\/add"/);

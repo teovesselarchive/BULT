@@ -8,7 +8,7 @@
         <div class="journey-final-action"><a class="action" href="#buy" data-journey-add><span data-journey-label>Choose your order</span> <span data-journey-price></span></a><p data-journey-selection hidden></p></div>
         <p class="pp-ready-sub">{{ section.settings.subline | escape }}</p>
       </div>
-      <figure class="pp-photo">{% capture src %}{% render 'fw-media-url', image: section.settings.image, fallback: 'fw-protocol-front.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.image_alt | escape }}" width="840" height="840" loading="lazy" decoding="async"></figure>
+      <figure class="pp-photo">{% capture src %}{% render 'fw-media-url', image: section.settings.image, fallback: 'fw-pouches.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.image_alt | escape }}" width="840" height="840" loading="lazy" decoding="async"></figure>
     </div>
     <p class="journey-fineprint">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
   </div>
