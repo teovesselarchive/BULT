@@ -79,9 +79,11 @@ test('The product preview adds one box at the selected plan price', () => {
 
 test('Both product buy boxes lead with the monthly subscription and show an estimated delivery time', () => {
   for (const source of [page, read('shopify/snippets/fw-buy.liquid')]) {
-    const options = source.split('<fieldset class="order-options">')[1].split('</fieldset>')[0];
-    assert.match(options, /checked[\s\S]*Subscribe Monthly[\s\S]*Buy Once/);
+    const options = source.split('<fieldset class="protocol-offer">')[1].split('</fieldset>')[0];
+    assert.match(options, /checked[\s\S]*Subscribe Monthly[\s\S]*protocol-purchase-actions[\s\S]*Buy once for/);
     assert.match(source,/Est. delivery in 3–5 business days/);
+    assert.match(source,/Save [^<]+ on your first box<\/strong><span>Subscription discount auto-applied/);
+    assert.match(options, /data-sticky-terms/);
     assert.doesNotMatch(source, /Change quantity|class="arrival-ticket"|class="pack-ship"/);
   }
   assert.doesNotMatch(drawer + read('preview/cart.js'), /Inside the box|Estimated delivery|Continue to BULT.com/);

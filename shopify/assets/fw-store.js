@@ -136,7 +136,7 @@
       if(sticky.hidden) return;
       const monthly=selected.name==='selling_plan'?!!selected.value:selected.value==='monthly';
       const text=submit.querySelector('[data-selected-price],[data-button-price]')?.textContent.trim();
-      const planTerms=selected.closest('label')?.querySelector('.brw-choice small, input + span small')?.textContent;
+      const planTerms=selected.closest('label')?.querySelector('[data-sticky-terms], .brw-choice small, input + span small')?.textContent;
       sticky.querySelector('[data-sticky-plan]').textContent=monthly?(planTerms||'Monthly delivery · Free shipping'):'One-time purchase';
       sticky.querySelector('[data-sticky-add] span').textContent=text || (selected.dataset.price ? '· '+selected.dataset.price : '');
     }
