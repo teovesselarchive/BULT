@@ -1,0 +1,37 @@
+{%- comment -%}
+  Live FrontrowMD embed for product 6833. kind: sticker, quant, or gpt.
+  The fallback repeats the widget text captured from the live embed on 2026-12-09.
+{%- endcomment -%}
+<div class="fr-slot fr-slot-{{ kind }}" data-fr-slot="{{ kind }}">
+  {%- if kind == 'sticker' -%}
+    <script async src="https://app.thefrontrowhealth.com/api/widgets/script?presentation_type=sticker&product_id=6833"></script>
+    <iframe data-fr="sticker" data-state="max" class="iframe-frontrow-sticker" id="frontrow-sticker" title="FrontrowMD Clinicians' Choice Banner" src="https://app.thefrontrowhealth.com/api/widgets?presentation_type=sticker&product_id=6833"></iframe>
+    <div class="fr-fallback">
+      <p class="fr-fallback-mark">Clinicians’ Choice</p>
+      <p>284 clinicians share this on FrontrowMD without compensation.</p>
+      <a href="https://app.thefrontrowhealth.com/api/widgets?presentation_type=qual&amp;product_id=6833" target="_blank" rel="noopener noreferrer">View clinicians &amp; learn more</a>
+    </div>
+  {%- elsif kind == 'quant' -%}
+    <script async src="https://app.thefrontrowhealth.com/api/widgets/script?presentation_type=quant&product_id=6833"></script>
+    <iframe data-fr="quant" class="iframe-frontrow" id="iframe-frontrow-quant" title="FrontrowMD Clinicians' Choice Badge" src="https://app.thefrontrowhealth.com/api/widgets?presentation_type=quant&product_id=6833"></iframe>
+    <div class="fr-fallback">
+      <p class="fr-fallback-mark">Clinicians’ Choice</p>
+      <p>282 clinicians share this without compensation.</p>
+      <a href="https://app.thefrontrowhealth.com/api/widgets?presentation_type=qual&amp;product_id=6833" target="_blank" rel="noopener noreferrer">View clinicians &amp; learn more</a>
+    </div>
+  {%- elsif kind == 'gpt' -%}
+    <script async src="https://app.thefrontrowhealth.com/api/widgets/script?presentation_type=gpt&product_id=6833"></script>
+    <iframe data-fr="gpt" class="iframe-frontrow iframe-frontrow-gpt" title="FrontrowMD Ask ClinicianAI" src="https://app.thefrontrowhealth.com/api/widgets?presentation_type=gpt&product_id=6833"></iframe>
+    <div class="fr-fallback fr-fallback-gpt">
+      <p class="fr-fallback-mark">Ask ClinicianAI</p>
+      <p>Ingredient Analysis</p>
+      <ul>
+        <li>Any risks or side effects?</li>
+        <li>Does research support these ingredients?</li>
+        <li>What do clinicians think?</li>
+        <li>How does the science work?</li>
+      </ul>
+      <p>Medical research tool by FrontrowMD.</p>
+    </div>
+  {%- endif -%}
+</div>

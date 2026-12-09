@@ -163,6 +163,7 @@ const filenames = [
   "sections/fw-videos.liquid",
   "snippets/fw-arrival.liquid",
   "snippets/fw-buy-videos.liquid",
+  "snippets/fw-frontrow.liquid",
   "snippets/fw-creator-card.liquid",
   "snippets/fw-buy.liquid",
   "snippets/fw-arrow.liquid",
