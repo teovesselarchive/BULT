@@ -1011,3 +1011,36 @@ label:has(input:disabled) .plan-mark {opacity:.55}
 .bag-line .line-end{justify-content:start;gap:.55rem}
 @media(max-width:800px){.buy-press{grid-column:1;grid-row:3}.pack-pdp .thumbs{grid-row:2}.pack-pdp .product-info h1{font-size:1.9rem}.pack-pdp .founder-wave{display:none}}
 @media(prefers-reduced-motion:no-preference){.protocol-proof span{animation:proof-rise .4s ease-out both}.protocol-proof span+span{animation-delay:.1s}.order-choice input:checked{animation:proof-rise .18s ease-out}@keyframes proof-rise{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}}
+
+/* Ingredient index and illustrated ingredient panels */
+.formula-guide .formula-guide-item > summary { min-height: 76px; }
+.formula-index-image {
+  display: block; flex: 0 0 auto; width: 58px; height: 48px; box-sizing: border-box;
+  padding: 5px; border-radius: 5px; object-fit: contain; background: #f8f5ef;
+}
+.label-section .ingredient-picks .ingredient-story {
+  display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: clamp(1rem, 3vw, 2.4rem); align-items: center;
+}
+.label-section .ingredient-picks .ingredient-story[hidden] { display: none; }
+.ingredient-plate { min-width: 0; margin: 0; }
+.ingredient-plate img {
+  display: block; width: 100%; height: clamp(138px, 19vw, 225px); box-sizing: border-box;
+  object-fit: contain; padding: 12px; background: #fff; border-radius: 6px;
+}
+.ingredient-plate figcaption { margin-top: .45rem; color: #63574b; font-size: .72rem; line-height: 1.45; }
+.ingredient-plate a, .review-links a { color: inherit; text-underline-offset: .18em; }
+.ingredient-reading .dose-readout { margin-bottom: 1rem; }
+.first-box-guide { padding: clamp(2.7rem, 6vw, 6rem) var(--margin); background: #322a23; color: #fff9ef; }
+.first-box-guide h2 { margin: 0 0 1.6rem; font-size: clamp(2rem, 4.5vw, 4.5rem); letter-spacing: -.055em; line-height: 1.03; }
+.first-box-guide dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3.5vw, 3.2rem); margin: 0; }
+.first-box-guide dl > div { padding-top: .9rem; border-top: 1px solid #857060; }
+.first-box-guide dt { font-weight: 700; margin: 0 0 .5rem; }
+.first-box-guide dd { margin: 0; max-width: 44ch; color: #f1e6d9; line-height: 1.55; }
+.review-links { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin-top: 1rem; }
+.review-links a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-weight: 650; }
+@media (max-width: 650px) {
+  .first-box-guide dl { grid-template-columns: 1fr; }
+  .label-section .ingredient-picks .ingredient-story { grid-template-columns: 1fr; }
+  .ingredient-reading .dose-readout { margin-bottom: .55rem; }
+}
