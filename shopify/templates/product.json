@@ -124,10 +124,6 @@
       "type": "fw-reviews",
       "settings": {}
     },
-    "routine": {
-      "type": "fw-routine",
-      "settings": {}
-    },
     "advisors": {
       "type": "fw-advisors",
       "settings": {},
@@ -163,7 +159,6 @@
     "protocol",
     "ingredients",
     "comparison",
-    "routine",
     "advisors",
     "details",
     "reviews"

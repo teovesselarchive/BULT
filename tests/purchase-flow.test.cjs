@@ -10,13 +10,13 @@ const drawer = read('shopify/sections/fw-cart-drawer.liquid');
 const store = read('shopify/assets/fw-store.js');
 
 test('Every formula has three individual explanations and its full label in both storefronts', () => {
-  for (const source of [page,ingredients]) for (const name of ['core','vitality','omega']) {
-    for (let n=1;n<=3;n++) {
-      const id = name+'-'+n;
-      assert.ok(source.includes('aria-controls="panel-'+id+'"'));
-      assert.ok(source.includes('id="panel-'+id+'" aria-labelledby="tab-'+id+'"'));
+  for (const source of [page, ingredients]) {
+    for (const name of ['core', 'vitality', 'omega']) {
+      const card = source.split('id="facts-' + name + '"')[1].split('</article>')[0];
+      assert.equal((card.match(/class="dose-tile"/g) || []).length, 3);
+      assert.ok(card.includes('class="sf-sheet"'));
+      assert.ok(card.includes('Other ingredients'));
     }
-    assert.match(source,new RegExp('Full '+name+' label</summary><table>','i'));
   }
 });
 

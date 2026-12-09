@@ -53,6 +53,11 @@ function zip(entries) {
 const filenames = [
   "assets/fw-alex-note.m4a",
   "assets/fw-alex.jpg",
+  "assets/fw-core-capsule.webp",
+  "assets/fw-vitality-capsule.webp",
+  "assets/fw-omega-capsule.webp",
+  "assets/fw-separate-bottles.webp",
+  "assets/fw-pack-flatlay.webp",
   "assets/fw-ap.webp",
   "assets/fw-benzinga.webp",
   "assets/fw-box-overview.webp",

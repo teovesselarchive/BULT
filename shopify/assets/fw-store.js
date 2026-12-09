@@ -488,3 +488,42 @@ document.addEventListener('bult:plan-updated',event => {
   if (!track) return;
   track.classList.add(event.target.getAttribute('aria-checked') === 'true' ? 'switched-on' : 'switched-off');
 });
+
+document.addEventListener('click', event => {
+  const summary = event.target.closest('.dose-tile > summary');
+  if (!summary) return;
+  const dialog = summary.closest('.protocol-index')?.querySelector('.ingredient-modal');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  event.preventDefault();
+  const tile = summary.parentElement;
+  dialog.querySelector('h3').textContent = summary.querySelector('span').textContent + ' · ' + summary.querySelector('small').textContent;
+  dialog.querySelector('[data-ingredient-body]').replaceChildren(tile.querySelector('.dose-detail').cloneNode(true));
+  dialog.showModal();
+  dialog.querySelector('button').focus();
+  dialog.addEventListener('close', () => summary.focus(), {once:true});
+});
+document.addEventListener('click', event => {
+  if (event.target.matches('[data-ingredient-close], .ingredient-modal')) {
+    event.target.closest('dialog').close();
+  }
+});
+
+for (const picker of document.querySelectorAll('.formula-filter')) {
+  const cards = picker.nextElementSibling;
+  function selectFormula(id) {
+    const card = Array.from(cards.children).find(item => item.id === id);
+    if (!card) return;
+    for (const item of cards.children) item.toggleAttribute('data-current', item === card);
+    for (const button of picker.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.showFormula === id));
+    }
+  }
+  selectFormula('facts-core');
+  selectFormula(location.hash.slice(1));
+  picker.hidden = false;
+  picker.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button) selectFormula(button.dataset.showFormula);
+  });
+  window.addEventListener('hashchange', () => selectFormula(location.hash.slice(1)));
+}
