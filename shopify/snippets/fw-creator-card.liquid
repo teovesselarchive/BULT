@@ -1,0 +1,36 @@
+{% assign video = block.settings.video %}
+{% assign clip = block.settings.clip %}
+{% unless video == blank and clip == 'none' %}
+{% assign title = block.settings.title | default: 'Creator video' %}
+{% assign stream = '' %}
+{% if video != blank %}
+  {% assign source = video.sources | where: 'format', 'mp4' | sort: 'height' | last %}
+  {% assign url = source.url %}
+  {% assign poster = video.preview_image | image_url: width: 900 %}
+{% else %}
+  {% assign url = clip | prepend: 'fw-' | append: '.mp4' | asset_url %}
+  {% case clip %}
+    {% when 'creator-2' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/b6b45d2cffaaff73c20aef1f3ef7254b' %}
+    {% when 'creator-1' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/5d32cf79ba8ff6beb40ad6ff6de4ed5f' %}
+    {% when 'pierson-h' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/e168af24979f74c99dfbb4e593527c8e' %}
+    {% when 'creator-3' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/ccdf71148788fda90d5b128e2db6b47f' %}
+    {% when 'mike-d' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/42060621bd94519455417c44bf4124f9' %}
+    {% when 'creator-4' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/0106256e65d0852d1a5469ef4552e057' %}
+    {% when 'feliche-r' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/0667873e0678325af6c3926b0094ac2c' %}
+    {% when 'jordan-b' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/7046d910446aa85630b57a512910678a' %}
+    {% when 'justin-b' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/ebbd68402775b0fa4c35c2185729d508' %}
+    {% when 'roudolph-c' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/73fca3ca7b8fdb6d0d158ee00521a7a3' %}
+    {% when 'jeremy-b' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/331477b1ea09b7e4f5065d1514439925' %}
+  {% endcase %}
+  {% assign poster = stream | append: '/thumbnails/thumbnail.jpg?height=960' %}
+{% endif %}
+{% if url != blank %}
+<article {{ block.shopify_attributes }}>
+  <button type="button" class="community-clip" data-film="{{ url | escape }}"{% if stream != blank %} data-stream="{{ stream }}/iframe"{% endif %} data-title="{{ title | escape }}" aria-label="Watch {{ title | escape }} with sound">
+    {% if stream != blank %}<video data-community-preview data-preview-hls="{{ stream }}/manifest/video.m3u8" muted loop playsinline preload="none" poster="{{ poster | escape }}" aria-hidden="true"></video>{% else %}<video data-community-preview muted loop playsinline preload="none" poster="{{ poster | escape }}" aria-hidden="true"></video>{% endif %}
+  </button>
+  {% if block.settings.credit != blank %}<small>{{ block.settings.credit | escape }}</small>{% endif %}
+  {% if block.settings.transcript != blank %}<details><summary>Transcript</summary><p>{{ block.settings.transcript | escape | newline_to_br }}</p></details>{% endif %}
+</article>
+{% endif %}
+{% endunless %}

@@ -60,8 +60,22 @@
       <input type="hidden" name="quantity" value="{{ chosen_variant.quantity_rule.min | default: 1 }}">
       <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
       {% if show_founder_note %}
+      {% liquid
+        assign stock_state = 'available'
+        assign stock_text = 'In stock'
+        unless chosen_variant.available
+          assign stock_state = 'sold-out'
+          assign stock_text = 'Sold out'
+        else
+          if chosen_variant.inventory_management and chosen_variant.inventory_quantity <= 0 and chosen_variant.inventory_policy == 'continue'
+            assign stock_state = 'backorder'
+            assign stock_text = 'Available to order'
+          endif
+        endunless
+      %}
+      <p class="protocol-stock" data-state="{{ stock_state }}">{{ stock_text }}</p>
       <fieldset class="order-options"><legend>Choose your plan</legend>
-        {% if monthly %}<label class="order-choice monthly-choice"><input type="radio" name="selling_plan" value="{{ monthly.selling_plan.id }}" data-cents="{{ monthly.price }}" data-price="{{ monthly.price | money | escape }}" checked{% unless can_purchase %} disabled{% endunless %}><span><strong>Subscribe Monthly</strong><small>{% if monthly.price != recurring_price %}{{ monthly.price | money }} {% if intro_orders > 1 %}for each of the first {{ intro_orders }} boxes{% else %}first box{% endif %}, then {{ recurring_price | money }}/month.{% else %}Delivered monthly.{% endif %} Free shipping every month.</small></span><b>{{ monthly.price | money }}</b></label>{% endif %}
+        {% if monthly %}<label class="order-choice monthly-choice"><span class="subscription-strip">{% if monthly.price < recurring_price %}Save {{ recurring_price | minus: monthly.price | money }} on your first {% if intro_orders > 1 %}{{ intro_orders }} boxes{% else %}box{% endif %}{% else %}Monthly delivery{% endif %}</span><input type="radio" name="selling_plan" value="{{ monthly.selling_plan.id }}" data-cents="{{ monthly.price }}" data-price="{{ monthly.price | money | escape }}" checked{% unless can_purchase %} disabled{% endunless %}><span class="plan-title"><strong>Subscribe Monthly</strong><small>{% if monthly.price != recurring_price %}{{ monthly.price | money }} {% if intro_orders > 1 %}for each of the first {{ intro_orders }} boxes{% else %}first box{% endif %}, then {{ recurring_price | money }}/month.{% else %}Delivered monthly.{% endif %}</small></span><b class="plan-price">{{ monthly.price | money }}<small>{{ monthly.price | divided_by: 30.0 | round | money }}/day</small></b><span class="plan-includes" role="list"><span role="listitem"><i aria-hidden="true">✓</i>Free shipping on every box</span><span role="listitem"><i aria-hidden="true">✓</i>Reminder before each refill</span><span role="listitem"><i aria-hidden="true">✓</i>Skip, pause, or cancel anytime</span></span></label>{% endif %}
         {% if one_time %}<label class="order-choice"><input type="radio" name="selling_plan" value="" data-cents="{{ chosen_variant.price }}" data-price="{{ chosen_variant.price | money | escape }}"{% unless monthly %} checked{% endunless %}{% unless can_purchase %} disabled{% endunless %}><span><strong>Buy Once</strong><small>One box of 30 packs. Standard shipping applies.</small></span><b>{{ chosen_variant.price | money }}</b></label>{% endif %}
       </fieldset>{% else %}<fieldset class="brw-plans">
         <legend>Choose how to buy</legend>
@@ -84,7 +98,9 @@
       {% if show_founder_note %}{% if can_purchase %}<p class="visually-hidden" data-purchase-terms>{% if monthly %}Monthly subscription · Skip, pause or cancel{% else %}One-time purchase · No subscription{% endif %}</p>{% endif %}<div class="protocol-purchase-actions">{% endif %}
       <button class="action brw-submit" type="submit"{% unless can_purchase %} disabled{% endunless %}>{% if can_purchase %}Add to Cart <span data-button-price></span>{% elsif chosen_variant.available %}Unavailable{% else %}Sold out{% endif %}</button>{% if show_founder_note %}</div>{% endif %}
       {%- if can_purchase and show_founder_note != true -%}<p class="brw-purchase-note">30 daily pouches{% if monthly %}<span data-renewal-note> · Skip, pause or cancel your subscription</span>{% endif %}</p>{%- endif -%}
-      {% if show_founder_note %}{% render 'fw-refund' %}{% render 'fw-offer-voice', recording: recording %}{% endif %}
+      {% if show_founder_note %}<div class="purchase-badges"><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v4h4M3.4 8a7 7 0 1 1 .8 6"/></svg>30-day money-back guarantee</span>
+<span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h4m-3 0v6l-5 7a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-7V2M7 12h6"/></svg>Third-party tested</span>
+<span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V3c5-3 9 3 14 0v9c-5 3-9-3-14 0"/></svg>Made in the USA</span></div>{% render 'fw-offer-voice', recording: recording %}{% endif %}
     {% endform %}
   {%- endif -%}
 </div>
