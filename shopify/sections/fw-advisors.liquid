@@ -14,7 +14,12 @@
               {% if block.settings.image != blank %}
                 {{ block.settings.image | image_url: width: 240 | image_tag: alt: block.settings.name, loading: 'lazy', width: 120, height: 120 }}
               {% else %}
-                <span class="pp-advisor-fallback" aria-hidden="true">{{ block.settings.name | slice: 0 }}</span>
+                {% assign advisor_name = block.settings.name | remove: 'Dr. ' | remove: ', MD' | remove: ', RDN, ACSM-EP' | remove: ', RDN' %}
+                {% assign advisor_words = advisor_name | split: ' ' %}
+                {% assign first_initial = advisor_words.first | slice: 0, 1 %}
+                {% assign second_initial = '' %}
+                {% if advisor_words.size > 1 %}{% assign second_initial = advisor_words[1] | slice: 0, 1 %}{% endif %}
+                <span class="pp-advisor-fallback" aria-hidden="true">{{ first_initial }}{{ second_initial }}</span>
               {% endif %}
               <div><strong>{{ block.settings.name | escape }}</strong><span>{{ block.settings.role | escape }}</span></div>
             </li>

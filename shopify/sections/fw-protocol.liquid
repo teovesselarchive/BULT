@@ -36,9 +36,27 @@
         var slot = frame.closest('[data-fr-slot]');
         var fallback = slot && slot.querySelector('.fr-fallback');
         if (!fallback) return;
-        function check() { fallback.hidden = frame.getBoundingClientRect().height >= 48; }
-        frame.addEventListener('load', function () { setTimeout(check, 1200); });
-        setTimeout(check, 4000);
+        function fit() {
+          if (frame.getAttribute('data-fr') !== 'sticker') return;
+          var gallery = frame.closest('.gallery-stage');
+          if (!slot || !gallery) return;
+          if (window.innerWidth >= 900) { slot.style.transform = ''; return; }
+          slot.style.transform = 'none';
+          var available = gallery.clientWidth - 16;
+          var visual = frame.getBoundingClientRect().width;
+          if (available < 8 || visual < 8) return;
+          var scale = Math.min(1, available / visual);
+          slot.style.transform = scale < 0.995 ? 'scale(' + scale.toFixed(3) + ')' : '';
+        }
+        function check() {
+          if (fallback) fallback.hidden = frame.getBoundingClientRect().height >= 48;
+          fit();
+        }
+        frame.addEventListener('load', check);
+        if (window.ResizeObserver) new ResizeObserver(check).observe(frame);
+        window.addEventListener('resize', fit);
+        setTimeout(check, 600);
+        setTimeout(check, 2500);
       });
     </script>
   </div>

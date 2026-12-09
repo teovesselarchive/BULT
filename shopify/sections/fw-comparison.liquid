@@ -4,7 +4,7 @@
     <ol class="pp-steps">
       <li><figure class="pp-photo">{% capture src %}{% render 'fw-media-url', image: section.settings.image_1, fallback: 'fw-protocol-contents.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.alt_1 | escape }}" width="800" height="640" loading="lazy" decoding="async"></figure><span>01</span><h3>{{ section.settings.step_1_title | escape }}</h3><p>{{ section.settings.step_1_text | escape }}</p></li>
       <li><figure class="pp-photo">{% capture src %}{% render 'fw-media-url', image: section.settings.image_2, fallback: 'fw-protocol-morning.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.alt_2 | escape }}" width="800" height="640" loading="lazy" decoding="async"></figure><span>02</span><h3>{{ section.settings.step_2_title | escape }}</h3><p>{{ section.settings.step_2_text | escape }}</p></li>
-      <li><figure class="pp-photo">{% capture src %}{% render 'fw-media-url', image: section.settings.image_3, fallback: 'fw-protocol-gym.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.alt_3 | escape }}" width="800" height="640" loading="lazy" decoding="async"></figure><span>03</span><h3>{{ section.settings.step_3_title | escape }}</h3><p>{{ section.settings.step_3_text | escape }}</p></li>
+      <li><figure class="pp-photo">{% capture src %}{% render 'fw-media-url', image: section.settings.image_3, fallback: 'fw-protocol-travel.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.alt_3 | escape }}" width="800" height="640" loading="lazy" decoding="async"></figure><span>03</span><h3>{{ section.settings.step_3_title | escape }}</h3><p>{{ section.settings.step_3_text | escape }}</p></li>
     </ol>
   </div>
 </section>
@@ -22,7 +22,7 @@
     { "type": "text", "id": "alt_2", "label": "Step 2 alt", "default": "A hand pulls a packet from the BULT dispenser" },
     { "type": "text", "id": "step_2_title", "label": "Step 2 heading", "default": "Take it with a meal." },
     { "type": "textarea", "id": "step_2_text", "label": "Step 2 text", "default": "Breakfast works for most people. Have it with food and a glass of water." },
-    { "type": "image_picker", "id": "image_3", "label": "Step 3 photo", "info": "Upload the travel or gym-bag photo. Until then, the gym image is used." },
+    { "type": "image_picker", "id": "image_3", "label": "Step 3 photo", "info": "Upload a travel or bag photo. Until then, the travel packet image is used." },
     { "type": "text", "id": "alt_3", "label": "Step 3 alt", "default": "A BULT packet in a gym bag" },
     { "type": "text", "id": "step_3_title", "label": "Step 3 heading", "default": "Bring it with you." },
     { "type": "textarea", "id": "step_3_text", "label": "Step 3 text", "default": "Each packet is sealed, so a few days away just means a few packets in your bag." }
