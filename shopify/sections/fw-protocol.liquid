@@ -4,7 +4,7 @@
     {% capture hero_src %}{% render 'fw-media-url', image: section.settings.image_1, fallback: 'fw-protocol-front.webp' %}{% endcapture %}
     {% assign hero_src = hero_src | strip %}
     {% assign hero_alt = section.settings.alt_1 | default: 'BULT dispenser and one daily packet' %}
-    <div class="gallery-stage routine-gallery"><img src="{{ hero_src }}" alt="{{ hero_alt | escape }}" width="840" height="840" fetchpriority="high"><span class="gallery-caption visually-hidden" aria-live="polite">{{ hero_alt | escape }}</span><button type="button" class="gallery-next" aria-label="Next product image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="gallery-stage routine-gallery"><img src="{{ hero_src }}" alt="{{ hero_alt | escape }}" width="840" height="840" fetchpriority="high"><span class="gallery-caption visually-hidden" aria-live="polite">{{ hero_alt | escape }}</span>{% render 'fw-frontrow', kind: 'sticker' %}<button type="button" class="gallery-next" aria-label="Next product image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="thumbs" aria-label="Product images">
       {% assign fallbacks = 'fw-protocol-front.webp,fw-protocol-morning.webp,fw-protocol-contents.webp,fw-protocol-gym.webp' | split: ',' %}
       {% for fallback in fallbacks %}
@@ -22,7 +22,7 @@
   <div class="product-info" id="buy">
     <h1>{{ section.settings.heading | default: product.title | escape }}</h1>
     <p class="pack-description">{{ section.settings.description | default: 'A multivitamin, a vitality formula and omega-3s, already portioned into one packet a day. No overlap in active ingredients.' | escape }}</p>
-    <a class="pack-reviews" href="#reviews"><span class="pp-fr" aria-hidden="true">FrontrowMD</span>{{ section.settings.review_link | default: 'Read 8 clinician reviews' | escape }}</a>
+    {% render 'fw-frontrow', kind: 'quant' %}
     <ul class="packet-benefits" aria-label="What’s in each packet">
       <li><b>Core</b><span>Vitamins &amp; minerals</span><small>2 capsules</small></li>
       <li><b>Vitality</b><span>Ashwagandha, maca, L-citrulline</span><small>3 capsules</small></li>
@@ -30,6 +30,17 @@
     </ul>
     <p class="pp-supports">{{ section.settings.supports | default: 'Supports energy, focus, recovery and hormone balance.*' | escape }}</p>
     {% render 'fw-buy', item: product, monthly_plan: '2306146460', section_id: section.id, show_founder_note: true, recording: section.settings.recording, section: section %}
+    {% render 'fw-frontrow', kind: 'gpt' %}
+    <script>
+      document.querySelectorAll('[data-fr]').forEach(function (frame) {
+        var slot = frame.closest('[data-fr-slot]');
+        var fallback = slot && slot.querySelector('.fr-fallback');
+        if (!fallback) return;
+        function check() { fallback.hidden = frame.getBoundingClientRect().height >= 48; }
+        frame.addEventListener('load', function () { setTimeout(check, 1200); });
+        setTimeout(check, 4000);
+      });
+    </script>
   </div>
 </section>
 </div>
@@ -40,7 +51,6 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Men’s Daily Protocol" },
     { "type": "textarea", "id": "description", "label": "Description", "default": "A multivitamin, a vitality formula and omega-3s, already portioned into one packet a day. No overlap in active ingredients." },
-    { "type": "text", "id": "review_link", "label": "Review link", "default": "Read 8 clinician reviews" },
     { "type": "text", "id": "supports", "label": "Support line", "default": "Supports energy, focus, recovery and hormone balance.*" },
     { "type": "image_picker", "id": "image_1", "label": "Gallery image 1" },
     { "type": "text", "id": "alt_1", "label": "Gallery image 1 alt", "default": "BULT dispenser and one daily packet" },
