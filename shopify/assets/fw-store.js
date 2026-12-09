@@ -21,7 +21,10 @@
     const active = !motion.matches && !document.hidden && !document.querySelector('dialog[open]');
     for (const [video,visible] of previews) {
       if (active && visible) {
-        if (!video.hasAttribute('src')) video.src = video.closest('[data-film]').dataset.film;
+        if (!video.hasAttribute('src')) {
+          if (video.dataset.previewHls && !video.canPlayType('application/vnd.apple.mpegurl')) continue;
+          video.src = video.dataset.previewHls || video.closest('[data-film]').dataset.film;
+        }
         video.muted = true;
         video.play().catch(() => {});
       } else video.pause();
@@ -71,22 +74,20 @@
   scheduleAnnouncements();
   const railState = new WeakMap();
   function holdRail(event) {
-    const rail = event.target.closest('.community-rail, .clinical-track');
+    const rail = event.target.closest('.community-rail');
     if (rail) railState.set(rail,{until:Date.now()+9000, left:false});
   }
   for (const event of ['pointerdown','wheel','touchmove','keydown']) document.addEventListener(event,holdRail,{passive:true});
   window.setInterval(()=>{
     if (motion.matches || document.hidden || $('dialog[open]')) return;
-    for (const rail of $$('.community-rail, .clinical-track')) {
+    for (const rail of $$('.community-rail')) {
       const first=rail.firstElementChild;
       const limit=rail.scrollWidth-rail.clientWidth;
       const state=railState.get(rail)||{until:0,left:false};
       if (!first || limit<3 || state.until>Date.now() || rail.contains(document.activeElement)) continue;
       if (window.matchMedia('(hover: hover)').matches && rail.matches(':hover')) continue;
-      if (rail.classList.contains('clinical-track')) {
-        const rect = rail.getBoundingClientRect();
-        if (rect.bottom < 0 || rect.top >= innerHeight) continue;
-      } else if (![...rail.querySelectorAll('video')].some(v=>previews.get(v))) continue;
+      const rect = rail.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top >= innerHeight) continue;
       const pos=rail.scrollLeft;
       if (pos>=limit-2) state.left=true;
       if (pos<=2) state.left=false;
@@ -159,15 +160,29 @@
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-film]');
     if (!trigger) return;
-    player.setAttribute('aria-label', trigger.dataset.title || 'BULT community video');
-    player.poster = trigger.querySelector('video')?.poster || '';
-    player.src = trigger.dataset.film;
-    $('#film-dialog').showModal();
+    const dialog = $('#film-dialog');
+    const title = trigger.dataset.title || 'BULT community video';
+    player.hidden = Boolean(trigger.dataset.stream);
+    if (trigger.dataset.stream) {
+      const frame = document.createElement('iframe');
+      frame.title = title;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.src = trigger.dataset.stream + '?autoplay=true';
+      dialog.append(frame);
+    } else {
+      player.setAttribute('aria-label', title);
+      player.poster = trigger.querySelector('video')?.poster || '';
+      player.src = trigger.dataset.film;
+      player.muted = false;
+      player.play().catch(() => {});
+    }
+    dialog.showModal();
     updatePreviews();
-    player.muted = false;
-    player.play().catch(() => {});
   });
   $('#film-dialog')?.addEventListener('close', () => {
+    $('#film-dialog iframe')?.remove();
+    player.hidden = false;
     player.pause();
     player.removeAttribute('src');
     player.load();
@@ -489,41 +504,58 @@ document.addEventListener('bult:plan-updated',event => {
   track.classList.add(event.target.getAttribute('aria-checked') === 'true' ? 'switched-on' : 'switched-off');
 });
 
-document.addEventListener('click', event => {
-  const summary = event.target.closest('.dose-tile > summary');
-  if (!summary) return;
-  const dialog = summary.closest('.protocol-index')?.querySelector('.ingredient-modal');
-  if (!dialog || typeof dialog.showModal !== 'function') return;
-  event.preventDefault();
-  const tile = summary.parentElement;
-  dialog.querySelector('h3').textContent = summary.querySelector('span').textContent + ' · ' + summary.querySelector('small').textContent;
-  dialog.querySelector('[data-ingredient-body]').replaceChildren(tile.querySelector('.dose-detail').cloneNode(true));
-  dialog.showModal();
-  dialog.querySelector('button').focus();
-  dialog.addEventListener('close', () => summary.focus(), {once:true});
-});
-document.addEventListener('click', event => {
-  if (event.target.matches('[data-ingredient-close], .ingredient-modal')) {
-    event.target.closest('dialog').close();
-  }
-});
 
-for (const picker of document.querySelectorAll('.formula-filter')) {
-  const cards = picker.nextElementSibling;
-  function selectFormula(id) {
-    const card = Array.from(cards.children).find(item => item.id === id);
-    if (!card) return;
-    for (const item of cards.children) item.toggleAttribute('data-current', item === card);
-    for (const button of picker.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', String(button.dataset.showFormula === id));
-    }
+function setUpClinicianReviews(section) {
+  if (section.dataset.rotationReady) return;
+  const cards = [...section.querySelectorAll('.clinical-track article')];
+  if (cards.length < 2) return;
+  const controls = section.querySelector('.review-controls');
+  const pauseButton = controls.querySelector('[data-review-pause]');
+  const counter = controls.querySelector('[data-review-position]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let paused = motion.matches;
+  let timer;
+  function display(index) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      card.toggleAttribute('data-active', i === current);
+      card.setAttribute('aria-hidden', String(i !== current));
+    });
+    counter.textContent = (current + 1) + ' / ' + cards.length;
   }
-  selectFormula('facts-core');
-  selectFormula(location.hash.slice(1));
-  picker.hidden = false;
-  picker.addEventListener('click', event => {
+  function schedule() {
+    clearTimeout(timer);
+    if (!section.isConnected || paused || document.hidden || section.matches(':focus-within') ||
+        (matchMedia('(hover: hover)').matches && section.matches(':hover'))) return;
+    timer = setTimeout(() => { display(current + 1); schedule(); }, 6000);
+  }
+  function updatePause() {
+    pauseButton.textContent = paused ? 'Play' : 'Pause';
+    pauseButton.setAttribute('aria-label', paused ? 'Play review rotation' : 'Pause review rotation');
+    schedule();
+  }
+  controls.addEventListener('click', event => {
     const button = event.target.closest('button');
-    if (button) selectFormula(button.dataset.showFormula);
+    if (!button) return;
+    if (button === pauseButton) { paused = !paused; updatePause(); }
+    else { display(current + Number(button.dataset.step)); schedule(); }
   });
-  window.addEventListener('hashchange', () => selectFormula(location.hash.slice(1)));
+  const listeners = new AbortController();
+  const options = {signal: listeners.signal};
+  for (const event of ['pointerenter', 'pointerleave', 'focusin']) section.addEventListener(event, schedule);
+  section.addEventListener('focusout', () => requestAnimationFrame(schedule));
+  motion.addEventListener('change', () => { paused = motion.matches; updatePause(); }, options);
+  document.addEventListener('visibilitychange', schedule, options);
+  document.addEventListener('shopify:section:unload', event => {
+    if (event.target.contains(section)) { clearTimeout(timer); listeners.abort(); }
+  }, options);
+  section.dataset.rotationReady = 'true';
+  controls.hidden = false;
+  display(0);
+  updatePause();
 }
+document.querySelectorAll('.clinical').forEach(setUpClinicianReviews);
+document.addEventListener('shopify:section:load', event => {
+  event.target.querySelectorAll('.clinical').forEach(setUpClinicianReviews);
+});

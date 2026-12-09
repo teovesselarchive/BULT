@@ -9,12 +9,13 @@ const ingredients = read('shopify/sections/fw-ingredients.liquid');
 const drawer = read('shopify/sections/fw-cart-drawer.liquid');
 const store = read('shopify/assets/fw-store.js');
 
-test('Every formula has three individual explanations and its full label in both storefronts', () => {
+test('Each formula shows three illustrated ingredients before its full ingredient list', () => {
   for (const source of [page, ingredients]) {
     for (const name of ['core', 'vitality', 'omega']) {
       const card = source.split('id="facts-' + name + '"')[1].split('</article>')[0];
-      assert.equal((card.match(/class="dose-tile"/g) || []).length, 3);
-      assert.ok(card.includes('class="sf-sheet"'));
+      assert.equal((card.match(/class="atlas-specimen"/g) || []).length, 3);
+      assert.equal((card.split('<details')[0].match(/<img /g) || []).length, 3);
+      assert.doesNotMatch(card, /capsule-count|sf-sheet|Supplement Facts/);
       assert.ok(card.includes('Other ingredients'));
     }
   }
@@ -90,13 +91,35 @@ test('Both product buy boxes lead with the monthly plan and omit a quantity pick
 test('The product media uses a real recording, named creator videos, and the store’s FrontrowMD product', () => {
   assert.match(page, /fw-alex-note.m4a/);
   assert.match(page, /fw-alex.jpg/);
-  assert.equal((page.match(/data-community-preview/g) || []).length, 11);
-  for (const type of ['quant','qual','sticker','gpt']) assert.ok(page.includes('presentation_type='+type+'&amp;product_id=6833'));
+  assert.equal(new Set([...page.matchAll(/data-stream="(https:[^"]+\/iframe)"/g)].map(match => match[1])).size, 11);
+  assert.ok(page.includes('presentation_type=quant&amp;product_id=6833'));
+  assert.doesNotMatch(page, /More clinician evaluations|Read the full reviews|clinical-library/);
   for (const tpl of ['product','product.protocol','product.fieldwork']) {
     const section = JSON.parse(read('shopify/templates/'+tpl+'.json')).sections.protocol;
     for (const id of section.block_order) {
       const clip = section.blocks[id].settings;
       assert.ok(clip.credit && readFileSync(join(__dirname,'../shopify/assets/fw-'+clip.clip+'.mp4')).length > 0);
     }
+  }
+});
+
+test('Trust badges are static and the advisor profiles are immediately visible', () => {
+  for (const source of [page, read('shopify/snippets/fw-buy.liquid')]) {
+    const badges = source.split('class="purchase-badges">')[1].split('</div>')[0];
+    assert.doesNotMatch(badges, /details|button|summary/);
+    for (const label of ['30-day money-back guarantee','Third-party tested','Made in the USA']) assert.ok(badges.includes(label));
+  }
+  for (const source of [page, read('shopify/sections/fw-advisors.liquid')]) {
+    assert.ok(source.includes('Who shaped the formula?'));
+    assert.doesNotMatch(source, /Meet the medical and nutrition advisors/);
+  }
+});
+
+test('The bottle comparison uses the unrounded mean of the two 30-serving baskets', () => {
+  const baskets = [[[39.99,45],[21.99,60],[27.99,90]], [[69.99,90],[39.99,120],[52.99,180]]];
+  const totals = baskets.map(basket => basket.reduce((sum,[price,servings]) => sum + price * 30 / servings, 0));
+  for (const source of [page,read('shopify/sections/fw-comparison.liquid')]) {
+    for (const total of [...totals,(totals[0]+totals[1])/2]) assert.ok(source.includes(total.toLocaleString('en-US',{style:'currency',currency:'USD'})));
+    assert.match(source,/does not establish a market average/);
   }
 });

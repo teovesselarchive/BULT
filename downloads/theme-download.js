@@ -51,6 +51,15 @@ function zip(entries) {
   return bytes;
 }
 const filenames = [
+  "assets/fw-ingredient-1.svg",
+  "assets/fw-ingredient-2.svg",
+  "assets/fw-ingredient-3.webp",
+  "assets/fw-ingredient-4.svg",
+  "assets/fw-ingredient-5.webp",
+  "assets/fw-ingredient-6.webp",
+  "assets/fw-ingredient-7.svg",
+  "assets/fw-ingredient-8.svg",
+  "assets/fw-ingredient-9.webp",
   "assets/fw-alex-note.m4a",
   "assets/fw-alex.jpg",
   "assets/fw-core-capsule.webp",
@@ -126,6 +135,7 @@ const filenames = [
   "sections/fw-videos.liquid",
   "snippets/fw-arrival.liquid",
   "snippets/fw-buy-videos.liquid",
+  "snippets/fw-creator-card.liquid",
   "snippets/fw-buy.liquid",
   "snippets/fw-clinician-reviews.liquid",
   "snippets/fw-offer-voice.liquid",
