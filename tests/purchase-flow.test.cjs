@@ -33,21 +33,11 @@ test('The preview drawer shows refund coverage when empty and beside the purchas
     assert.match(markup,/30-Day Money-Back Guarantee/);
     if (monthly) {
       const footer=markup.slice(markup.indexOf('class="bag-pay"'));
-      assert.match(footer,/refund-card[\s\S]+data-preview-checkout[\s\S]+arrival-ticket[\s\S]+data-delivery[\s\S]+data-dispatch/);
+      assert.match(footer,/refund-card[\s\S]+data-preview-checkout>Checkout/);
       assert.match(markup,/\$0 · Free/);
     } else assert.match(markup,/Your cart is empty/);
   }
-  assert.match(drawer,/bag-pay[\s\S]+render 'fw-refund'[\s\S]+name="checkout"[\s\S]+render 'fw-arrival'/);
-});
-
-test('Dispatch and arrival dates are ordered and use business days across a weekend and year end', () => {
-  const fn=store.slice(store.indexOf('  function deliveryWindow('),store.indexOf('  function showDelivery()'));
-  const estimate=vm.runInNewContext(fn+'; deliveryWindow');
-  for(const when of [new Date(2026,11,6,9),new Date(2026,11,31,15),new Date(2027,0,1,9)]) {
-    const [first,last,dispatch]=estimate(when);
-    assert.ok(dispatch<first && first<last);
-    for(const day of [dispatch,first,last]) assert.ok(![0,6].includes(day.getUTCDay()));
-  }
+  assert.match(drawer,/bag-pay[\s\S]+render 'fw-refund'[\s\S]+name="checkout"/);
 });
 
 test('Action buttons acknowledge pointer and keyboard input immediately and respect reduced motion', () => {
@@ -65,7 +55,7 @@ test('Action buttons acknowledge pointer and keyboard input immediately and resp
   }
 });
 
-test('The product preview adds the chosen number of boxes at the selected plan price', () => {
+test('The product preview adds one box at the selected plan price', () => {
   for (const [plan, price] of [['monthly',69], ['once',112]]) {
     const handlers = new Map();
     const elements = new Map();
@@ -76,24 +66,37 @@ test('The product preview adds the chosen number of boxes at the selected plan p
       });
       return elements.get(selector);
     }
-    const form = {elements:{plan:{value:plan},quantity:{value:'3'}},querySelector:lookup,
+    const form = {elements:{plan:{value:plan}},querySelector:lookup,
       addEventListener(event,handler){handlers.set(event,handler)}};
     const document = {body:{dataset:{assetPath:'/assets/'}},querySelector:lookup,
       querySelectorAll:selector=>selector==='[data-preview-form]'?[form]:[],dispatchEvent(){}};
     vm.runInNewContext(read('preview/cart.js'),{document,URL,location:{href:'https://example.test/'},
       localStorage:{getItem:()=>null,setItem:(k,v)=>{saved=JSON.parse(v)}},Event:class {},CustomEvent:class {}});
-    assert.equal(lookup('[data-selected-price]').textContent,'· $'+3*price);
+    assert.equal(lookup('[data-selected-price]').textContent,'· $'+price);
     handlers.get('submit')({preventDefault(){}});
-    assert.equal(saved[plan],3);
+    assert.equal(saved[plan],1);
   }
 });
 
-test('The two purchase options precede the terms, submit button and delivery estimate', () => {
-  for (const [source, terms] of [[page, 'data-plan-note'], [read('shopify/snippets/fw-buy.liquid'), 'data-purchase-terms']]) {
-    const panel = source.slice(source.indexOf('<fieldset class="pack-panel">'));
-    const positions = ['Buy once', 'Subscribe monthly', '</fieldset>', terms, 'type="submit"', 'class="pack-ship"'].map(token => panel.indexOf(token));
-    assert.ok(positions.every((p, i) => p >= 0 && (!i || p > positions[i-1])));
-    assert.doesNotMatch(panel.split('</fieldset>')[0], /data-supply|class="purchase-quantity"/);
+test('Both product buy boxes lead with the monthly plan and omit a quantity picker and delivery estimates', () => {
+  for (const source of [page, read('shopify/snippets/fw-buy.liquid')]) {
+    const options = source.split('<fieldset class="order-options">')[1].split('</fieldset>')[0];
+    assert.match(options, /checked[\s\S]*Subscribe Monthly[\s\S]*Buy Once/);
+    assert.doesNotMatch(source, /Change quantity|class="arrival-ticket"|class="pack-ship"/);
   }
-  assert.match(page, /name="plan" value="monthly" checked/);
+  assert.doesNotMatch(drawer + read('preview/cart.js'), /Inside the box|Estimated delivery|Continue to BULT.com/);
+});
+
+test('The product media uses a real recording, named creator videos, and the store’s FrontrowMD product', () => {
+  assert.match(page, /fw-alex-note.m4a/);
+  assert.match(page, /fw-alex.jpg/);
+  assert.equal((page.match(/data-community-preview/g) || []).length, 11);
+  for (const type of ['quant','qual','sticker','gpt']) assert.ok(page.includes('presentation_type='+type+'&amp;product_id=6833'));
+  for (const tpl of ['product','product.protocol','product.fieldwork']) {
+    const section = JSON.parse(read('shopify/templates/'+tpl+'.json')).sections.protocol;
+    for (const id of section.block_order) {
+      const clip = section.blocks[id].settings;
+      assert.ok(clip.credit && readFileSync(join(__dirname,'../shopify/assets/fw-'+clip.clip+'.mp4')).length > 0);
+    }
+  }
 });

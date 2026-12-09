@@ -945,3 +945,69 @@ label:has(input:disabled) .plan-mark {opacity:.55}
  .pack-pdp .pack-press {grid-column:1;grid-row:2}.pack-pdp .thumbs {grid-column:1;grid-row:3;gap:.35rem}
  .pack-pdp .gallery-next {opacity:1;width:2.2rem}
 }
+
+/* Daily Protocol purchase area */
+.pack-pdp .product-info,.pack-pdp .reference-gallery{min-width:0}
+.pack-pdp .product-info{font-size:1rem;line-height:1.5}
+.pack-pdp .product-info h1{font:750 clamp(1.85rem,2.9vw,3rem)/1.08 Montserrat,Arial,sans-serif;letter-spacing:-.045em;margin:0 0 1rem}
+.protocol-proof,.buy-press{display:flex;align-items:center}
+.protocol-proof{gap:.75rem;color:#47413e;font:500 .85rem/1.4 Arial,sans-serif;margin:0 0 .9rem}
+.protocol-proof span+span{border-left:1px solid #c9beb6;padding-left:.75rem}
+.protocol-proof b{font-variant-numeric:tabular-nums;font-size:1rem;color:#843e23}
+.buy-press{grid-column:2;flex-direction:column;gap:.7rem;background:#f4f3f1;padding:.85rem;border-radius:6px;color:#35302e}
+.buy-press>span{font:700 .68rem/1.2 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.buy-press>div{display:flex;align-items:center;justify-content:space-evenly;gap:4%;width:100%}
+.buy-press img{max-width:27%;height:clamp(15px,1.65vw,24px);object-fit:contain;filter:grayscale(1)}
+.pack-pdp .pack-description{font:400 1rem/1.5 Montserrat,Arial,sans-serif;margin:.5rem 0}
+.pack-pdp .pack-reviews{font-size:.85rem;margin:.65rem 0 1.3rem}
+.pack-pdp .order-options{display:grid;gap:.5rem;padding:0;border:0;margin:0 0 .65rem;min-width:0}
+.pack-pdp .order-options legend{width:auto;padding:0;margin:0 0 .55rem;font:700 .94rem/1.4 Montserrat,Arial,sans-serif;text-align:left}
+.order-options legend::before,.order-options legend::after{display:none}
+.pack-pdp .order-choice{display:grid;grid-template-columns:1.1rem 1fr auto;align-items:start;gap:.65rem;padding:.9rem 1rem;border:1px solid #c8c4bf;border-radius:6px;background:#fff;color:#181716;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s}
+.pack-pdp .order-choice input{position:static;appearance:auto;opacity:1;width:1.05rem;height:1.05rem;margin:.23rem 0 0;accent-color:#924320}
+.order-choice strong,.order-choice small{display:block}
+.order-choice small{margin-top:.25em;font:400 .86rem/1.45 Arial,sans-serif;color:#4e4844}
+.pack-pdp .order-choice:has(:checked){background:#faf3ed;border-color:#934420;box-shadow:inset 3px 0 #934420}
+.order-choice:has(:focus-visible){outline:2px solid #934420;outline-offset:2px}
+.pack-pdp .protocol-purchase-actions{margin:0 0 .7rem}
+.pack-pdp .protocol-purchase-actions .action{width:100%;margin:0;min-height:48px;border-radius:5px;background:#904322;color:white}
+.pack-pdp .founder-player{margin:.75rem 0;min-width:0}
+.founder-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
+.pack-pdp .founder-wave{max-width:20%}
+.pack-pdp .buy-films,.pack-pdp .clinical{padding:1rem 0;margin:0;width:100%;min-width:0;background:white;color:#211f1d;border-radius:0;border-top:1px solid #dedad6}
+.pack-pdp .buy-films h2,.pack-pdp .clinical h2{font:700 1.1rem/1.3 Montserrat,Arial,sans-serif;letter-spacing:-.025em;text-align:left;margin:0 0 .7rem}
+.buy-films .community-head{padding:0;margin:0}
+.pack-pdp .buy-films .community-rail{display:flex;gap:.6rem;justify-content:start;width:100%;overflow-x:auto;padding:0;scroll-snap-type:x proximity}
+.pack-pdp .buy-films .community-rail article{flex:0 0 clamp(83px,22%,145px);min-width:0;scroll-snap-align:start}
+.pack-pdp .buy-films .community-clip{width:100%;height:auto;aspect-ratio:3/4;display:block;border-radius:6px;overflow:hidden}
+.buy-films article small,.clinical-disclosure,.buy-films .video-disclosure{font:400 .76rem/1.5 Arial,sans-serif;color:#5a5551}
+.buy-films article small{font-weight:700;display:block;margin-top:.33rem}
+.buy-films .video-disclosure,.clinical-disclosure{margin:.6rem 0 0}
+.clinical-head,.clinician-id{display:flex;align-items:center;gap:.7rem}
+.clinical-head{justify-content:space-between}
+.clinical-head>span{font-size:.75rem;color:#625c58}
+.clinical iframe,.clinical-library iframe{display:block;border:0;width:100%;max-width:100%}
+.clinical #iframe-frontrow-quant{min-height:48px}
+.clinical-track{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:.6rem}
+.clinical-track article{flex:0 0 88%;scroll-snap-align:start;border:1px solid #dedad6;border-radius:6px;padding:1rem;background:#faf9f7}
+.clinician-id img{border-radius:50%;object-fit:cover}
+.clinician-id strong,.clinician-id small{display:block;line-height:1.3}
+.clinician-id strong{font-size:.91rem}.clinician-id small{font-size:.76rem;color:#5d554f}
+.clinical-track blockquote{margin:.7rem 0 0;font:400 .95rem/1.5 Georgia,serif}
+.clinical>a,.clinical-library a,.purchase-detail>a{display:inline-block;color:#773b25;text-decoration:underline;text-underline-offset:3px;font-size:.85rem;padding:.5rem 0}
+.clinical-library{max-width:880px;padding:2rem max(1.2rem,3vw);margin:auto}
+.clinical-library h2{font-size:clamp(1.5rem,2.5vw,2.3rem);margin:0 0 1rem}
+.clinical-library details{border-bottom:1px solid #d3cec8}
+.clinical-library summary{padding:1rem 0;cursor:pointer;font-weight:600}
+.clinical-library #frontrow-sticker{width:min(240px,100%);height:90px}
+.clinical-library .iframe-frontrow-testimonials{min-height:380px}
+.clinical-library .iframe-frontrow-gpt{min-height:250px}
+.bag-pay form .action,.bag-pay .action{width:100%;max-width:none;margin:0;min-height:48px;display:grid;place-items:center;color:#fff;background:#904322;border-radius:5px}
+.bag-pay form{display:block;margin:0}
+.bag-pay .refund-card{margin:.65rem 0}
+.bag-pay .cart-summary{background:none;padding:0;margin:0}
+.bag-pay .cart-summary p{margin:.22rem 0}
+.bag-pay .cart-summary small,.bag-line small{font-size:.8rem}
+.bag-line .line-end{justify-content:start;gap:.55rem}
+@media(max-width:800px){.buy-press{grid-column:1;grid-row:3}.pack-pdp .thumbs{grid-row:2}.pack-pdp .product-info h1{font-size:1.9rem}.pack-pdp .founder-wave{display:none}}
+@media(prefers-reduced-motion:no-preference){.protocol-proof span{animation:proof-rise .4s ease-out both}.protocol-proof span+span{animation-delay:.1s}.order-choice input:checked{animation:proof-rise .18s ease-out}@keyframes proof-rise{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}}

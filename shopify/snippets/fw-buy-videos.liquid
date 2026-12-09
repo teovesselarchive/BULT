@@ -1,0 +1,29 @@
+{% capture cards %}
+  {% for block in section.blocks %}
+    {% unless block.type == 'creator' %}{% continue %}{% endunless %}
+    {% assign video = block.settings.video %}
+    {% assign clip = block.settings.clip %}
+    {% if video == blank and clip == 'none' %}{% continue %}{% endif %}
+    {% assign title = block.settings.title | default: 'Creator video' %}
+    {% if video != blank %}
+      {% assign source = video.sources | where: 'format', 'mp4' | sort: 'height' | first %}
+      {% assign url = source.url %}
+      {% assign poster = video.preview_image | image_url: width: 520 %}
+    {% else %}
+      {% assign url = clip | prepend: 'fw-' | append: '.mp4' | asset_url %}
+      {% assign poster = clip | prepend: 'fw-' | append: '.jpg' | asset_url %}
+    {% endif %}
+    {% if url == blank %}{% continue %}{% endif %}
+    <article {{ block.shopify_attributes }}>
+      <button type="button" class="community-clip" data-film="{{ url | escape }}" data-title="{{ title | escape }}" aria-label="Watch {{ title | escape }} with sound">
+        <video data-community-preview muted loop playsinline preload="none" poster="{{ poster | escape }}" aria-hidden="true"></video>
+      </button>
+      {% if block.settings.credit != blank %}<small>{{ block.settings.credit | escape }}</small>{% endif %}
+      {% if block.settings.transcript != blank %}<details><summary>Transcript</summary><p>{{ block.settings.transcript | escape | newline_to_br }}</p></details>{% endif %}
+    </article>
+  {% endfor %}
+{% endcapture %}
+{% assign visible_cards = cards | strip %}
+{% if visible_cards != blank %}
+<section class="community buy-films" id="field-films" aria-labelledby="community-title"><div class="community-head"><h2 id="community-title">BULT in the Wild</h2></div><div class="community-rail">{{ cards }}</div><p class="video-disclosure">Some creators received product or compensation. Individual results vary.</p></section>
+{% endif %}

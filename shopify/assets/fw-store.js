@@ -71,19 +71,22 @@
   scheduleAnnouncements();
   const railState = new WeakMap();
   function holdRail(event) {
-    const rail = event.target.closest('.community-rail');
+    const rail = event.target.closest('.community-rail, .clinical-track');
     if (rail) railState.set(rail,{until:Date.now()+9000, left:false});
   }
   for (const event of ['pointerdown','wheel','touchmove','keydown']) document.addEventListener(event,holdRail,{passive:true});
   window.setInterval(()=>{
     if (motion.matches || document.hidden || $('dialog[open]')) return;
-    for (const rail of $$('.community-rail')) {
+    for (const rail of $$('.community-rail, .clinical-track')) {
       const first=rail.firstElementChild;
       const limit=rail.scrollWidth-rail.clientWidth;
       const state=railState.get(rail)||{until:0,left:false};
       if (!first || limit<3 || state.until>Date.now() || rail.contains(document.activeElement)) continue;
       if (window.matchMedia('(hover: hover)').matches && rail.matches(':hover')) continue;
-      if (![...rail.querySelectorAll('video')].some(v=>previews.get(v))) continue;
+      if (rail.classList.contains('clinical-track')) {
+        const rect = rail.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top >= innerHeight) continue;
+      } else if (![...rail.querySelectorAll('video')].some(v=>previews.get(v))) continue;
       const pos=rail.scrollLeft;
       if (pos>=limit-2) state.left=true;
       if (pos<=2) state.left=false;
@@ -215,23 +218,6 @@
     }
     select(options[0]);
   }
-  for (const counter of $$('.box-count')) {
-    const input = counter.querySelector('input');
-    function updateButtons() {
-      counter.querySelector('[data-box-step="-1"]').disabled = Number(input.value) <= Number(input.min);
-      counter.querySelector('[data-box-step="1"]').disabled = !!input.max && Number(input.value) >= Number(input.max);
-    }
-    counter.addEventListener('click', event => {
-      const button = event.target.closest('[data-box-step]');
-      if (!button) return;
-      if (Number(button.dataset.boxStep) > 0) input.stepUp();
-      else input.stepDown();
-      input.dispatchEvent(new Event('input', { bubbles:true }));
-      input.dispatchEvent(new Event('change', { bubbles:true }));
-    });
-    input.addEventListener('input', updateButtons);
-    updateButtons();
-  }
   function openIngredient(hash = window.location.hash) {
     const id = hash.slice(1);
     if (!id.startsWith('facts-')) return;
@@ -244,48 +230,10 @@
     const link = event.target.closest('a[href^="#facts-"]');
     if (link) openIngredient(link.hash);
   });
-  // Standard ground estimate for the contiguous US. Advance weekdays using calendar dates, independent of DST.
-  function deliveryWindow(now = new Date()) {
-    const date = new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
-    const afterCutoff = now.getHours() >= 12;
-    function businessDay(d) {
-      const day=d.getUTCDay(), month=d.getUTCMonth()+1, n=d.getUTCDate();
-      if (day===0 || day===6) return false;
-      // Common US shipping holidays and their observed weekdays.
-      const stamp=d.getTime(), year=d.getUTCFullYear();
-      for (const [y,m,k] of [[year,1,1],[year+1,1,1],[year,6,19],[year,7,4],[year,11,11],[year,12,25]]) {
-        const actual=new Date(Date.UTC(y,m-1,k));
-        const observed=actual.getUTCDate()+(actual.getUTCDay()===6?-1:actual.getUTCDay()===0?1:0);
-        if (stamp===Date.UTC(y,m-1,observed)) return false;
-      }
-      return !(day===1 && (([1,2].includes(month) && n>=15 && n<=21) || (month===5 && n>=25) || (month===9 && n<=7) || (month===10 && n>=8 && n<=14)) || month===11 && day===4 && n>=22 && n<=28);
-    }
-    function advance(d,count) {
-      const next=new Date(d);
-      while(count>0) {next.setUTCDate(next.getUTCDate()+1);if(businessDay(next)) count--}
-      return next;
-    }
-    const start=afterCutoff || !businessDay(date) ? advance(date,1) : date;
-    const ship=advance(start,1);
-    return [advance(ship,3),advance(ship,7),ship];
-  }
-  function showDelivery() {
-    const displays=$$('[data-delivery]');
-    if (!displays.length) return;
-    const [start,end,ship]=deliveryWindow();
-    const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',...(start.getUTCFullYear()!==end.getUTCFullYear()?{year:'numeric'}:{})});
-    const text=fmt.formatRange ? fmt.formatRange(start,end) : fmt.format(start)+' – '+fmt.format(end);
-    for (const el of displays) el.textContent=text;
-    const dispatch = new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric'}).format(ship);
-    for (const el of $$('[data-dispatch]')) el.textContent = dispatch;
-  }
-
-  document.addEventListener('cart:rendered',showDelivery);
-  showDelivery();
   const shopBag = $('#shop-bag');
   if (shopBag) {
     let busy = false;
-    const open = () => {showDelivery();if (!shopBag.open) shopBag.showModal();updatePreviews()};
+    const open = () => {if (!shopBag.open) shopBag.showModal();updatePreviews()};
     shopBag.addEventListener('close', updatePreviews);
     function renderCart(markup) {
       if (!markup) throw Error('Missing cart section');

@@ -16,7 +16,7 @@
         {% assign plan_savings = plan_savings | plus: savings %}
       {% endif %}
     {% endfor %}
-    <div class="bag-scroll"><blockquote class="cart-proof">“One pouch in the morning and I’m done.” <cite>— Ethan R., BULT customer</cite></blockquote><p class="cart-banner">{% if free_shipping %}✓ &nbsp; Free subscriber shipping{% else %}Subscribers get free shipping on every order{% endif %}</p>
+    <div class="bag-scroll">
     {% assign excluded = settings.restricted_selling_plan_ids | default: '' | remove: ' ' | prepend: ',' | append: ',' %}
     {% assign protocol = settings.fw_protocol_product | default: all_products['protocol'] %}
     {% for item in cart.items %}
@@ -31,8 +31,8 @@
         {% if item.image %}{{ item.image | image_url: width: 180 | image_tag: loading: 'lazy' }}{% endif %}
         <div><b>{{ item.product.title | escape }}</b>
           {% unless item.product.has_only_default_variant %}<small>{{ item.variant.title | escape }}</small>{% endunless %}
-          {% if item.product.id == protocol.id %}<details class="cart-contents"><summary>Inside the box</summary><p>30 pouches. Each contains two Core capsules, three Vitality capsules and two Omega softgels.</p></details>{% endif %}
-          <div class="quantity"><button data-key="{{ item.key | escape }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Remove one box">−</button><span>{{ item.quantity }}</span><button data-key="{{ item.key | escape }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Add one box">+</button></div>
+          <small>{{ item.quantity }} × {% if item.product.id == protocol.id %}30 daily packs{% else %}{{ item.final_price | money }}{% endif %}</small>
+
         </div><div class="line-end"><button data-key="{{ item.key | escape }}" data-qty="0" aria-label="Remove {{ item.title | escape }}">Remove</button><b>{{ item.final_line_price | money }}</b></div>
         {% if item.selling_plan_allocation %}
           {% assign active_id = item.selling_plan_allocation.selling_plan.id | append: '' %}
@@ -52,16 +52,15 @@
       </div>
     {% endfor %}
 
-    {% unless free_shipping %}<details class="cart-extra"><summary>Estimate one-time shipping</summary><form data-rate-form><label>U.S. state<select name="state" required><option value="">Choose state</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></label><label>ZIP code<input name="zip" required pattern="[0-9]{5}(-[0-9]{4})?" autocomplete="shipping postal-code" inputmode="numeric"></label><button type="submit">Get rate</button></form><p role="status" data-rate-result></p></details>{% endunless %}<details class="cart-extra"><summary>Have a discount code?</summary><form data-discount-form><label>Discount code<input type="text" name="code" maxlength="100" required></label><button type="submit">Apply</button></form></details><div class="cart-summary">
-      {% if plan_savings > 0 %}<p><span>Less than buying these boxes once</span><b>−{{ plan_savings | money }}</b></p>{% endif %}
+    {% unless free_shipping %}<details class="cart-extra"><summary>Estimate one-time shipping</summary><form data-rate-form><label>U.S. state<select name="state" required><option value="">Choose state</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></label><label>ZIP code<input name="zip" required pattern="[0-9]{5}(-[0-9]{4})?" autocomplete="shipping postal-code" inputmode="numeric"></label><button type="submit">Get rate</button></form><p role="status" data-rate-result></p></details>{% endunless %}<details class="cart-extra"><summary>Have a discount code?</summary><form data-discount-form><label>Discount code<input type="text" name="code" maxlength="100" required></label><button type="submit">Apply</button></form></details></div><div class="bag-pay"><div class="cart-summary">
+      {% if plan_savings > 0 %}<p><span>Monthly plan savings today</span><b>−{{ plan_savings | money }}</b></p>{% endif %}
       {% if cart.total_discount > 0 %}{% for application in cart.cart_level_discount_applications %}{% if application.type == "discount_code" %}<small data-applied-code="{{ application.title | escape }}">{{ application.title | escape }}</small>{% endif %}{% endfor %}<p><span>Discounts</span><b>−{{ cart.total_discount | money }}</b></p>{% endif %}
       <p><span>Shipping</span><b>{% if free_shipping %}$0 · Free{% else %}Based on destination{% endif %}</b></p>
       <p class="bag-total"><b>Subtotal today</b><b>{{ cart.total_price | money_with_currency }}</b></p>
-    </div></div>
-    <div class="bag-pay">
+    </div>
       {% render 'fw-refund' %}
-      <form action="{{ routes.cart_url }}" method="post"><a href="{{ routes.cart_url }}">View cart</a><button type="submit" name="checkout" class="action">Checkout →</button></form>
-      {% render 'fw-arrival' %}
+      <form action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="action">Checkout</button></form>
+
     </div>
   {% endif %}
 </div><p data-cart-error role="status"></p>

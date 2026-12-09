@@ -3,46 +3,109 @@
   "sections": {
     "protocol": {
       "type": "fw-protocol",
-      "settings": {}
-    },
-    "videos": {
-      "type": "fw-videos",
       "settings": {},
       "blocks": {
-        "creator_1": {
-          "type": "creator",
-          "settings": {
-            "clip": "creator-1",
-            "title": "From bottles to daily packs"
-          }
-        },
-        "creator_2": {
+        "ulisses_p": {
           "type": "creator",
           "settings": {
             "clip": "creator-2",
-            "title": "Inside the BULT box"
+            "title": "Ulisses P.",
+            "credit": "Ulisses P."
           }
         },
-        "creator_3": {
+        "john_v": {
+          "type": "creator",
+          "settings": {
+            "clip": "creator-1",
+            "title": "John V.",
+            "credit": "John V."
+          }
+        },
+        "pierson_h": {
+          "type": "creator",
+          "settings": {
+            "clip": "pierson-h",
+            "title": "Pierson H.",
+            "credit": "Pierson H."
+          }
+        },
+        "brandon_h": {
           "type": "creator",
           "settings": {
             "clip": "creator-3",
-            "title": "Reading the label"
+            "title": "Brandon H.",
+            "credit": "Brandon H."
           }
         },
-        "creator_4": {
+        "mike_d": {
+          "type": "creator",
+          "settings": {
+            "clip": "mike-d",
+            "title": "Mike D.",
+            "credit": "Mike D."
+          }
+        },
+        "jim_m": {
           "type": "creator",
           "settings": {
             "clip": "creator-4",
-            "title": "Clearing the vitamin shelf"
+            "title": "Jim M.",
+            "credit": "Jim M."
+          }
+        },
+        "feliche_r": {
+          "type": "creator",
+          "settings": {
+            "clip": "feliche-r",
+            "title": "Feliche R.",
+            "credit": "Feliche R."
+          }
+        },
+        "jordan_b": {
+          "type": "creator",
+          "settings": {
+            "clip": "jordan-b",
+            "title": "Jordan B.",
+            "credit": "Jordan B."
+          }
+        },
+        "justin_b": {
+          "type": "creator",
+          "settings": {
+            "clip": "justin-b",
+            "title": "Justin B.",
+            "credit": "Justin B."
+          }
+        },
+        "roudolph_c": {
+          "type": "creator",
+          "settings": {
+            "clip": "roudolph-c",
+            "title": "Roudolph C.",
+            "credit": "Roudolph C."
+          }
+        },
+        "jeremy_b": {
+          "type": "creator",
+          "settings": {
+            "clip": "jeremy-b",
+            "title": "Jeremy B.",
+            "credit": "Jeremy B."
           }
         }
       },
       "block_order": [
-        "creator_1",
-        "creator_2",
-        "creator_3",
-        "creator_4"
+        "ulisses_p",
+        "john_v",
+        "pierson_h",
+        "brandon_h",
+        "mike_d",
+        "jim_m",
+        "feliche_r",
+        "jordan_b",
+        "justin_b",
+        "roudolph_c",
+        "jeremy_b"
       ]
     },
     "comparison": {
@@ -98,7 +161,6 @@
   },
   "order": [
     "protocol",
-    "videos",
     "ingredients",
     "comparison",
     "routine",
