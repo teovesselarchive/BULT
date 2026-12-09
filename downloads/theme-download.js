@@ -124,6 +124,7 @@ const filenames = [
   "assets/fw-roudolph-c.jpg",
   "assets/fw-roudolph-c.mp4",
   "assets/fw-store.css",
+  "assets/product-page.css",
   "assets/fw-store.js",
   "assets/fw-trail.webp",
   "assets/fw-training-pouch.webp",
