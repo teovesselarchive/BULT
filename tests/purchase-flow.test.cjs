@@ -9,15 +9,12 @@ const ingredients = read('shopify/sections/fw-ingredients.liquid');
 const drawer = read('shopify/sections/fw-cart-drawer.liquid');
 const store = read('shopify/assets/fw-store.js');
 
-test('Each formula shows three illustrated ingredients before its full ingredient list', () => {
+test('Six illustrated ingredients lead to one complete three-formula list', () => {
   for (const source of [page, ingredients]) {
-    for (const name of ['core', 'vitality', 'omega']) {
-      const card = source.split('id="facts-' + name + '"')[1].split('</article>')[0];
-      assert.equal((card.match(/class="atlas-specimen"/g) || []).length, 3);
-      assert.equal((card.split('<details')[0].match(/<img /g) || []).length, 3);
-      assert.doesNotMatch(card, /capsule-count|sf-sheet|Supplement Facts/);
-      assert.ok(card.includes('Other ingredients'));
-    }
+    assert.equal((source.match(/type="button" data-feature /g) || []).length, 6);
+    const list=source.split('Full ingredient list</summary>')[1].split('</details>')[0];
+    for (const name of ['core','vitality','omega']) assert.ok(list.includes('id="facts-'+name+'"'));
+    assert.match(list,/Other ingredients/);
   }
 });
 
@@ -67,7 +64,7 @@ test('The product preview adds one box at the selected plan price', () => {
       });
       return elements.get(selector);
     }
-    const form = {elements:{plan:{value:plan}},querySelector:lookup,
+    const form = {elements:{selling_plan:{value:plan === 'monthly' ? '2306146460' : ''}},querySelector:lookup,
       addEventListener(event,handler){handlers.set(event,handler)}};
     const document = {body:{dataset:{assetPath:'/assets/'}},querySelector:lookup,
       querySelectorAll:selector=>selector==='[data-preview-form]'?[form]:[],dispatchEvent(){}};
@@ -79,10 +76,11 @@ test('The product preview adds one box at the selected plan price', () => {
   }
 });
 
-test('Both product buy boxes lead with the monthly plan and omit a quantity picker and delivery estimates', () => {
+test('Both product buy boxes lead with Buy Once and show an estimated delivery time', () => {
   for (const source of [page, read('shopify/snippets/fw-buy.liquid')]) {
     const options = source.split('<fieldset class="order-options">')[1].split('</fieldset>')[0];
-    assert.match(options, /checked[\s\S]*Subscribe Monthly[\s\S]*Buy Once/);
+    assert.match(options, /checked[\s\S]*Buy Once[\s\S]*Subscribe Monthly/);
+    assert.match(source,/Est. delivery in 3–5 business days/);
     assert.doesNotMatch(source, /Change quantity|class="arrival-ticket"|class="pack-ship"/);
   }
   assert.doesNotMatch(drawer + read('preview/cart.js'), /Inside the box|Estimated delivery|Continue to BULT.com/);
@@ -90,7 +88,7 @@ test('Both product buy boxes lead with the monthly plan and omit a quantity pick
 
 test('The product media uses a real recording, named creator videos, and the store’s FrontrowMD product', () => {
   assert.match(page, /fw-alex-note.m4a/);
-  assert.match(page, /fw-alex.jpg/);
+  assert.doesNotMatch(page, /class="founder-avatar"/);
   assert.equal(new Set([...page.matchAll(/data-stream="(https:[^"]+\/iframe)"/g)].map(match => match[1])).size, 11);
   assert.ok(page.includes('presentation_type=quant&amp;product_id=6833'));
   assert.doesNotMatch(page, /More clinician evaluations|Read the full reviews|clinical-library/);
@@ -115,11 +113,22 @@ test('Trust badges are static and the advisor profiles are immediately visible',
   }
 });
 
-test('The bottle comparison uses the unrounded mean of the two 30-serving baskets', () => {
-  const baskets = [[[39.99,45],[21.99,60],[27.99,90]], [[69.99,90],[39.99,120],[52.99,180]]];
-  const totals = baskets.map(basket => basket.reduce((sum,[price,servings]) => sum + price * 30 / servings, 0));
+test('The daily routine shows packet counts and omits the competing bottle basket', () => {
   for (const source of [page,read('shopify/sections/fw-comparison.liquid')]) {
-    for (const total of [...totals,(totals[0]+totals[1])/2]) assert.ok(source.includes(total.toLocaleString('en-US',{style:'currency',currency:'USD'})));
-    assert.match(source,/does not establish a market average/);
+    assert.match(source,/30<\/dt><dd>Daily packets per box/);
+    assert.equal((source.match(/type="button" data-routine-image=/g)||[]).length,3);
+    assert.doesNotMatch(source,/NOW Foods|cost-price/);
   }
+});
+
+test('The English product page has working section links and a native purchase fallback', () => {
+  assert.match(page, /<html lang="en">/);
+  assert.doesNotMatch(page, /fw-wordmark\.webp|class="product-wordmark"/);
+  for (const link of page.matchAll(/href="#([^"]+)"/g)) assert.ok(page.includes('id="'+link[1]+'"'), link[1]);
+  const form = page.split('<form data-preview-form')[1].split('</form>')[0];
+  assert.match(form, /method="post" action="https:\/\/bult\.com\/cart\/add"/);
+  assert.match(form, /name="id" value="45449265348764"/);
+  assert.match(form, /name="selling_plan" value="" checked/);
+  assert.match(form, /name="selling_plan" value="2306146460"/);
+  assert.match(form, /name="return_to" value="\/cart"/);
 });
