@@ -1258,3 +1258,14 @@ label:has(input:disabled) .plan-mark {opacity:.55}
 .protocol-numbers dl,.nutrient-context dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.2rem;margin:1.4rem 0}.protocol-numbers dl>div {border-top:1px solid #88684f;padding:.65rem 0}.protocol-numbers dt,.nutrient-context dt {font:720 clamp(2rem,3.4vw,3.1rem)/1.12 var(--display);letter-spacing:-.055em}.protocol-numbers dd,.nutrient-context dd {margin:.3rem 0 0;font-size:.9rem}.protocol-numbers a {display:inline-block;background:#e9d6c8;color:#311f16;padding:.7rem 1rem;border-radius:.2rem;font-weight:650;font-size:.88rem;text-decoration:none}
 .nutrient-context {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem 4rem;align-items:center}.nutrient-context dl {margin:0}.nutrient-context dt {color:#824929}.nutrient-context dl>div{border-top:2px solid #cea98c;padding-top:.6rem}.nutrient-context p {margin:.6rem 0}.nutrient-context .context-source {grid-column:1/-1;font-size:.76rem;color:#60574f}
 @media(max-width:720px){.packet-ingredients,.routine-body,.protocol-numbers,.nutrient-context {grid-template-columns:1fr}.packet-ingredients {display:flex;flex-direction:column}.feature-options,.feature-panel {width:100%}.feature-panel {order:2}.feature-options .test-note{margin-bottom:0}.feature-image{aspect-ratio:1.8}.feature-caption {margin-top:-1.6rem}.protocol-numbers>img {max-height:240px}.routine-title{text-align:left}.routine-title p{margin-left:0}.routine-body>img {grid-row:1;aspect-ratio:1.7}.protocol-numbers {gap:1rem}.protocol-numbers dl{margin:1rem 0}.feature-grid button{gap:.4rem}.nutrient-context{gap:.65rem}}
+
+/* On product pages the merchant's theme supplies the brand masthead. */
+.daily-product-page .head-inner nav.packet-section-nav {display:flex;position:static;align-items:center;gap:clamp(.8rem,2vw,2rem);margin:0}
+.packet-section-nav a {display:inline-flex;align-items:center;min-height:44px;font:600 .9rem/1.3 var(--display);color:#332a23;text-decoration:none}
+.packet-section-nav a:hover,.packet-section-nav a:focus-visible {text-decoration:underline;text-underline-offset:.24em}
+.packet-full [id] {scroll-margin-top:5.5rem}
+@media(max-width:620px){
+  .daily-product-page .head-inner nav.packet-section-nav {gap:.7rem;margin-right:4.4rem}
+  .packet-section-nav a {font-size:.78rem}
+  .packet-section-nav a:nth-child(n+3) {display:none}
+}

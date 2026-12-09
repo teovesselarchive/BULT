@@ -64,7 +64,7 @@ test('The product preview adds one box at the selected plan price', () => {
       });
       return elements.get(selector);
     }
-    const form = {elements:{plan:{value:plan}},querySelector:lookup,
+    const form = {elements:{selling_plan:{value:plan === 'monthly' ? '2306146460' : ''}},querySelector:lookup,
       addEventListener(event,handler){handlers.set(event,handler)}};
     const document = {body:{dataset:{assetPath:'/assets/'}},querySelector:lookup,
       querySelectorAll:selector=>selector==='[data-preview-form]'?[form]:[],dispatchEvent(){}};
@@ -119,4 +119,16 @@ test('The daily routine shows packet counts and omits the competing bottle baske
     assert.equal((source.match(/type="button" data-routine-image=/g)||[]).length,3);
     assert.doesNotMatch(source,/NOW Foods|cost-price/);
   }
+});
+
+test('The English product page has working section links and a native purchase fallback', () => {
+  assert.match(page, /<html lang="en">/);
+  assert.doesNotMatch(page, /fw-wordmark\.webp|class="product-wordmark"/);
+  for (const link of page.matchAll(/href="#([^"]+)"/g)) assert.ok(page.includes('id="'+link[1]+'"'), link[1]);
+  const form = page.split('<form data-preview-form')[1].split('</form>')[0];
+  assert.match(form, /method="post" action="https:\/\/bult\.com\/cart\/add"/);
+  assert.match(form, /name="id" value="45449265348764"/);
+  assert.match(form, /name="selling_plan" value="" checked/);
+  assert.match(form, /name="selling_plan" value="2306146460"/);
+  assert.match(form, /name="return_to" value="\/cart"/);
 });

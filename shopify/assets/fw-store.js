@@ -237,7 +237,13 @@
     const id = hash.slice(1);
     if (!id.startsWith('facts-')) return;
     const section = document.getElementById(id);
-    if (section instanceof HTMLDetailsElement) {section.closest('.pouch-fold').open=true;section.open=true;}
+    if (!section) return;
+    let ancestor = section.closest('details');
+    while (ancestor) {
+      ancestor.open = true;
+      ancestor = ancestor.parentElement?.closest('details');
+    }
+    section.scrollIntoView({block:'start'});
   }
   openIngredient();
   window.addEventListener('hashchange', () => openIngredient());
