@@ -1,17 +1,26 @@
-<section id="compare" class="protocol-routine packet-life" aria-labelledby="routine">
-<div class="routine-body">
-  <div><h2 id="routine">A month of packets.<br>One daily routine.</h2>
-  <p class="routine-lede">One box holds 30 individually sealed servings. Here’s how they fit into your day.</p>
-  <ol>
-    <li><button type="button" data-routine-image="{{ 'fw-protocol-morning.webp' | asset_url }}" data-alt="A hand takes a packet from the BULT dispenser" aria-pressed="true"><b>At home</b></button><p>Pull one packet from the dispenser. The whole serving is already sorted.</p></li>
-    <li><button type="button" data-routine-image="{{ 'fw-protocol-travel.webp' | asset_url }}" data-alt="BULT daily packets ready for travel" aria-pressed="false"><b>On the road</b></button><p>A weekend away? Pack two packets and leave the box on the shelf.</p></li>
-    <li><button type="button" data-routine-image="{{ 'fw-protocol-kitchen.webp' | asset_url }}" data-alt="The BULT dispenser in a kitchen" aria-pressed="false"><b>At refill time</b></button><p>All three formulas refill together. Monthly subscribers get a reminder before the next box ships.</p></li>
-  </ol></div>
-  <img data-routine-photo src="{{ 'fw-protocol-morning.webp' | asset_url }}" alt="A hand takes a packet from the BULT dispenser" width="820" height="700" loading="lazy">
-</div></section>
+<section id="routine" class="journey-band journey-light" aria-labelledby="routine-title">
+  <div class="journey-inner">
+    <div class="journey-split">
+  <figure class="journey-photo">{% if section.settings.routine_photo != blank %}
+    {{ section.settings.routine_photo | image_url: width: 1100 | image_tag: loading: 'lazy', alt: 'A hand pulls a packet from the BULT dispenser' }}
+    {% else %}<img src="{{ 'fw-protocol-morning.webp' | asset_url }}" alt="A hand pulls a packet from the BULT dispenser" width="800" height="800" loading="lazy" decoding="async">{% endif %}</figure>
+  <div><h2 id="routine-title">A daily routine that travels.</h2>
+  <ol class="journey-steps"><li><strong>Open one pouch.</strong><span>Take the daily serving with a meal and water. Breakfast works if it fits your day.</span></li>
+    <li><strong>Pair it with something you already do.</strong><span>Keep the box where you’ll see it and take it with the same meal.</span></li>
+    <li><strong>Take the days you need.</strong><span>Pack a sealed pouch for each day away.</span></li></ol>
+  </div>
+</div>
+  </div>
+</section>
 {% schema %}
 {
-  "name": "Daily packet routine",
-  "settings": []
+  "name": "BULT daily routine",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "routine_photo",
+      "label": "Routine photo"
+    }
+  ]
 }
 {% endschema %}

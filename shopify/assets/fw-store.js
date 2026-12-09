@@ -119,6 +119,7 @@
   });
 
   const sticky=$('[data-sticky]');
+  const closingAdd=$('[data-journey-add]');
   if(sticky) {
     let scheduled=false;
     function currentForm() {
@@ -132,13 +133,25 @@
       const rect=submit?.getBoundingClientRect();
       const hero=$('.reference-hero');
       const heroVisible=hero?.getClientRects().length && hero.getBoundingClientRect().bottom>100;
-      sticky.hidden=!selected || !submit || submit.disabled || !!$('dialog[open]') || !!heroVisible || (rect.top<innerHeight && rect.bottom>0);
-      if(sticky.hidden) return;
-      const monthly=selected.name==='selling_plan'?!!selected.value:selected.value==='monthly';
-      const text=submit.querySelector('[data-selected-price],[data-button-price]')?.textContent.trim();
-      const planTerms=selected.closest('label')?.querySelector('[data-sticky-terms], .brw-choice small, input + span small')?.textContent;
-      sticky.querySelector('[data-sticky-plan]').textContent=monthly?(planTerms||'Monthly delivery · Free shipping'):'One-time purchase';
-      sticky.querySelector('[data-sticky-add] span').textContent=text || (selected.dataset.price ? '· '+selected.dataset.price : '');
+      const canOrder = !!selected && !!submit && !submit.disabled;
+      const monthly = selected?.name === 'selling_plan' ? !!selected.value : selected?.value === 'monthly';
+      const text = submit?.querySelector('[data-selected-price],[data-button-price]')?.textContent.trim();
+      const price = text || (selected?.dataset.price ? '· '+selected.dataset.price : '');
+      const planTerms = selected?.closest('label')?.querySelector('[data-sticky-terms], .brw-choice small, input + span small')?.textContent;
+      const summary = monthly ? (planTerms || 'Monthly delivery · Free shipping') : 'One-time purchase';
+      if (closingAdd) {
+        closingAdd.querySelector('[data-journey-label]').textContent = canOrder ? 'Add to Cart' : 'See purchase options';
+        closingAdd.querySelector('[data-journey-price]').textContent = canOrder ? price : '';
+        const selection = $('[data-journey-selection]');
+        selection.hidden = !canOrder;
+        selection.textContent = canOrder ? summary : '';
+      }
+      const nearFooter = !!closingAdd && $('[id="ready"]').getBoundingClientRect().top < innerHeight;
+      sticky.hidden = !canOrder || !!$('dialog[open]') || !!heroVisible || nearFooter ||
+        (closingAdd ? rect.bottom > 0 : rect.top < innerHeight && rect.bottom > 0);
+      if (sticky.hidden) return;
+      sticky.querySelector('[data-sticky-plan]').textContent = summary;
+      sticky.querySelector('[data-sticky-add] span').textContent = price;
     }
     function scheduleSticky(){if(!scheduled){scheduled=true;requestAnimationFrame(refreshSticky)}}
     for(const name of ['scroll','resize','hashchange','pageshow']) window.addEventListener(name,scheduleSticky,{passive:true});
@@ -152,6 +165,14 @@
         form.scrollIntoView({block:'center',behavior:motion.matches?'instant':'smooth'});
         form.querySelector('input:checked')?.focus({preventScroll:true});
       }
+    });
+    closingAdd?.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const form = currentForm();
+      const submit = form?.querySelector('[type=submit]');
+      if (!submit || submit.disabled) return;
+      event.preventDefault();
+      form.requestSubmit(submit);
     });
     scheduleSticky();
   }
@@ -559,13 +580,42 @@ document.addEventListener('shopify:section:load', event => {
   event.target.querySelectorAll('.clinical').forEach(setUpClinicianReviews);
 });
 
-document.addEventListener('click', event => {
-  const step = event.target.closest('[data-routine-image]');
-  if (step) {
-    const section = step.closest('.protocol-routine');
-    const photo = section.querySelector('[data-routine-photo]');
-    photo.src = step.dataset.routineImage;
-    photo.alt = step.dataset.alt;
-    section.querySelectorAll('[data-routine-image]').forEach(button => button.setAttribute('aria-pressed', String(button === step)));
+function connectJourney(root) {
+  const choice = root.querySelector('[data-comparison-choice]');
+  if (choice && !choice.closest('section').dataset.comparisonActive) {
+    const table = choice.closest('section');
+    const change = () => {table.dataset.comparisonActive = choice.value;};
+    change();
+    choice.addEventListener('change', change);
   }
+  if (!window.IntersectionObserver) return;
+  for (const band of root.querySelectorAll('[data-journey-section]')) {
+    if (band.dataset.journeyObserved) continue;
+    band.dataset.journeyObserved = 'true';
+    journeyObserver.observe(band);
+  }
+}
+
+function publishJourneyEvent(name, detail) {
+  document.dispatchEvent(new CustomEvent(name, {detail}));
+  const shopify = window.Shopify;
+  if (shopify?.customerPrivacy?.analyticsProcessingAllowed?.()) shopify.analytics?.publish?.(name, detail);
+}
+
+const journeyObserver = window.IntersectionObserver && new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    journeyObserver.unobserve(entry.target);
+    publishJourneyEvent('bult_section_view', {section: entry.target.dataset.journeySection});
+  }
+}, {rootMargin: '0px 0px -20% 0px'});
+
+connectJourney(document);
+document.addEventListener('shopify:section:load', event => connectJourney(event.target));
+document.addEventListener('shopify:section:unload', event => {
+  event.target.querySelectorAll('[data-journey-section]').forEach(band => journeyObserver?.unobserve(band));
+});
+document.addEventListener('click', event => {
+  const action = event.target.closest('[data-journey-add], .daily-product-page [data-sticky-add]');
+  if (action) publishJourneyEvent('bult_purchase_cta', {placement: action.hasAttribute('data-journey-add') ? 'closing' : 'sticky'});
 });
