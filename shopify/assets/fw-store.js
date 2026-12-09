@@ -510,11 +510,9 @@ function setUpClinicianReviews(section) {
   const cards = [...section.querySelectorAll('.clinical-track article')];
   if (cards.length < 2) return;
   const controls = section.querySelector('.review-controls');
-  const pauseButton = controls.querySelector('[data-review-pause]');
   const counter = controls.querySelector('[data-review-position]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
-  let paused = motion.matches;
   let timer;
   function display(index) {
     current = (index + cards.length) % cards.length;
@@ -526,26 +524,21 @@ function setUpClinicianReviews(section) {
   }
   function schedule() {
     clearTimeout(timer);
-    if (!section.isConnected || paused || document.hidden || section.matches(':focus-within') ||
+    if (!section.isConnected || motion.matches || document.hidden || section.matches(':focus-within') ||
         (matchMedia('(hover: hover)').matches && section.matches(':hover'))) return;
-    timer = setTimeout(() => { display(current + 1); schedule(); }, 6000);
-  }
-  function updatePause() {
-    pauseButton.textContent = paused ? 'Play' : 'Pause';
-    pauseButton.setAttribute('aria-label', paused ? 'Play review rotation' : 'Pause review rotation');
-    schedule();
+    timer = setTimeout(() => { display(current + 1); schedule(); }, 3500);
   }
   controls.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    if (button === pauseButton) { paused = !paused; updatePause(); }
-    else { display(current + Number(button.dataset.step)); schedule(); }
+    display(current + Number(button.dataset.step));
+    schedule();
   });
   const listeners = new AbortController();
   const options = {signal: listeners.signal};
   for (const event of ['pointerenter', 'pointerleave', 'focusin']) section.addEventListener(event, schedule);
   section.addEventListener('focusout', () => requestAnimationFrame(schedule));
-  motion.addEventListener('change', () => { paused = motion.matches; updatePause(); }, options);
+  motion.addEventListener('change', schedule, options);
   document.addEventListener('visibilitychange', schedule, options);
   document.addEventListener('shopify:section:unload', event => {
     if (event.target.contains(section)) { clearTimeout(timer); listeners.abort(); }
@@ -553,9 +546,35 @@ function setUpClinicianReviews(section) {
   section.dataset.rotationReady = 'true';
   controls.hidden = false;
   display(0);
-  updatePause();
+  schedule();
 }
 document.querySelectorAll('.clinical').forEach(setUpClinicianReviews);
 document.addEventListener('shopify:section:load', event => {
   event.target.querySelectorAll('.clinical').forEach(setUpClinicianReviews);
+});
+
+document.addEventListener('click', event => {
+  const feature = event.target.closest('[data-feature]');
+  if (feature) {
+    const section = feature.closest('.packet-ingredients');
+    const caption = section.querySelector('.feature-caption');
+    const photo = section.querySelector('.feature-image img');
+    const name = feature.querySelector('b').textContent;
+    photo.src = feature.querySelector('img').src;
+    photo.alt = 'Ingredient illustration: ' + name;
+    caption.querySelector('[data-name]').textContent = name;
+    caption.querySelector('[data-dose]').textContent = feature.querySelector('small').textContent;
+    for (const field of ['form', 'role', 'copy']) {
+      caption.querySelector('[data-' + field + ']').textContent = feature.dataset[field];
+    }
+    section.querySelectorAll('[data-feature]').forEach(button => button.setAttribute('aria-pressed', String(button === feature)));
+  }
+  const step = event.target.closest('[data-routine-image]');
+  if (step) {
+    const section = step.closest('.protocol-routine');
+    const photo = section.querySelector('[data-routine-photo]');
+    photo.src = step.dataset.routineImage;
+    photo.alt = step.dataset.alt;
+    section.querySelectorAll('[data-routine-image]').forEach(button => button.setAttribute('aria-pressed', String(button === step)));
+  }
 });
