@@ -162,6 +162,8 @@ const filenames = [
   "sections/fw-spotlight.liquid",
   "sections/fw-videos.liquid",
   "snippets/fw-arrival.liquid",
+  "snippets/fw-buyer-reviews.liquid",
+  "snippets/fw-buy-notes.liquid",
   "snippets/fw-buy-videos.liquid",
   "snippets/fw-frontrow.liquid",
   "snippets/fw-creator-card.liquid",

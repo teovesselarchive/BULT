@@ -84,7 +84,7 @@ test('Both product buy boxes lead with the monthly subscription and show an esti
   assert.match(liquidOptions, /monthly\.price \| money/);
   assert.match(liquidOptions, /recurring_price \| money/);
   assert.match(liquidOptions, /chosen_variant\.price \| money/);
-  assert.match(liquid, /Arrives in 3–5 business days/);
+  assert.match(liquid, /Delivery estimate at checkout/);
   assert.match(liquid, /name="selling_plan" value=""/);
   assert.match(liquid, /formData\.delete\('selling_plan'\)/);
   assert.match(liquid, /2306146460/);
@@ -94,7 +94,9 @@ test('Both product buy boxes lead with the monthly subscription and show an esti
   assert.match(options, /checked[\s\S]*Subscribe monthly[\s\S]*Buy once[\s\S]*protocol-purchase-actions/);
   assert.match(options, /\$69[\s\S]*\$112[\s\S]*\$89/);
   assert.match(options, /data-sticky-terms/);
-  assert.match(page, /Arrives in 3–5 business days/);
+  assert.match(page, /Delivery estimate at checkout/);
+  assert.match(page, /Prefer to buy once\?/);
+  assert.match(page, /Shipping calculated at checkout/);
   assert.match(page, /Save \$43 on your first box<\/strong>/);
   for (const source of [page, liquid]) {
     assert.doesNotMatch(source, /Change quantity|class="arrival-ticket"|class="pack-ship"/);
@@ -142,6 +144,11 @@ test('The product journey presents all thirteen sections in order', () => {
     assert.deepEqual(JSON.parse(read('shopify/templates/'+tpl+'.json')).order, order);
   }
   assert.doesNotMatch(page, /Ethan R\.|Chris T\.|5\.0\/5 from/);
+  assert.match(page, /5\.0 out of 5 from 5 verified buyers/);
+  assert.match(page, /Chris F\./);
+  assert.match(page, /What men are saying/);
+  assert.doesNotMatch(page, /jhone|THE PROTOCOL by BULT/);
+  assert.doesNotMatch(page.split('fw-mike-d.mp4')[1].split('</article>')[0], /poster=/);
   assert.match(page, /data-journey-add/);
 });
 

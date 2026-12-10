@@ -22,13 +22,16 @@
     {% when 'roudolph-c' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/73fca3ca7b8fdb6d0d158ee00521a7a3' %}
     {% when 'jeremy-b' %}{% assign stream = 'https://customer-pjw5949m16d6ouo6.cloudflarestream.com/331477b1ea09b7e4f5065d1514439925' %}
   {% endcase %}
-  {% assign poster = stream | append: '/thumbnails/thumbnail.jpg?height=960' %}
+  {% if clip == 'mike-d' %}
+    {% assign poster = '' %}
+  {% else %}
+    {% assign poster = stream | append: '/thumbnails/thumbnail.jpg?height=960' %}
+  {% endif %}
 {% endif %}
 {% if url != blank %}
-{% if clip == 'mike-d' %}<!-- COMPLIANCE FLAG: the Mike D. poster carries on-screen text about pounds lost. Swap the thumbnail or drop this clip: no weight-loss claims on the page. -->{% endif %}
 <article {{ block.shopify_attributes }}>
-  <button type="button" class="community-clip" data-film="{{ url | escape }}"{% if stream != blank %} data-stream="{{ stream }}/iframe"{% endif %} data-title="{{ title | escape }}" aria-label="Watch {{ title | escape }} with sound">
-    {% if stream != blank %}<video data-community-preview data-preview-hls="{{ stream }}/manifest/video.m3u8" muted loop playsinline preload="none" poster="{{ poster | escape }}" aria-hidden="true"></video>{% else %}<video data-community-preview muted loop playsinline preload="none" poster="{{ poster | escape }}" aria-hidden="true"></video>{% endif %}
+  <button type="button" class="community-clip{% if clip == 'mike-d' %} is-plain{% endif %}" data-film="{{ url | escape }}"{% if stream != blank %} data-stream="{{ stream }}/iframe"{% endif %} data-title="{{ title | escape }}" aria-label="Watch {{ title | escape }} with sound">
+    {% if stream != blank %}<video data-community-preview data-preview-hls="{{ stream }}/manifest/video.m3u8" muted loop playsinline preload="none"{% if poster != blank %} poster="{{ poster | escape }}"{% endif %} aria-hidden="true"></video>{% else %}<video data-community-preview muted loop playsinline preload="none"{% if poster != blank %} poster="{{ poster | escape }}"{% endif %} aria-hidden="true"></video>{% endif %}
   </button>
   {% if block.settings.credit != blank %}<small>{{ block.settings.credit | escape }}</small>{% endif %}
   {% if block.settings.transcript != blank %}<details><summary>Transcript</summary><p>{{ block.settings.transcript | escape | newline_to_br }}</p></details>{% endif %}

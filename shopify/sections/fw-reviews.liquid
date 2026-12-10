@@ -20,6 +20,7 @@
       <p class="clinical-disclosure">{{ section.settings.disclosure | escape }}</p>
     </section>
     <div id="customer-reviews" class="pp-review-slot" data-review-app>{% for block in section.blocks %}{% if block.type == '@app' %}{% render block %}{% endif %}{% endfor %}</div>
+    {% render 'fw-buyer-reviews' %}
   </div>
 </section>
 {% schema %}

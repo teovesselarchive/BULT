@@ -18,7 +18,7 @@
     {% for formula in formula_names %}
       {% assign formula_slug = formula | downcase %}
       <div id="facts-{{ formula_slug }}">
-        <h4>{{ formula | escape }} · Amounts per daily pouch</h4>
+        <h4>{{ formula | escape }} · Amounts per daily pack</h4>
         <ul>
           {% for ingredient in ingredients %}
             {% assign ingredient_formula = ingredient.formula.value | downcase %}
@@ -32,7 +32,7 @@
       </div>
     {% endfor %}
       {% else %}
-    <div id="facts-core"><h4>Core · 2 capsules per pouch</h4><ul><li><span>Vitamin A (as Beta Carotene)</span><b>900 mcg</b></li>
+    <div id="facts-core"><h4>Core · 2 capsules per pack</h4><ul><li><span>Vitamin A (as Beta Carotene)</span><b>900 mcg</b></li>
 <li><span>Vitamin C (as Ascorbic Acid)</span><b>150 mg</b></li>
 <li><span>Vitamin D (as Cholecalciferol)</span><b>50 mcg</b></li>
 <li><span>Vitamin E (as D-Alpha Tocopheryl Succinate)</span><b>15 mg</b></li>
@@ -49,14 +49,14 @@
 <li><span>Manganese (as Manganese Sulfate)</span><b>2.3 mg</b></li>
 <li><span>Chromium (as Chromium Picolinate)</span><b>100 mcg</b></li>
 <li><span>Prebiotic and Probiotic Blend Inulin, Lactobacillus acidophilus, Lactobacillus casei, Lactobacillus rhamnosus, Lactobacillus bulgaricus, Bifidobacterium breve, Bifidobacterium longum</span><b>100 mg</b></li>
-<li><span>Boron (as Boron Citrate)</span><b>2 mg</b></li></ul><p>Other ingredients Gelatin (Capsule), Rice Flour, Magnesium Stearate.</p></div><div id="facts-vitality"><h4>Vitality · 3 capsules per pouch</h4><ul><li><span>L-Citrulline Malate</span><b>1 g</b></li>
+<li><span>Boron (as Boron Citrate)</span><b>2 mg</b></li></ul><p>Other ingredients Gelatin (Capsule), Rice Flour, Magnesium Stearate.</p></div><div id="facts-vitality"><h4>Vitality · 3 capsules per pack</h4><ul><li><span>L-Citrulline Malate</span><b>1 g</b></li>
 <li><span>Ashwagandha (Withania Somnifera) Root Extract</span><b>400 mg</b></li>
 <li><span>Maca Root Extract</span><b>150 mg</b></li>
 <li><span>Muira Puama Bark Extract</span><b>100 mg</b></li>
 <li><span>Asian Ginseng Root Extract</span><b>100 mg</b></li>
 <li><span>Pygeum Bark Extract</span><b>100 mg</b></li>
 <li><span>Epimedium Stem and Leaf Extract</span><b>80 mg</b></li>
-<li><span>Beet Root Extract</span><b>50 mg</b></li></ul><p>Other ingredients Gelatin (Capsule), Rice Flour, Magnesium Stearate.</p></div><div id="facts-omega"><h4>Omega · 2 softgels per pouch</h4><ul><li><span>Calories</span><b>10</b></li>
+<li><span>Beet Root Extract</span><b>50 mg</b></li></ul><p>Other ingredients Gelatin (Capsule), Rice Flour, Magnesium Stearate.</p></div><div id="facts-omega"><h4>Omega · 2 softgels per pack</h4><ul><li><span>Calories</span><b>10</b></li>
 <li><span>Fish Oil (from Anchovy)</span><b>750 mg</b></li>
 <li><span>EPA (Eicosapentaenoic Acid)</span><b>370 mg</b></li>
 <li><span>DHA (Docosahexaenoic Acid)</span><b>150 mg</b></li>
@@ -75,7 +75,7 @@
   "name": "Ingredients and servings",
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Three formulas. Every dose on the label." },
-    { "type": "textarea", "id": "lede", "label": "Introduction", "default": "Here’s what goes into each packet, and how much of it." },
+    { "type": "textarea", "id": "lede", "label": "Introduction", "default": "Here’s what goes into each pack, and how much of it." },
     { "type": "image_picker", "id": "core_image", "label": "Core photo" },
     { "type": "text", "id": "core_alt", "label": "Core photo alt", "default": "Magnesium powder" },
     { "type": "textarea", "id": "core_text", "label": "Core text", "default": "The daily micronutrient base: B vitamins in active forms, vitamin D3 and K2, zinc and magnesium." },

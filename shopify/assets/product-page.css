@@ -187,8 +187,35 @@
 .pp .protocol-payments{display:flex;justify-content:center;gap:6px;margin-top:16px;opacity:.85}
 .pp .protocol-payments img,.pp .protocol-payments svg{height:22px;width:auto;border-radius:4px}
 
-@media (max-width:420px){.pp .subscription-band{display:none}}
-.pp .subscription-title strong{white-space:nowrap}
+.pp .subscription-card{padding:22px 22px 20px}
+.pp .subscription-card .subscription-price b{font-size:clamp(26px,3vw,32px)}
+.pp .single-order{padding:12px 16px;background:transparent}
+.pp .single-order .subscription-title{font-size:14.5px}
+.pp .single-order .subscription-title strong{font-weight:500}
+.pp .single-order .subscription-price b{font-size:16px;font-weight:500}
+.pp .single-order .subscription-dot{width:14px;height:14px}
+.pp .pp-once-kicker{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--mute);text-decoration:none}
+.pp .subscription-body{min-width:0}
+.pp .subscription-title{min-width:0;flex-wrap:wrap}
+.pp .subscription-title strong{white-space:normal}
+.pp .subscription-terms{min-width:0;font-weight:400;text-decoration:none}
+.pp .single-order>.subscription-body{font-size:inherit;font-weight:400;text-decoration:none}
+.pp .subscription-card,.pp .single-order{overflow:hidden}
+.pp .pp-trial{margin-top:18px;padding:16px 18px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--paper)}
+.pp .pp-trial strong{display:block;font-size:15px;font-weight:600}
+.pp .pp-trial p{margin-top:6px;font-size:14px;color:var(--ink-2)}
+.pp .pp-buy-notes{margin-top:8px;border-top:1px solid var(--line)}
+.pp .pp-buy-notes details{border-bottom:1px solid var(--line)}
+.pp .pp-buy-notes summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-size:15.5px;font-weight:600}
+.pp .pp-buy-notes summary::-webkit-details-marker{display:none}
+.pp .pp-buy-notes summary::after{content:"";width:14px;height:14px;flex:none;background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat}
+.pp .pp-buy-notes details[open] summary::after{background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat}
+.pp .pp-buy-notes details p,.pp .pp-buy-notes details li{color:var(--ink-2);font-size:14.5px}
+.pp .pp-buy-notes details p{margin:0 0 14px}
+.pp .pp-buy-notes details ul{margin:0 0 12px;padding:0;list-style:none}
+.pp .pp-buy-notes details li{padding:6px 0 6px 14px;position:relative}
+.pp .pp-buy-notes details li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--copper)}
+.pp .pp-buy-notes details a{color:var(--ink)}
 
 /* creator videos inside the buy box */
 .pp .buy-films{margin-top:40px;padding:28px 0 0;border-top:1px solid var(--line);min-width:0;max-width:100%;background:transparent;color:inherit}
@@ -200,6 +227,8 @@
 .pp .community-rail::-webkit-scrollbar{display:none}
 .pp .community-rail article{flex:0 0 118px;scroll-snap-align:start}
 .pp .community-clip{display:block;position:relative;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:12px;overflow:hidden;background:#1b2530;cursor:pointer}
+.pp .community-clip.is-plain{background:#13202b}
+.pp .community-clip.is-plain video{opacity:0}
 .pp .community-clip video,.pp .community-clip img{width:100%;height:100%;object-fit:cover;display:block}
 .pp .community-clip::after{content:"";position:absolute;left:10px;bottom:10px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7.5v9l7.5-4.5z' fill='%23111417'/%3E%3C/svg%3E") center/16px no-repeat}
 .pp .community-rail small{display:block;margin-top:8px;font-size:12.5px;color:var(--ink-2)}
@@ -265,12 +294,14 @@
 .pp .packet-full summary i::before,.pp .packet-full summary i::after{content:"";position:absolute;left:0;right:0;top:6px;height:1.5px;background:currentColor;transition:transform .2s}
 .pp .packet-full summary i::after{transform:rotate(90deg)}
 .pp .packet-full[open] summary i::after{transform:rotate(0)}
-.pp .pp-facts{display:grid;gap:32px;padding:4px 28px 32px}
-@media (min-width:900px){.pp .pp-facts{grid-template-columns:1.3fr 1fr 1fr;gap:40px}}
-.pp .pp-facts h4{font-size:13px;font-weight:500;color:var(--sand);letter-spacing:0;margin-bottom:8px}
+.pp .pp-facts{display:grid;gap:14px;padding:0 12px 20px}
+.pp .pp-facts>div{background:var(--night-2);border:1px solid var(--night-line);border-radius:12px;padding:6px 16px 16px}
+@media (min-width:900px){.pp .pp-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 28px 28px}.pp .pp-facts>div{padding:8px 18px 18px}}
+.pp .pp-facts h4{font-size:15px;font-weight:600;color:var(--sand);letter-spacing:0;margin:14px 0 4px}
 .pp .pp-facts ul{list-style:none;margin:0;padding:0}
-.pp .pp-facts li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--night-line);font-size:13.5px;color:#c9d1d7}
-.pp .pp-facts li b{font-weight:500;color:#fff;white-space:nowrap}
+.pp .pp-facts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:baseline;padding:11px 0;border-top:1px solid var(--night-line);font-size:14px;color:#d5dde3}
+.pp .pp-facts li span{min-width:0}
+.pp .pp-facts li b{font-weight:600;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 .pp .pp-facts p{margin-top:12px;font-size:12.5px;color:#c5ced6}
 .pp .ingredient-resources{display:grid;gap:20px;margin-top:40px;font-size:15px}
 @media (min-width:900px){.pp .ingredient-resources{grid-template-columns:1fr 1fr;gap:48px}}
@@ -301,7 +332,7 @@
 .pp .clinical-track{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0}
 .pp-clin{background:var(--paper);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;gap:28px;min-height:280px;min-width:0}
 .pp-clin blockquote{margin:0;font-size:17px;line-height:1.45;letter-spacing:-.01em;color:var(--ink)}
-.pp .clinician-id{display:flex;align-items:center;gap:12px;margin-top:auto}
+.pp .clinician-id{display:flex;align-items:center;gap:12px;margin-top:auto;background:transparent;color:inherit;padding:0;justify-content:flex-start}
 .pp .clinician-id img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#dadde0;flex:none}
 .pp .clinician-id strong{display:block;font-size:14.5px;font-weight:500}
 .pp .clinician-id small{display:block;font-size:13px;color:var(--mute)}
@@ -342,7 +373,23 @@
   .pp .journey-table[data-show=multi] [data-comparison-option=multi],.pp .journey-table[data-show=diy] [data-comparison-option=diy],.pp .journey-table:not([data-show]) [data-comparison-option=multi]{display:table-cell}
   .pp .journey-table tbody th{width:30%}
 }
+.pp-vs-morning{display:grid;gap:16px;margin-top:16px}
+@media (min-width:900px){.pp-vs-morning{grid-template-columns:1fr 1.35fr}}
+.pp-vs-morning>div{background:#fff;border-radius:var(--r-lg);padding:22px 24px}
+.pp-vs-morning h3{font-size:16px}
+.pp-vs-morning p{margin-top:8px;color:var(--ink-2);font-size:15.5px}
 .pp .journey-table-note{margin:28px auto 0;text-align:center;font-size:14px;color:var(--mute);max-width:40em}
+.pp-buyers{margin-top:clamp(64px,8vw,104px)}
+.pp-buyers .pp-sub{display:flex;align-items:center;gap:10px;margin-top:10px}
+.pp-stars{color:var(--ink);letter-spacing:.12em;font-size:14px}
+.pp-buyer-list,.pp-men-quotes{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+@media (min-width:800px){.pp-buyer-list{grid-template-columns:1fr 1fr}.pp-men-quotes{grid-template-columns:1fr 1fr 1fr}}
+.pp-buyer-list li,.pp-men-quotes li{border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;background:var(--paper);min-width:0}
+.pp-buyer-list blockquote,.pp-men-quotes blockquote{margin:0;font-size:16px;line-height:1.45;color:var(--ink)}
+.pp .clinician-id,.pp-buyer-list footer,.pp-men-quotes footer{background:transparent;padding:0;justify-content:flex-start;align-items:center}
+.pp-buyer-list footer,.pp-men-quotes footer{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:16px;font-size:13.5px;color:var(--mute)}
+.pp-buyer-list strong,.pp-men-quotes strong{color:var(--ink);font-weight:600}
+.pp-men-title{margin-top:48px;font-size:22px}
 
 /* ---------- founder ---------- */
 .pp-founder .pp-photo{aspect-ratio:1/1.05}

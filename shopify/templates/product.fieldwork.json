@@ -182,7 +182,7 @@
           "type": "tip",
           "settings": {
             "title": "Don’t break the streak when you travel.",
-            "text": "Drop a few sealed packets in your bag for trips, long days and gym sessions."
+            "text": "Drop a few sealed packs in your bag for trips, long days and gym sessions."
           }
         },
         "habit": {
@@ -328,7 +328,7 @@
           "type": "row",
           "settings": {
             "label": "Daily format",
-            "bult": "One pre-portioned packet",
+            "bult": "One pre-portioned pack",
             "multi": "Vitamin and mineral serving",
             "diy": "Separate servings"
           }
@@ -360,6 +360,15 @@
             "diy": "Several labels to compare"
           }
         },
+                "morning": {
+          "type": "row",
+          "settings": {
+            "label": "Each morning",
+            "bult": "Open one pack with a meal",
+            "multi": "Take the multivitamin",
+            "diy": "Take each product on its own"
+          }
+        },
         "refill": {
           "type": "row",
           "settings": {
@@ -375,6 +384,7 @@
         "what",
         "pills",
         "dose",
+        "morning",
         "refill"
       ]
     },
@@ -451,7 +461,7 @@
           "settings": {
             "anchor": "pricing",
             "question": "What does my order include?",
-            "answer": "<p>One box contains 30 pouches. Each pouch includes all three formulas in a daily serving. The buy box shows the current one-time price, subscription price, and renewal terms.</p>"
+            "answer": "<p>One box contains 30 packs. Each pack includes all three formulas in a daily serving. The buy box shows the current one-time price, subscription price, and renewal terms.</p>"
           }
         },
         "faq_difference": {
@@ -459,7 +469,7 @@
           "settings": {
             "anchor": "difference",
             "question": "How is BULT different from a regular multivitamin?",
-            "answer": "<p>Core is the multivitamin and mineral portion. Each pouch also includes Vitality botanicals and amino acids, plus Omega softgels with EPA and DHA.</p>"
+            "answer": "<p>Core is the multivitamin and mineral portion. Each pack also includes Vitality botanicals and amino acids, plus Omega softgels with EPA and DHA.</p>"
           }
         },
         "faq_price": {
@@ -467,7 +477,7 @@
           "settings": {
             "anchor": "price",
             "question": "Why does BULT cost more than a basic multivitamin?",
-            "answer": "<p>A basic multi covers vitamins and minerals. Each BULT pouch also includes the Vitality formula and two Omega softgels, so you’re comparing one box with a multivitamin plus two more products. On a monthly subscription it works out to about [per_day] a day ([renew] every 30 days).</p>"
+            "answer": "<p>A basic multi covers vitamins and minerals. Each BULT pack also includes the Vitality formula and two Omega softgels, so you’re comparing one box with a multivitamin plus two more products. On a monthly subscription it works out to about [per_day] a day ([renew] every 30 days).</p>"
           }
         },
         "faq_pill_count": {
@@ -475,7 +485,7 @@
           "settings": {
             "anchor": "pill-count",
             "question": "Why seven pills a day?",
-            "answer": "<p>Each formula keeps its own defined serving: two Core capsules, three Vitality capsules, and two Omega softgels. They come pre-portioned in one pouch, so there’s nothing to count or measure. Take them with a meal and water.</p>"
+            "answer": "<p>Each formula keeps its own defined serving: two Core capsules, three Vitality capsules, and two Omega softgels. They come pre-portioned in one pack, so there’s nothing to count or measure. Take them with a meal and water.</p>"
           }
         },
         "faq_timing": {
@@ -483,7 +493,7 @@
           "settings": {
             "anchor": "timing",
             "question": "How long until I notice a difference?",
-            "answer": "<p>The daily routine starts with the first pouch. When or whether you notice a change varies. <a href=\"#expectations\">How to make your first month count.</a></p>"
+            "answer": "<p>The daily routine starts with the first pack. When or whether you notice a change varies. <a href=\"#expectations\">How to make your first month count.</a></p>"
           }
         },
         "faq_current_multi": {
@@ -499,7 +509,7 @@
           "settings": {
             "anchor": "separate",
             "question": "Can I buy the ingredients separately?",
-            "answer": "<p>Yes. Separate products let you choose each serving. A BULT pouch gives you one labeled daily serving across all three formulas, with one box to refill.</p>"
+            "answer": "<p>Yes. Separate products let you choose each serving. A BULT pack gives you one labeled daily serving across all three formulas, with one box to refill.</p>"
           }
         },
         "faq_testosterone": {
@@ -547,7 +557,7 @@
           "settings": {
             "anchor": "refund",
             "question": "What does the 30-day guarantee cover?",
-            "answer": "<p>It covers your first order. Email <a href=\"mailto:support@bult.com\">support@bult.com</a> with your order number to request a refund.</p>"
+            "answer": "<p>It covers your first order. Email <a href=\"mailto:support@bult.com\">support@bult.com</a> with your order number within 30 days and we’ll refund it. We don’t accept returns.</p>"
           }
         },
         "faq_allergen": {

@@ -74,7 +74,7 @@
           endif
         endunless
       %}
-      <div class="pp-plan-head"><p class="protocol-stock" data-state="{{ stock_state }}">{{ stock_text }}{% if stock_state == 'available' %}<span class="stock-delivery">Arrives in 3–5 business days</span>{% endif %}</p>
+      <div class="pp-plan-head"><p class="protocol-stock" data-state="{{ stock_state }}">{{ stock_text }}{% if stock_state == 'available' %}<span class="stock-delivery">Delivery estimate at checkout</span>{% endif %}</p>
       {% if monthly and one_time and can_purchase and monthly.price < chosen_variant.price %}
       <p class="first-box-promo"><strong>Save {{ chosen_variant.price | minus: monthly.price | money }} on your first box</strong><span>Applied automatically</span></p>
       {% endif %}</div>
@@ -93,9 +93,10 @@
 <label class="single-order">
   <input class="visually-hidden" type="radio" name="selling_plan" value="" data-cents="{{ chosen_variant.price }}" data-price="{{ chosen_variant.price | money | escape }}"{% unless monthly %} checked{% endunless %}{% unless can_purchase %} disabled{% endunless %}>
   <span class="subscription-body">
+    <span class="pp-once-kicker">Prefer to buy once?</span>
     <span class="subscription-title"><i class="subscription-dot" aria-hidden="true"></i><strong>Buy once</strong></span>
     <span class="subscription-price"><b>{{ chosen_variant.price | money }}</b></span>
-    <small class="subscription-terms">One box, no subscription. Shipping added at checkout.</small>
+    <small class="subscription-terms">One box, no subscription. Shipping calculated at checkout.</small>
   </span>
 </label>
       {% endif %}
@@ -123,7 +124,7 @@
       {{ purchase_button }}
       {% endif %}
       {%- if can_purchase and show_founder_note != true -%}<p class="brw-purchase-note">30 daily pouches{% if monthly %}<span data-renewal-note> · Skip, pause or cancel your subscription</span>{% endif %}</p>{%- endif -%}
-      {% if show_founder_note %}<p class="subscription-supply pp-supply">30 packets per box · one month</p><ul class="purchase-badges" aria-label="Our promises"><li>30-day money-back guarantee</li><li>Third-party tested</li><li>Made in the USA</li></ul><div class="protocol-payments" role="group" aria-label="Payment methods">{% assign payment_order = 'paypal,visa,master,apple_pay,google_pay,american_express' | split: ',' %}{% for type in payment_order %}{% if shop.enabled_payment_types contains type %}{{ type | payment_type_svg_tag }}{% endif %}{% endfor %}</div>{% render 'fw-buy-videos', section: section %}{% render 'fw-offer-voice', recording: recording %}{% endif %}
+      {% if show_founder_note %}<p class="subscription-supply pp-supply">30 packs per box · one month</p><ul class="purchase-badges" aria-label="Our promises"><li>30-day money-back guarantee</li><li>Third-party tested</li><li>Made in the USA</li></ul><aside class="pp-trial"><strong>30-day guarantee</strong><p>On your first order. Email <a href="mailto:support@bult.com">support@bult.com</a> with your order number if you’re not satisfied and we’ll refund it. We don’t accept returns.</p></aside><div class="protocol-payments" role="group" aria-label="Payment methods">{% assign payment_order = 'paypal,visa,master,apple_pay,google_pay,american_express' | split: ',' %}{% for type in payment_order %}{% if shop.enabled_payment_types contains type %}{{ type | payment_type_svg_tag }}{% endif %}{% endfor %}</div>{% render 'fw-buy-notes' %}{% render 'fw-buy-videos', section: section %}{% render 'fw-offer-voice', recording: recording %}{% endif %}
     {% endform %}
   {%- endif -%}
 </div>

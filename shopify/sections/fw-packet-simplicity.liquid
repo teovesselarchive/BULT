@@ -11,21 +11,25 @@
         <p>{{ section.settings.shelf_text | escape }}</p></article>
       <article class="pp-vs-card pouch-card"><div><h3>{{ section.settings.pouch_title | escape }}</h3><p>{{ section.settings.pouch_text | escape }}</p><a class="pp-link pp-link-light" href="#alternatives">{{ section.settings.link_label | escape }} {% render 'fw-arrow', direction: 'down' %}</a></div>{% capture src %}{% render 'fw-media-url', image: section.settings.image, fallback: 'fw-protocol-contents.webp' %}{% endcapture %}<img src="{{ src | strip }}" alt="{{ section.settings.image_alt | escape }}" width="800" height="800" loading="lazy" decoding="async"></article>
     </div>
+    <div class="pp-vs-morning">
+      <div><h3>The old way</h3><p>Four products to buy, four labels to read, and four refill dates to remember.</p></div>
+      <div><h3>The BULT way</h3><p>Open one pack with a meal. Refill one box when it runs out.</p></div>
+    </div>
   </div>
 </section>
 {% schema %}
 {
-  "name": "One packet comparison",
+  "name": "One pack comparison",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Seven pills. One packet." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Seven pills. One pack." },
     { "type": "textarea", "id": "lede", "label": "Introduction", "default": "A multivitamin, a vitality formula and omega-3s in a single daily serving." },
     { "type": "text", "id": "shelf_title", "label": "Shelf heading", "default": "The usual shelf" },
     { "type": "textarea", "id": "shelf_text", "label": "Shelf text", "default": "Four labels to read, four servings to count, four things running out on different days." },
-    { "type": "text", "id": "pouch_title", "label": "Packet heading", "default": "One BULT packet" },
-    { "type": "textarea", "id": "pouch_text", "label": "Packet text", "default": "Two Core capsules, three Vitality capsules and two Omega softgels. Each formula has its own defined serving, sealed together for the day." },
+    { "type": "text", "id": "pouch_title", "label": "Pack heading", "default": "One BULT pack" },
+    { "type": "textarea", "id": "pouch_text", "label": "Pack text", "default": "Two Core capsules, three Vitality capsules and two Omega softgels. Each formula has its own defined serving, sealed together for the day." },
     { "type": "text", "id": "link_label", "label": "Link label", "default": "Compare daily routines" },
-    { "type": "image_picker", "id": "image", "label": "Packet photo" },
-    { "type": "text", "id": "image_alt", "label": "Packet photo alt", "default": "The BULT daily packet with its capsules and softgels" }
+    { "type": "image_picker", "id": "image", "label": "Pack photo" },
+    { "type": "text", "id": "image_alt", "label": "Pack photo alt", "default": "The BULT daily pack with its capsules and softgels" }
   ],
   "blocks": [
     {
